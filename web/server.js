@@ -59,7 +59,22 @@ const REGION_HMT = /港澳台|香港|澳门|台湾|香港特别行政区|澳门�
 const REGION_OVERSEAS = /海外|境外|国外|仅限美国|美国高校|美区|欧洲|新加坡|日本|韩国/;
 
 /* 二级分类值域固定 7 个，只作用于「学生福利」 */
-const SUBCATS = ['运营商', '银行', '云与算力', '教育价', '会员影音', '出行票务', '学习资源'];
+const SUBCATS = [
+  '学习科研', '求职实习', '奖助资助', '国际交流', '创业开源', '生活消费', '出行住宿', '健康医疗',
+  '金融保险', '数码软件', '文娱会员', '校园服务', '运营商', '银行', '云与算力',
+];
+/* 旧 7 值域 → 新 15 值域（第 2 轮验收要求扩到 15，旧值保留映射，避免历史数据错标） */
+const SUBCAT_ALIAS = {
+  学习资源: '学习科研',
+  会员影音: '文娱会员',
+  教育价: '数码软件',
+  出行票务: '出行住宿',
+  比赛: '学习科研',
+  音乐会员: '文娱会员',
+  视频会员: '文娱会员',
+};
+/* 各类目兜底值：保证每条都有二级分类，Σ子类 = 总数 */
+const SUBCAT_DEFAULT = { 学生福利: '生活消费', 新人福利: '数码软件', 比赛: '学习科研', AI额度: '云与算力', 校园活动: '校园服务' };
 
 /* 入口类型：只有 claim/apply 能直接当报名/领取入口 */
 const ENTRY_TYPES = ['claim', 'apply', 'notice', 'hub', 'faq', 'news'];
@@ -308,9 +323,10 @@ function auditItems(items) {
       issues.push({ id: it.id, kind: '需绑卡 vs 原文免绑卡' });
     if (has('student') && /非学生专属|不限学生/.test(it.name + cond))
       issues.push({ id: it.id, kind: '需学生身份 vs 原文非学生专属' });
-    if (has('no-student') && /学生认证|在校学生|学籍|在读证明/.test(cond) && !/非学生专属|不限学生|学生可用/.test((it.cond && it.cond.student) || ''))
+    // 回扫规则只认「明确要求学生身份」的表述；否则会把「本人可查」「岗位逐条标学历」误判成矛盾
+    if (has('no-student') && /需学生认证|需在校学生|仅限在校|在校生专属|学生证原件/.test(cond) && !/非学生专属|不限学生|学生可用/.test((it.cond && it.cond.student) || ''))
       issues.push({ id: it.id, kind: '不限学生 vs 原文要学生认证' });
-    if (has('junior-ok') && /本科及以上|仅限本科/.test(cond))
+    if (has('junior-ok') && /仅限本科|本科起报|不接受专科/.test(cond))
       issues.push({ id: it.id, kind: '专科可报 vs 原文限本科' });
     if (has('need-email') && RE_EMAIL_NO.test(cond)) issues.push({ id: it.id, kind: '需邮箱 vs 原文免邮箱' });
     if (has('no-email') && RE_EMAIL_YES.test(emailYesText) && !RE_EMAIL_ALT.test(cond))
@@ -496,25 +512,32 @@ function regionScopeOf(tags) {
 }
 
 const SUBCAT_RULES = [
-  { name: '运营商', re: /中国联通|中国移动|中国电信|中国广电|沃派|天翼|动感地带|联通|移动通信|电信/ },
-  { name: '银行', re: /银行|农商行|信用社|银联|Visa|Mastercard|万事达|信用卡|借记卡|工商银行|建设银行|招商银行|邮储|浦发|中信/ },
-  { name: '云与算力', re: /阿里云|腾讯云|华为云|微软云|Azure|AWS|Amazon Web Services|Google Cloud|甲骨文|云计算|云服务器|算力|GPU|Kaggle|Colab|Cerebras|超算|服务器|VPS|虚拟主机/ },
-  { name: '教育价', re: /教育商店|教育价|教育优惠|学生价|校园价|UNiDAYS|iPad|MacBook|Mac |Surface|戴尔|联想|学生认证价|学术版/ },
-  { name: '会员影音', re: /会员|影音|视频|音乐|Spotify|Netflix|Apple Music|哔哩哔哩|B站|网易云|QQ音乐|爱奇艺|腾讯视频|优酷|iCloud|网盘|AI Pro|AI Plus|Gemini|ChatGPT|Claude|Copilot|订阅/ },
-  { name: '出行票务', re: /铁路|12306|航空|机票|火车|高铁|地铁|公交|打车|滴滴|酒店|民宿|旅行|学生票/ },
-  // 学习资源兼作「软件/开发/创作工具类学生权益」的兜底桶（值域固定 7 个，不再新增）
-  { name: '学习资源', re: /课程|学习|题库|论文|文献|知网|Coursera|edX|MOOC|图书馆|JetBrains|Figma|Notion|WPS|Office|Adobe|GitHub|设计工具|编程|电子书|软件|工具|开发|设计|创作|数据库|密码管理|云盘|IDE|编辑器|Canva|Autodesk|Unity|Zed|Cursor|1Password|MongoDB|Heroku|Gemini|Sketch|Framer|Overleaf|LaTeX|Miro|Postman|白板|协作|原型/ },
+  // 先判「钱」与「身份」，再判消费与工具，避免「银行助学贷款」被银行桶吃掉
+  { name: '奖助资助', re: /奖学金|助学金|助学贷款|生源地|资助|补助|补贴|学费减免|勤工助学|励志|国家奖学金|困难认定|绿色通道/ },
+  { name: '求职实习', re: /实习|招聘|求职|就业|校招|简历|面试|职业规划|24365|就业服务|宣讲会|双选会|人才|岗位/ },
+  { name: '国际交流', re: /留学|公派|出国|海外|雅思|托福|GRE|交换生|国际交流|Erasmus|Mundus|CSC|Hong Kong|PhD|Scholarship|暑校|访学/ },
+  { name: '创业开源', re: /创业|开源|孵化|融资|双创|创客|GSoC|Google Summer|LFX|Mentorship|开源之夏|startup|众创|路演/ },
+  { name: '健康医疗', re: /医保|医疗保险|就医|医院|体检|疫苗|药品|挂号|健康|门诊|住院|心理/ },
+  { name: '金融保险', re: /保险|理财|分期|花呗|白条|账户|汇|外汇|基金|信用卡年费|信用分/ },
+  { name: '运营商', re: /中国联通|中国移动|中国电信|中国广电|沃派|天翼|动感地带|联通|移动通信|电信|芒果卡|校园卡/ },
+  { name: '银行', re: /银行|农商行|信用社|银联|Visa|Mastercard|万事达|借记卡|储蓄卡/ },
+  { name: '云与算力', re: /阿里云|腾讯云|华为云|微软云|Azure|AWS|Amazon Web Services|Google Cloud|甲骨文|云计算|云服务器|算力|GPU|Kaggle|Colab|Cerebras|超算|服务器|VPS|虚拟主机|ModelArts|星火|智算/ },
+  { name: '数码软件', re: /教育商店|教育价|教育优惠|学生价|校园价|UNiDAYS|iPad|MacBook|Mac |Surface|戴尔|联想|OPPO|vivo|小米|华为|荣耀|数码|笔记本|平板|耳机|显示器|软件|正版/ },
+  { name: '文娱会员', re: /会员|影音|视频|音乐|Spotify|Netflix|Apple Music|哔哩哔哩|B站|网易云|QQ音乐|爱奇艺|腾讯视频|优酷|iCloud|网盘|AI Pro|AI Plus|Gemini|ChatGPT|Claude|Copilot|订阅/ },
+  { name: '出行住宿', re: /铁路|12306|航空|机票|火车|高铁|地铁|公交|打车|滴滴|酒店|民宿|旅行|学生票|携程|同程|飞猪|青旅/ },
+  { name: '学习科研', re: /论文|文献|知网|万方|维普|图书馆|科研|课题|实验|课程|MOOC|慕课|题库|考试|考证|证书|竞赛|大赛|Coursera|edX|四六级|教资|软考|学信|学历|学籍|成绩|学位|论文查重|JetBrains|Figma|Notion|WPS|Office|Adobe|GitHub|电子书|设计|编程|数据库|IDE|编辑器|Canva|Autodesk|Unity|Zed|Cursor|1Password|MongoDB|Heroku|Sketch|Framer|Overleaf|LaTeX|Miro|Postman|白板|协作|原型/ },
+  { name: '校园服务', re: /校园|校内|学生证|校历|宿舍|食堂|校园卡|志愿服务|社团|迎新|毕业|学工|教务|一卡通|快递|打印/ },
 ];
 
-/** 二级分类：只给「学生福利」派生，命中不了返回 null（不硬塞） */
+/** 二级分类：全部类目都要有值（15 值域），显式值优先、旧值映射、命中不了用类目兜底 */
 function subcatOf(item) {
-  if (item.cat !== '学生福利') return null;
+  const explicit = SUBCAT_ALIAS[item.subcat] || item.subcat;
+  if (SUBCATS.includes(explicit)) return explicit;
   const vendor = String(item.vendor || '');
   const name = String(item.name || '');
-  const vHit = SUBCAT_RULES.find((r) => r.re.test(vendor));
-  if (vHit) return vHit.name;
-  const nHit = SUBCAT_RULES.find((r) => r.re.test(name));
-  return nHit ? nHit.name : null;
+  const hit = SUBCAT_RULES.find((r) => r.re.test(vendor)) || SUBCAT_RULES.find((r) => r.re.test(name));
+  if (hit) return hit.name;
+  return SUBCAT_DEFAULT[item.cat] || '校园服务';
 }
 
 function resolveEntryType(base) {
@@ -1170,7 +1193,7 @@ function finalize(base) {
   out.date_known = !!out.deadline;
   if (!out.date_known && /人工录入|人工核实|内部口径|常设 \/ 无固定截止/.test(String(out.deadline_note || '')))
     out.deadline_note = '官网未公布具体日期';
-  out.subcat = SUBCATS.includes(base.subcat) ? base.subcat : subcatOf(out);
+  out.subcat = subcatOf({ ...out, subcat: base.subcat });
   out.group_key = out.source_key === 'openrouter' ? 'openrouter' : out.source_key === 'devpost' ? 'devpost' : null;
   // dedupe_group 才是「同一领取动作」：一次注册、一个 key、一个额度池
   out.dedupe_group = out.source_key === 'openrouter' ? 'openrouter' : null;

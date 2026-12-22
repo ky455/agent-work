@@ -311,18 +311,23 @@ function renderCatChips() {
 }
 
 function renderSubcatChips() {
-  const bySubcat = state.feed.stats.by_subcat || {};
-  const keys = Object.keys(bySubcat);
-  const show = keys.length > 0 && state.cats.size > 0 && state.cats.has('学生福利');
-  el.subcatRow.hidden = !show;
-  if (!show) return;
+  const f = state.feed;
+  if (!f) return;
+  // 二级分类覆盖 15 个值域；计数按当前「类别」勾选范围算，和分类统计能对上
+  // 与「分类统计」同口径：都按全部收录条目算（含入口待补），保证 Σ子类 = Σ分类 = 总数
+  const pool = f.items.filter((i) => state.cats.size === 0 || state.cats.has(i.cat));
+  const counts = {};
+  for (const i of pool) if (i.subcat) counts[i.subcat] = (counts[i.subcat] || 0) + 1;
+  const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  el.subcatRow.hidden = keys.length === 0;
+  if (!keys.length) return;
+  const total = keys.reduce((n, k) => n + counts[k], 0);
   el.subcatChips.innerHTML =
-    `<button class="chip chip--sub${state.subcats.size === 0 ? ' is-active' : ''}" type="button" data-subcat="">全部二级<b>${keys.reduce((s, k) => s + bySubcat[k], 0)}</b></button>` +
+    `<button class="chip chip--sub${state.subcats.size === 0 ? ' is-active' : ''}" type="button" data-subcat="">全部二级<b>${total}</b></button>` +
     keys
-      .sort((a, b) => bySubcat[b] - bySubcat[a])
       .map(
         (k) =>
-          `<button class="chip chip--sub${state.subcats.has(k) ? ' is-active' : ''}" type="button" data-subcat="${esc(k)}">${esc(k)}<b>${bySubcat[k]}</b></button>`
+          `<button class="chip chip--sub${state.subcats.has(k) ? ' is-active' : ''}" type="button" data-subcat="${esc(k)}" title="二级分类：${esc(k)}">${esc(k)}<b>${counts[k]}</b></button>`
       )
       .join('');
 }
@@ -736,7 +741,7 @@ function renderList() {
   const filtered = rows.length;
   const parts = [`显示 <b>${filtered}</b> / ${total} 条（可上架 ${listed}）`];
   if (state.cats.size) parts.push(`类别：${[...state.cats].join('/')}`);
-  if (state.subcats.size) parts.push(`二级：${[...state.subcats].join('/')}`);
+  if (state.subcats.size) parts.push(`二级：${[...state.subcats].join(' + ')}`);
   if (state.tags.size) parts.push(`标签：${[...state.tags].join(' + ')}`);
   if (state.q) parts.push(`关键词「${esc(state.q)}」`);
   if (state.view === 'profile' && !profileIsEmpty(state.profile)) {
@@ -804,8 +809,9 @@ el.catChips.addEventListener('click', (e) => {
   if (!cat) state.cats.clear();
   else if (state.cats.has(cat)) state.cats.delete(cat);
   else state.cats.add(cat);
-  // 二级分类只在「学生福利」下有值域，换类别要清掉，避免出现 0 条
-  if (!state.cats.has('学生福利')) state.subcats.clear();
+  // 二级分类是全局 15 值域，切换类别只重算计数；已选二级若在新范围内无条目则清掉，避免 0 条
+  const stillHas = state.feed.items.some((i) => i.listed && state.cats.has(i.cat) && state.subcats.has(i.subcat));
+  if (!stillHas) state.subcats.clear();
   renderCatChips();
   renderSubcatChips();
   renderList();

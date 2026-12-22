@@ -132,15 +132,15 @@ function main() {
       `${lc2.coverage_pct}% = ${lc2.checked}/${lc2.unique_urls}（未判定 ${lc2.undetermined}）`
     );
 
-    // 19. 二级分类必须覆盖「学生福利」全部条目（第 2 轮验收 P2-2）
-    const wElf = items.filter((i) => i.cat === '学生福利');
-    const noSub = wElf.filter((i) => !i.subcat);
-    check('学生福利全部有二级分类', noSub.length === 0, noSub.map((i) => i.id).join(',') || 'ok');
-    check(
-      'Σby_subcat = 学生福利条数',
-      Object.values(payload.stats.by_subcat).reduce((a, b) => a + b, 0) === wElf.length,
-      `Σ ${Object.values(payload.stats.by_subcat).reduce((a, b) => a + b, 0)} vs ${wElf.length}`
-    );
+    // 19. 二级分类必须覆盖全部条目，且 Σ子类 = 总数（15 值域）
+    const SUBCATS15 = ['学习科研','求职实习','奖助资助','国际交流','创业开源','生活消费','出行住宿','健康医疗','金融保险','数码软件','文娱会员','校园服务','运营商','银行','云与算力'];
+    const noSub = items.filter((i) => !i.subcat);
+    const badSub = items.filter((i) => i.subcat && !SUBCATS15.includes(i.subcat));
+    const subSum = Object.values(payload.stats.by_subcat).reduce((a, b) => a + b, 0);
+    check('全部条目有二级分类', noSub.length === 0, noSub.map((i) => i.id).join(',') || 'ok');
+    check('二级分类 ∈ 15 值域', badSub.length === 0, badSub.map((i) => `${i.id}:${i.subcat}`).join(',') || 'ok');
+    check('Σby_subcat = 总数', subSum === items.length, `${subSum} vs ${items.length}`);
+    check('子类数 ≤ 15', Object.keys(payload.stats.by_subcat).length <= 15, `${Object.keys(payload.stats.by_subcat).length} 个`);
 
     // 20. 页头「人工已核实 + 未取到原文 + 接口/页面解析」必须等于总数（第 2 轮验收 P2-3）
     const manualOk = items.filter((i) => i.origin === 'manual' && !/待核实/.test(i.status || '')).length;

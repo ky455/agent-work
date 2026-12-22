@@ -34,11 +34,15 @@ const dirArg = args.indexOf('--dir');
 const DIR = dirArg >= 0 ? args[dirArg + 1] : '/home/trae/campus-radar/expansion';
 const reportArg = args.indexOf('--report');
 const REPORT = reportArg >= 0 ? args[reportArg + 1] : '';
+const dir2Arg = args.indexOf('--dir2');
+// 第二批（全场景扩源）：目录下每个 *.json 都当作条目数组读取
+const DIR2 = dir2Arg >= 0 ? args[dir2Arg + 1] : '/home/trae/campus-radar/expansion2';
 const CHECK_ONLY = args.includes('--check');
 
-const CATS = ['比赛', '学生福利', 'AI额度', '校园活动'];
+const CATS = ['比赛', '学生福利', 'AI额度', '校园活动', '新人福利'];
 const ENTRY_TYPES = ['claim', 'apply', 'notice', 'hub', 'faq', 'news'];
-const SUBCATS = ['运营商', '银行', '云与算力', '教育价', '会员影音', '出行票务', '学习资源'];
+const SUBCATS = ['学习科研','求职实习','奖助资助','国际交流','创业开源','生活消费','出行住宿','健康医疗','金融保险','数码软件','文娱会员','校园服务','运营商','银行','云与算力'];
+const SUBCAT_ALIAS = { 学习资源: '学习科研', 会员影音: '文娱会员', 教育价: '数码软件', 出行票务: '出行住宿', 比赛: '学习科研' };
 const REQUIRED = ['id', 'name', 'cat', 'url', 'source', 'conditions'];
 
 /** 同一权益但换了个 id/链接：新条目并入已有条目，并把新证据补到已有条目上 */
@@ -46,7 +50,70 @@ const SAME_AS_EXISTING = {
   'cf-workers-ai-free': 'cloudflare-workers-ai',
 };
 
-/** 增量数据没有 entry_type：校园活动按入口性质显式指定（其余类别走默认：比赛 apply / 福利与额度 claim） */
+/** 名称相似度（字符二元组 Dice）：同链接不代表同一权益，必须名字也接近才算重复 */
+function nameSim(a, b) {
+  const bi = (s) => {
+    const t = normName(s);
+    const set = new Set();
+    for (let i = 0; i < t.length - 1; i += 1) set.add(t.slice(i, i + 2));
+    return set;
+  };
+  const A = bi(a);
+  const B = bi(b);
+  if (!A.size || !B.size) return 0;
+  let inter = 0;
+  for (const x of A) if (B.has(x)) inter += 1;
+  return (2 * inter) / (A.size + B.size);
+}
+
+/** 跨批同一权益但命名差异大（名称相似度不到阈值）：显式并到先出现的一条 */
+const CROSS_BATCH_ALIAS = {
+  'fin-cdb-syd-loan': 'cdb-syd-student-loan',
+  'campus-ncss': 'ncss-24365',
+};
+
+/** 条目完整度打分：等级 A>B>C，再看字段数与是否有原文摘录 */
+function richness(it) {
+  const lv = { A: 3, B: 2, C: 1 }[it.verify_level] || 0;
+  const fields = ['value', 'gain', 'usage', 'use_case', 'howto', 'how_to_claim', 'conditions', 'applicability', 'deadline', 'risk', 'notes', 'claim_steps', 'docs_needed', 'claim_channel', 'cond', 'region', 'you_pay'].filter(
+    (k) => it[k] !== undefined && it[k] !== null && it[k] !== ''
+  ).length;
+  const ex = it.evidence && it.evidence.excerpt ? 2 : 0;
+  return lv * 100 + fields + ex;
+}
+
+/** 把 loser 里 winner 缺的字段补过去（不覆盖已有值），证据只在 winner 没有时补 */
+function absorb(winner, loser) {
+  for (const [k, v] of Object.entries(loser)) {
+    if (v === undefined || v === null || v === '') continue;
+    if (k === 'id' || k === 'evidence') continue;
+    if (winner[k] === undefined || winner[k] === null || winner[k] === '') winner[k] = v;
+  }
+  if ((!winner.evidence || !winner.evidence.excerpt) && loser.evidence && loser.evidence.page_url) winner.evidence = loser.evidence;
+}
+
+/** 本地修订：交付侧仍按「学生福利」归类，但原文自证不限学生；重建 curated-expansion 时保留这些修订 */
+const LOCAL_OVERRIDES = {
+  'aws-educate-free': {
+    cat: '新人福利',
+    evidence: {
+      page_url: 'https://aws.amazon.com/education/awseducate/',
+      http_status: 200,
+      bytes: 388370,
+      excerpt: 'Build your cloud skills at your own pace, on your own time, and completely for free',
+      fetch_method: 'GET',
+      excerpt_lang: 'en',
+      checked_at: '2026-12-22',
+    },
+    status: '已核实',
+    verify_level: 'A',
+  },
+  'vercel-hobby-free': { cat: '新人福利' },
+  'supabase-free': { cat: '新人福利' },
+  'huawei-edu-cert-exchange': { cat: '新人福利' },
+};
+
+/** 同一权益但换了 id：并入已有条目（不新增条数） */
 const ENTRY_OVERRIDES = {
   'gh-campus-experts': 'apply',
   'iflytek-campus-ambassador': 'apply',
@@ -146,7 +213,9 @@ function adaptNew(it) {
     shelf: it.shelf || undefined,
     shelf_why: it.shelf_why || undefined,
   };
-  if (it.subcat && SUBCATS.includes(it.subcat)) out.subcat = it.subcat;
+  const sub = SUBCAT_ALIAS[it.subcat] || it.subcat;
+  if (sub && SUBCATS.includes(sub)) out.subcat = sub;
+  else if (it.subcat) out.subcat_original = it.subcat; // 记录旧值，交给 server 兜底映射
   if (it.cond && typeof it.cond === 'object') out.cond = it.cond;
   if (it.evidence && it.evidence.page_url) {
     out.evidence = {
@@ -214,17 +283,27 @@ function main() {
       if (isHttp(fx.claim_url) && fx.claim_url !== it.url && !it.url_patched) it.url = fx.claim_url;
       if (isHttp(fx.source_now)) it.source = fx.source_now;
       if (fx.evidence && fx.evidence.page_url) {
-        it.evidence = {
+        // 不允许用「空摘录」覆盖已有的真实原文摘录（会把上一轮人工核到的原文弄丢）
+        const keepExcerpt = it.evidence && (it.evidence.excerpt || '').length > 30 && !(fx.evidence.excerpt || '').trim();
+        if (keepExcerpt) {
+          it.evidence = { ...it.evidence, http_status: Number(fx.evidence.http_status) || it.evidence.http_status, checked_at: fx.evidence.checked_at || it.evidence.checked_at };
+        } else {
+          it.evidence = {
           page_url: fx.evidence.page_url,
           http_status: Number(fx.evidence.http_status) || 0,
           bytes: Number(fx.evidence.bytes) || 0,
           excerpt: fx.evidence.excerpt || '',
           fetch_method: fx.evidence.fetch_method || '',
           checked_at: fx.evidence.checked_at || fx.verified_at || '',
-        };
+          };
+        }
       }
-      if (fx.verify_level && VERIFY_STATUS[fx.verify_level]) it.status = VERIFY_STATUS[fx.verify_level];
-      if (fx.verify_level) it.verify_level = fx.verify_level;
+      // 已有 A 级原文的条目，不允许被「未取到原文」的 B/C 复核结果降级
+      const strong = it.evidence && (it.evidence.excerpt || '').length > 30 && Number(it.evidence.http_status) === 200;
+      if (!strong) {
+        if (fx.verify_level && VERIFY_STATUS[fx.verify_level]) it.status = VERIFY_STATUS[fx.verify_level];
+        if (fx.verify_level) it.verify_level = fx.verify_level;
+      }
       if (fx.evidence && fx.evidence.checked_at) it.verified_at = fx.evidence.checked_at;
       if (fx.action === '下架') {
         it.shelf = '下架';
@@ -293,74 +372,126 @@ function main() {
     }
     console.log(`[merge] 修订应用 ${report.patches_applied} 条`);
 
-    /* ---------------- 3. new_items：校验 + 适配 + 去重 ---------------- */
-    const incoming = payload.new_items || [];
-    const accepted = [];
-    for (const it of incoming) {
-      const missing = REQUIRED.filter((k) => !it || it[k] === undefined || it[k] === null || it[k] === '');
-      if (missing.length) {
+    /* ---------------- 3. 多批新增：校验 + 适配 + 去重（跨批 + 与现有） ---------------- */
+    const pool = [];
+    const pushSource = (label, arr) => {
+      for (const it of arr) if (it && it.id) pool.push({ label, it });
+    };
+    pushSource('items.json', payload.new_items || []);
+    if (fs.existsSync(DIR2)) {
+      for (const f of fs.readdirSync(DIR2).filter((x) => x.endsWith('.json'))) {
+        try {
+          const j = readJson(path.join(DIR2, f));
+          pushSource(f, arrOf(j));
+        } catch (err) {
+          report.rejected.push({ id: f, reason: `JSON 解析失败：${err.message}` });
+        }
+      }
+    }
+    report.pool_size = pool.length;
+    report.pool_sources = [...new Set(pool.map((x) => x.label))];
+
+    const acceptedItems = [];
+    for (const { label, it } of pool) {
+      // 本地修订（重建时不能让上一轮的分类/证据修正丢失）
+      if (LOCAL_OVERRIDES[it.id]) Object.assign(it, LOCAL_OVERRIDES[it.id]);
+
+      const missing = REQUIRED.filter((k) => it[k] === undefined || it[k] === null || it[k] === '');
+      const hasHowto = it.howto || it.how_to_claim;
+      const hasUsage = it.usage || it.use_case;
+      const fails = missing.slice();
+      if (!hasHowto) fails.push('howto/how_to_claim');
+      if (!hasUsage) fails.push('usage/use_case');
+      if (fails.length) {
         report.new_rejected += 1;
-        report.rejected.push({ id: it && it.id, reason: `缺字段 ${missing.join('/')}` });
+        report.rejected.push({ id: it.id, source: label, reason: `缺字段 ${fails.join('/')}` });
         continue;
       }
       if (!isHttp(it.url) || !isHttp(it.source)) {
         report.new_rejected += 1;
-        report.rejected.push({ id: it.id, reason: 'url/source 不是官方 http(s) 链接' });
+        report.rejected.push({ id: it.id, source: label, reason: `url/source 不是官方 http(s)：${it.url}` });
         continue;
       }
       if (!CATS.includes(it.cat)) {
         report.new_rejected += 1;
-        report.rejected.push({ id: it.id, reason: `cat 不在 ${CATS.join('/')} 内：${it.cat}` });
+        report.rejected.push({ id: it.id, source: label, reason: `cat 不在 ${CATS.join('/')}：${it.cat}` });
         continue;
       }
       if (it.entry_type && !ENTRY_TYPES.includes(it.entry_type)) {
         report.new_rejected += 1;
-        report.rejected.push({ id: it.id, reason: `entry_type 非法：${it.entry_type}` });
+        report.rejected.push({ id: it.id, source: label, reason: `entry_type 非法：${it.entry_type}` });
         continue;
       }
+
+      // 跨批同一权益（命名差异大，靠别名表兜住）
+      const crossAlias = CROSS_BATCH_ALIAS[it.id];
+      if (crossAlias && byId.has(crossAlias)) {
+        const target = byId.get(crossAlias).it;
+        absorb(target, it);
+        report.duplicates_merged.push({ new_id: it.id, merged_into: crossAlias, source: label, reason: '跨批同一权益（显式别名），合并字段与证据' });
+        continue;
+      }
+
+      // 与现有 163 条同一权益（换 id/链接）
       const alias = SAME_AS_EXISTING[it.id];
       if (alias && byId.has(alias)) {
-        // 同一权益换 id：把新证据/额度文案补到已有条目，不新增条数
         const target = byId.get(alias).it;
-        target.value = it.value || target.value;
-        target.gain = it.gain || it.use_case || target.gain;
-        target.usage = it.use_case || target.usage;
-        target.howto = it.how_to_claim || target.howto;
-        target.conditions = it.conditions || target.conditions;
-        if (it.evidence && it.evidence.page_url) {
-          target.evidence = {
-            page_url: it.evidence.page_url,
-            http_status: Number(it.evidence.http_status) || 0,
-            bytes: Number(it.evidence.bytes) || 0,
-            excerpt: it.evidence.excerpt || '',
-            fetch_method: it.evidence.fetch_method || '',
-            checked_at: it.evidence.checked_at || '',
-          };
-          target.source = isHttp(it.source) ? it.source : target.source;
+        absorb(target, it);
+        report.duplicates_merged.push({ new_id: it.id, merged_into: alias, source: label, reason: '同一权益（不同 id/链接），保留已有条目并补新证据' });
+        continue;
+      }
+
+      // 跨批 / 与现有：先 id，再同链接，再同名
+      const key = `${normName(it.name)}|${normUrl(it.url)}|${it.cat}`;
+      const hitId = byId.get(it.id);
+      // 同链接只算「疑似」：必须同类目且名称相似，否则是两个不同产品共用落地页（如四川电信两档套餐）
+      let hitUrl = null;
+      for (const [k, rec] of byNameUrl) {
+        if (!k.endsWith(`|${normUrl(it.url)}`)) continue;
+        if (rec.it.cat !== it.cat) continue;
+        if (nameSim(rec.it.name, it.name) < 0.5) continue;
+        hitUrl = rec;
+        break;
+      }
+      const hit = hitId || hitUrl;
+      if (!hit && byNameUrl.get(key)) {
+        report.duplicates_merged.push({ new_id: it.id, merged_into: byNameUrl.get(key).it.id, source: label, reason: '同名同链接（同类目）', mode: 'absorb' });
+      }
+      if (hit) {
+        const keep = hit.it;
+        if (richness(it) > richness(keep)) {
+          // 新条目更完整：把新条目转正，旧条目并入
+          absorb(it, keep);
+          const adaptedW = adaptNew(it);
+          const idx = acceptedItems.findIndex((x) => x.id === keep.id);
+          const adaptedL = adaptNew({ ...keep, id: `${keep.id}@dup` });
+          if (idx >= 0) acceptedItems[idx] = adaptedW;
+          else acceptedItems.push(adaptedW);
+          byId.set(adaptedW.id, { it: adaptedW, file: 'curated-expansion.json' });
+          report.duplicates_merged.push({ new_id: keep.id, merged_into: adaptedW.id, source: label, reason: '同一权益（同链接/同名）且新条目更完整，保留新条目并合并旧条目字段' });
+          if (adaptedL) report.merged_away = (report.merged_away || 0) + 1;
+        } else {
+          absorb(keep, it);
+          report.duplicates_merged.push({ new_id: it.id, merged_into: keep.id, source: label, reason: '同一权益（同链接/同名），保留更完整的一条并合并字段' });
         }
-        if (it.verify_level && VERIFY_STATUS[it.verify_level]) target.status = VERIFY_STATUS[it.verify_level];
-        target.verified_at = it.verified_at || target.verified_at;
-        report.duplicates_merged.push({ new_id: it.id, merged_into: alias, reason: '同一权益（不同 id/链接），只保留已有条目并补新证据' });
         continue;
       }
-      const key = `${normName(it.name)}|${normUrl(it.url)}`;
-      if (byId.has(it.id) || byNameUrl.has(key)) {
-        report.new_rejected += 1;
-        report.rejected.push({ id: it.id, reason: 'id 或同名同链接已存在，跳过（不覆盖已核实版）' });
-        continue;
-      }
+
       const adapted = adaptNew(it);
       byId.set(adapted.id, { it: adapted, file: 'curated-expansion.json' });
-      byNameUrl.set(key, { it: adapted, file: 'curated-expansion.json' });
-      accepted.push(adapted);
+      byNameUrl.set(`${normName(adapted.name)}|${normUrl(adapted.url)}|${adapted.cat}`, { it: adapted, file: 'curated-expansion.json' });
+      acceptedItems.push(adapted);
     }
+
+    const accepted = acceptedItems;
     report.new_accepted = accepted.length;
     if (!CHECK_ONLY) {
-      // 幂等：重建 curated-expansion.json，只放本轮通过校验的新增条目
+      // 幂等：重建 curated-expansion.json = items.json 通过校验的条目 + 第二批全部通过校验的条目
       writeData(dir, 'curated-expansion.json', accepted);
-      console.log(`[merge] 已写入 data/curated-expansion.json：${accepted.length} 条`);
+      console.log(`[merge] 已写入 data/curated-expansion.json：${accepted.length} 条（池 ${pool.length}，跨批去重 ${report.duplicates_merged.length}）`);
     }
-    report.adaptations.push('new_items：related_ids 丢弃（交付里的交叉引用不是合并事实，合并只由 hub 同 host 规则产生）；use_case→usage、how_to_claim→howto、verify_level→status、evidence.fetch_method/checked_at→evidence.fetch_method/verified_at、丢弃外部预生成 tags（由 server 重算）、subcat 采信（限 7 值域）、校园活动按入口性质补 entry_type');
+    report.adaptations.push('多批：items.json + expansion2/*.json 统一走同一套硬门槛与去重；同一权益按完整度（A>B>C、字段数、有无原文）择优保留并合并另一条字段');
+    report.adaptations.push('new_items：related_ids 丢弃（交付里的交叉引用不是合并事实，合并只由 hub 同 host 规则产生）；use_case→usage、how_to_claim→howto、verify_level→status、evidence.fetch_method/checked_at→evidence.fetch_method/verified_at、丢弃外部预生成 tags（由 server 重算）、subcat 采信（限 15 值域）、校园活动按入口性质补 entry_type');
   }
 
   console.log('\n===== 合并结果 =====');
