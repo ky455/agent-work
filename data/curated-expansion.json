@@ -266,11 +266,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "aliyun-university",
-   "aliyun-bailian-new",
-   "aliyun-fc-free"
-  ],
   "school": null,
   "cond": {
    "student": "不限学生（产品新用户）",
@@ -329,10 +324,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "huawei-cloud-student-auth",
-   "huawei-edu-cert-exchange"
-  ],
   "school": null,
   "cond": {
    "student": "不限学生",
@@ -391,9 +382,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "aws-free-plan"
-  ],
   "school": null,
   "subcat": "学习资源",
   "cond": {
@@ -1045,9 +1033,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "cumcm-math-modeling"
-  ],
   "school": null,
   "cond": {
    "student": "面向本科生（college undergraduates）",
@@ -1107,10 +1092,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "cnsoftbei-16",
-   "huawei-ict-2026"
-  ],
   "school": null,
   "cond": {
    "student": "需全日制在校学生（含高职高专/本科/研究生，校方通知口径）",
@@ -1230,9 +1211,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "iflytek-spark-x26"
-  ],
   "school": null,
   "cond": {
    "student": "未限定学生（面向开发者，含学生）",
@@ -1291,9 +1269,6 @@
   "need_student": null,
   "undergrad_only": null,
   "grad_after": null,
-  "related_ids": [
-   "tianchi-competition"
-  ],
   "school": null,
   "cond": {
    "student": "未限定（部分赛道设高校组）",
@@ -1353,11 +1328,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "github-student-pack",
-   "hsd-huawei-ambassador",
-   "hcsd-huaweicloud"
-  ],
   "school": null,
   "cond": {
    "student": "需在校学生",
@@ -1418,9 +1388,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "iflytek-aidev-2026"
-  ],
   "school": null,
   "cond": {
    "student": "面向高校学生",
@@ -1481,9 +1448,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "gh-campus-experts"
-  ],
   "school": null,
   "cond": {
    "student": "需在校学生（按计划定位）",
@@ -1544,10 +1508,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "dxs-activity-hub",
-   "fanjiaxiang-2026"
-  ],
   "region": "北京",
   "school": null,
   "cond": {
@@ -1608,9 +1568,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "dxs-activity-hub"
-  ],
   "school": null,
   "cond": {
    "student": "需本校在籍学生（按学校开通）",
@@ -1671,10 +1628,6 @@
   "undergrad_only": null,
   "entry_type": "hub",
   "grad_after": null,
-  "related_ids": [
-   "zyz-beijing",
-   "dxs-activity-hub"
-  ],
   "school": null,
   "cond": {
    "student": "不限（在校生可报）",
@@ -1734,10 +1687,6 @@
   "undergrad_only": null,
   "entry_type": "apply",
   "grad_after": null,
-  "related_ids": [
-   "gh-campus-experts",
-   "mlsa-microsoft"
-  ],
   "school": null,
   "cond": {
    "student": "需在校大学生",

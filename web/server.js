@@ -320,7 +320,13 @@ function auditItems(items) {
     if (it.cat === '比赛' && !/评审|奖项|奖金|评奖|作品|提交|赛道/.test(cond))
       issues.push({ id: it.id, kind: '标为比赛但原文无评审/奖项/作品关键词，建议复核', level: 'warn' });
     if (it.listed && it.evidence_strength === 'C') issues.push({ id: it.id, kind: 'C 级证据仍在架' });
-    if (it.listed && it.entry_type !== 'claim' && it.entry_type !== 'apply' && it.entry_type !== 'hub')
+    if (String(it.eligibility_note || '').trim() && it.eligibility_state !== 'unparsed')
+      issues.push({ id: it.id, kind: '资格备注非空但状态为已解析（P0-1 回归）' });
+    if (it.eligibility_state === 'unparsed' && it.executable)
+      issues.push({ id: it.id, kind: '资格未解析却标记可照做（P0-1 回归）' });
+    // 有明确截止日的通知页允许上架（弱提示非报名入口），其余 notice/news/faq 不得上架
+    const datedNotice = ['notice', 'news', 'faq'].includes(it.entry_type) && it.date_known && it.deadline_state !== 'expired';
+    if (it.listed && !['claim', 'apply', 'hub'].includes(it.entry_type) && !datedNotice)
       issues.push({ id: it.id, kind: `入口类型 ${it.entry_type} 不应上架` });
   }
   return issues;
@@ -434,6 +440,12 @@ function provinceOf(text) {
  */
 function regionTag(cRegion, cond, all) {
   const src = String(cRegion || '').trim();
+  // 「大陆及港澳台」这类双适用范围：原文同时写了大陆和港澳台，不能只取港澳台（P0-2）
+  const cnHmt = src
+    ? RE_CN.test(src) && REGION_HMT.test(src)
+    : RE_CN.test(cond) && REGION_HMT.test(cond) && /及港澳台|和港澳台|含港澳台|港澳台/.test(cond);
+  if (cnHmt)
+    return tag('region-cn', '中国大陆（港澳台同享）', '地区', src ? 'field' : 'text', `原文：${(src || cond).slice(0, 40)}`);
   if (src) {
     if (REGION_HMT.test(src))
       return tag('region-hmt', '港澳台', '地区', 'field', `结构化条件：${src}`);
@@ -462,16 +474,24 @@ function regionTag(cRegion, cond, all) {
 }
 
 /** 地区结构化值：给画像矩阵用，不依赖标签文案 */
-function regionScopeOf(tags) {
+function regionScopes(tags, cond) {
   const has = (k) => tags.some((t) => t.key === k);
-  if (has('region-not-cn')) return 'not-cn';
-  if (has('region-hmt')) return 'hmt';
-  if (has('region-overseas')) return 'overseas';
-  if (has('region-prov')) return 'prov';
-  if (has('region-school')) return 'school';
-  if (has('region-online')) return 'global';
-  if (has('region-cn')) return 'cn';
-  return 'unknown';
+  if (has('region-not-cn')) return ['not-cn'];
+  const out = [];
+  if (has('region-cn')) out.push('cn');
+  if (has('region-hmt')) out.push('hmt');
+  if (has('region-overseas')) out.push('overseas');
+  if (has('region-prov')) out.push('prov');
+  if (has('region-school')) out.push('school');
+  if (has('region-online')) out.push('global');
+  // 标签被收敛成 region-cn，但原文写了大中华区（港澳台同享）
+  if (out.includes('cn') && /港澳台/.test(String(cond || '')) && !out.includes('hmt')) out.push('hmt');
+  return out.length ? out : ['unknown'];
+}
+
+/** 主地区（兼容旧字段 region_scope），多值看 region_scopes */
+function regionScopeOf(tags) {
+  return regionScopes(tags, '')[0];
 }
 
 const SUBCAT_RULES = [
@@ -500,6 +520,13 @@ function resolveEntryType(base) {
   const t = String(base.entry_type || '').toLowerCase();
   if (ENTRY_TYPES.includes(t)) return t;
   return DEFAULT_ENTRY_BY_CAT[base.cat] || 'notice';
+}
+
+/** 只按日历日判过期（时区未知不算过期） */
+function isExpiredItem(item) {
+  if (!item.deadline || item.deadline_tz === 'unknown') return false;
+  const d = dayDiff(item.deadline, item.deadline_tz || TZ_CN, Date.now());
+  return d !== null && d < 0;
 }
 
 function eligibilityStateOf(conditions) {
@@ -1122,6 +1149,7 @@ function finalize(base) {
     deadline_tz: base.deadline_tz,
     grad_after: base.grad_after || null,
     related_ids: base.related_ids || null,
+    related_titles: base.related_titles || null,
     stale: base.stale === true,
     stale_reason: base.stale_reason || '',
   };
@@ -1137,27 +1165,47 @@ function finalize(base) {
   out.entry_type = resolveEntryType(base);
   out.deadline_tz = base.deadline_tz === 'unknown' ? 'unknown' : TZ_CN;
   out.date_known = !!out.deadline;
+  if (!out.date_known && /人工录入|人工核实|内部口径|常设 \/ 无固定截止/.test(String(out.deadline_note || '')))
+    out.deadline_note = '官网未公布具体日期';
   out.subcat = SUBCATS.includes(base.subcat) ? base.subcat : subcatOf(out);
   out.group_key = out.source_key === 'openrouter' ? 'openrouter' : out.source_key === 'devpost' ? 'devpost' : null;
   // dedupe_group 才是「同一领取动作」：一次注册、一个 key、一个额度池
   out.dedupe_group = out.source_key === 'openrouter' ? 'openrouter' : null;
-  out.region_scope = regionScopeOf(out.tags);
-  out.eligibility_state =
-    base.eligibility_unparsed === true ? 'unparsed' : eligibilityStateOf(out.conditions);
+  out.region_scopes = regionScopes(out.tags, out.conditions);
+  out.region_scope = out.region_scopes[0];
+  // 快照回落的条目不会再经过源解析，必须把「资格未解析」这个结论本身带着走：
+  // 只要标记/状态/备注任一为未解析，就保持未解析，禁止用 conditions 重算成 parsed（P0-1）
   out.eligibility_note = base.eligibility_note || '';
+  out.eligibility_unparsed =
+    base.eligibility_unparsed === true ||
+    base.eligibility_state === 'unparsed' ||
+    !!String(out.eligibility_note).trim();
+  out.eligibility_state = out.eligibility_unparsed ? 'unparsed' : eligibilityStateOf(out.conditions);
   out.evidence_strength = evidenceStrengthOf(out.evidence, out.origin, base.verify_level);
   out.howto_template = base.howto_template === true;
   out.url_valid = out.entry_type === 'claim' || out.entry_type === 'apply';
+  // 有明确截止日的官方通知页：保留可见（只作弱提示「非报名入口」），不再一刀切隐藏（P1-7/P2-13b）
+  const datedNotice =
+    ['notice', 'news', 'faq'].includes(out.entry_type) && out.date_known && !isExpiredItem(out);
+  out.entry_pending = !out.url_valid && out.entry_type !== 'hub' && !datedNotice;
   out.listed =
     base.listed !== false &&
     out.evidence_strength !== 'C' &&
-    (out.url_valid || (out.entry_type === 'hub' && out.hub_url === true));
+    (out.url_valid || (out.entry_type === 'hub' && out.hub_url === true) || datedNotice);
   out.hidden_reason = out.listed
     ? ''
     : base.hidden_reason ||
       (out.evidence_strength === 'C'
         ? 'C 级证据（无来源页或无原文摘录），不上架'
         : `入口类型 ${out.entry_type} 不是报名/领取页，需补正文入口`);
+  out.entry_note =
+    out.entry_type === 'hub'
+      ? '这是活动总入口，具体活动在页内'
+      : out.entry_pending
+        ? '官方通知页 · 未找到报名入口，点开只能看要求'
+        : datedNotice
+          ? '官方通知页 · 非报名入口（有明确截止日，先看要求再找入口）'
+          : '';
   out.executable =
     out.listed &&
     out.url_valid &&
@@ -1241,6 +1289,7 @@ function manualToBase(raw, details) {
     deadline_tz: raw.deadline_tz,
     grad_after: raw.grad_after || null,
     related_ids: raw.related_ids || null,
+    related_titles: raw.related_titles || null,
     verify_level: raw.verify_level || '',
     // 证据：优先用数据里已核实的真实来源页 + 原文摘录（evidence-fixes.json 产物）；
     // 没有时退回真实 source + 条件原文摘录，绝不写 data/*.json 文件名
@@ -1558,6 +1607,7 @@ async function buildFeed() {
     keeper.executable = false;
     for (const it of sorted.slice(1)) {
       keeper.related_ids = [...(keeper.related_ids || []), it.id];
+      keeper.related_titles = [...(keeper.related_titles || []), it.name];
       hubMerged.push({
         dropped_id: it.id,
         dropped_name: it.name,
@@ -1762,6 +1812,7 @@ function linkSummary(items) {
     byUrl.set(it.url, rec);
   }
   const now = Date.now();
+  let probed = 0;
   let checked = 0;
   let ok = 0;
   let blocked = 0;
@@ -1771,12 +1822,15 @@ function linkSummary(items) {
   let staleCheck = 0;
   const methods = { HEAD: 0, GET: 0 };
   const dead = [];
+  const errorUrls = [];
   const blockedList = [];
   for (const [url, rec] of byUrl) {
     const st = linkState.get(url);
     if (!st || !st.checked_at_ms) continue;
-    checked += 1;
+    probed += 1;
     methods[st.method === 'HEAD' ? 'HEAD' : 'GET'] += 1;
+    // 探测失败（网络错误/TLS/超时）不算「已检测」：没有结论就不能冒充覆盖率（P1-3）
+    if (st.state !== 'error') checked += 1;
     if (now - st.checked_at_ms > 24 * 3600 * 1000) staleCheck += 1;
     if (st.state === 'ok') ok += 1;
     else if (st.state === 'blocked') {
@@ -1795,21 +1849,28 @@ function linkSummary(items) {
           ids: rec.ids,
         });
       }
-    } else error += 1;
+    } else {
+      error += 1;
+      errorUrls.push(url);
+    }
   }
-  const fresh = checked
+  const fresh = probed
     ? Math.min(...[...byUrl.keys()].map((u) => (linkState.get(u) || {}).checked_at_ms || now))
     : 0;
+  const undetermined = error + deadPending;
   return {
     unique: byUrl.size,
     total_items: items.length,
     shared_items: items.length - byUrl.size,
     checked,
-    unverified: byUrl.size - checked,
+    probed,
+    undetermined,
+    unverified: byUrl.size - checked - undetermined,
     ok,
     blocked,
     blocked_list: blockedList,
     error,
+    error_urls: errorUrls,
     dead_confirmed: deadConfirmed,
     dead_pending: deadPending,
     dead,
@@ -1818,7 +1879,7 @@ function linkSummary(items) {
     running: linkRunning,
     fresh_at: fresh ? new Date(fresh).toISOString() : null,
     coverage_pct: byUrl.size ? Math.round((checked / byUrl.size) * 100) : 0,
-    note: 'dead 只统计 GET 复核确认的；HEAD 成功才算 HEAD，其余一律 GET 复核',
+    note: 'dead 只统计 GET 复核确认的；state=error（网络错误/TLS/超时）不计入已检测，单列为「未判定」',
   };
 }
 
@@ -1853,7 +1914,8 @@ function serialize(feedData, cacheHit) {
   for (const it of items) {
     for (const t of it.tags) {
       const k = `${t.group}|${t.key}`;
-      const cur = catalogMap.get(k) || { key: t.key, label: t.label, group: t.group, kind: t.kind, count: 0, why: t.why || '' };
+      const label = t.key === 'region-prov' ? '分省（按条目）' : t.label;
+      const cur = catalogMap.get(k) || { key: t.key, label, group: t.group, kind: t.kind, count: 0, why: t.why || '' };
       cur.count += 1;
       catalogMap.set(k, cur);
     }
@@ -1946,6 +2008,8 @@ function serialize(feedData, cacheHit) {
     link: {
       unique: link.unique,
       checked: link.checked,
+      probed: link.probed,
+      undetermined: link.undetermined,
       dead: link.dead_confirmed,
       dead_pending: link.dead_pending,
       blocked: link.blocked,
@@ -1991,12 +2055,15 @@ function serialize(feedData, cacheHit) {
       unique_urls: link.unique,
       shared_items: link.shared_items,
       checked: link.checked,
+      probed: link.probed,
+      undetermined: link.undetermined,
       unverified: link.unverified,
       confirmed_dead: link.dead_confirmed,
       pending_reverify: link.dead_pending,
       ok: link.ok,
       blocked: link.blocked,
       blocked_list: link.blocked_list,
+      error_urls: link.error_urls,
       dead: link.dead,
       methods: link.methods,
       stale_check: link.stale_check,

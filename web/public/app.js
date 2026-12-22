@@ -166,24 +166,31 @@ function profileVerdict(item, p) {
   const notInSchool = p.degree === '非在校' || p.grade === '已毕业';
 
   if (notInSchool && item.need_student === true) blocks.push('该条目需要在校学生身份');
-  if (p.degree === '专科' && hasTag(item, 'bachelor-plus')) blocks.push('原文注明仅本科及以上');
-  if (p.degree === '专科' && hasTag(item, 'degree-partial'))
-    unknowns.push('原文只列本科/硕士/博士，未提专科，需自行确认');
+
+  // 学历：原文没写学历 ≠ 你能领；专科只列本硕博也是「未能判定」（P1-9，原来的 bachelor-plus 键在 tag_catalog 里不存在，规则永不触发）
+  if (hasTag(item, 'degree-unknown')) unknowns.push('原文未写学历要求，机器无依据判定你是否符合');
+  else if (p.degree === '专科' && hasTag(item, 'degree-partial')) unknowns.push('原文只列本科/硕士/博士，未提专科，需自行确认');
+  else if (p.degree === '专科' && hasTag(item, 'bachelor-plus')) blocks.push('原文注明仅本科及以上');
+
   if (p.email === '无' && item.need_email === true) blocks.push('需要学校邮箱，你目前没有');
   if (p.card === '无' && item.need_card === true) blocks.push('需要信用卡／外币卡，你目前没有');
 
-  // 地区矩阵：region-cn 只给大陆；region-hmt/overseas 大陆不适用；global 不拦
-  const scope = item.region_scope || 'unknown';
-  if (p.region === '中国大陆' && (scope === 'hmt' || scope === 'overseas' || scope === 'not-cn'))
-    blocks.push(scope === 'hmt' ? '该条目仅港澳台适用' : '该条目在中国大陆不适用');
-  if (p.region === '港澳台' && scope === 'cn') blocks.push('该条目标注中国大陆专用');
-  if (p.region === '港澳台' && scope === 'overseas') blocks.push('该条目仅海外（非港澳台）适用');
-  if (p.region === '海外' && scope === 'cn') blocks.push('该条目标注中国大陆专用');
-  if (p.region === '海外' && scope === 'hmt') blocks.push('该条目仅港澳台适用');
+  // 地区：按集合判断（「大陆及港澳台」不能只算港澳台，P0-2）
+  const scopes = item.region_scopes && item.region_scopes.length ? item.region_scopes : [item.region_scope || 'unknown'];
+  const regionUnknown = scopes.length === 1 && scopes[0] === 'unknown';
+  const cnOk = scopes.some((x) => x === 'cn' || x === 'global' || x === 'prov' || x === 'school');
+  const hmtOk = scopes.some((x) => x === 'hmt' || x === 'global');
+  const overseasOk = scopes.some((x) => x === 'overseas' || x === 'global');
+  if (!regionUnknown) {
+    if (p.region === '中国大陆' && !cnOk)
+      blocks.push(scopes.includes('hmt') ? '该条目仅港澳台适用' : scopes.includes('not-cn') ? '原文标注中国大陆不适用' : '该条目在中国大陆不适用');
+    if (p.region === '港澳台' && !hmtOk) blocks.push(cnOk ? '该条目标注中国大陆专用' : '该条目仅海外（非港澳台）适用');
+    if (p.region === '海外' && !overseasOk) blocks.push(cnOk ? '该条目标注中国大陆专用' : '该条目仅港澳台适用');
+  }
 
   if (p.cats.length && !p.cats.includes(item.cat)) blocks.push(`类别不在你勾选的「${p.cats.join(' / ')}」内`);
 
-  if (!blocks.length && item.eligibility_state === 'unparsed')
+  if (item.eligibility_state === 'unparsed')
     unknowns.push('官方原文未给出可判定资格（机器未解析），需到官方页确认');
 
   return { blocks, unknowns, verdict: blocks.length ? 'no' : unknowns.length ? 'unknown' : 'yes' };
@@ -225,12 +232,14 @@ function renderStatus() {
   const sharedTip = (lc.shared_detail || []).map((s) => `${s.ids.length} 条共用：${s.url}`).join('\n');
 
   // 链接三态：没检测完不显示「失效 0 条」
+  // 已检测 = 有结论（ok/受限/失效）；网络错误单列「未判定」，不冒充覆盖率（P1-3）
+  const undetermined = lc.undetermined || 0;
   const linkLine =
     lc.running && lc.checked < lc.unique_urls
       ? `链接检测中 ${lc.checked}/${lc.unique_urls}`
       : lc.checked < lc.unique_urls
-        ? `链接未检测 ${lc.checked}/${lc.unique_urls} · 失效 —`
-        : `链接已检测 ${lc.checked}/${lc.unique_urls}（GET 复核）· 失联 ${lc.confirmed_dead} · 复核中 ${lc.pending_reverify}`;
+        ? `链接已检测 ${lc.checked}/${lc.unique_urls} · 未判定 ${undetermined} · 失效 —`
+        : `链接已检测 ${lc.checked}/${lc.unique_urls}（GET 复核）· 失联 ${lc.confirmed_dead} · 未判定 ${undetermined} · 覆盖率 ${lc.coverage_pct}%`;
 
   el.dataStamp.innerHTML =
     `数据生成 ${gen.toLocaleString('zh-CN', { hour12: false })}（${ageMin} 分钟前）· ` +
@@ -250,7 +259,8 @@ function renderStatus() {
   }
 
   const items = f.items;
-  const deadShown = lc.checked >= lc.unique_urls ? lc.confirmed_dead : '—';
+  const allConclusive = lc.checked >= lc.unique_urls && !(lc.undetermined > 0);
+  const deadShown = allConclusive ? lc.confirmed_dead : lc.checked >= lc.unique_urls ? `${lc.confirmed_dead}*` : '—';
   const manualVerified = items.filter((i) => i.origin === 'manual' && /已核实|多源一致/.test(i.status || '')).length;
   const apiVerified = items.filter((i) => i.origin === 'api').length;
 
@@ -259,13 +269,21 @@ function renderStatus() {
   document.querySelector('[data-stat="urgent"]').textContent = String(recon.urgent);
   document.querySelector('[data-stat="eligibility"]').textContent = String(recon.eligibility_parsed);
   document.querySelector('[data-stat="dead"]').textContent = String(deadShown);
-  document.querySelector('[data-stat="verifiedNote"]').textContent = `人工核实 ${manualVerified} · 官方接口 ${apiVerified}`;
+  document.querySelector('[data-stat="deadNote"]').textContent = lc.undetermined
+    ? `链接失效（${lc.undetermined} 条未判定）`
+    : '链接失效';
+  document.querySelector('[data-stat="dead"]').title = lc.undetermined
+    ? `${lc.undetermined} 个链接探测时网络失败/超时（TLS、反爬），不算已检测也不算失效：${lc.error_urls ? lc.error_urls.join(' ') : ''}`
+    : 'GET 复核后仍 404/410 才算失效';
+  const pendingVerify = items.filter((i) => i.origin === 'manual' && /待核实/.test(i.status || '')).length;
+  document.querySelector('[data-stat="verifiedNote"]').textContent =
+    `人工已核实 ${manualVerified} · 待核实 ${pendingVerify} · 官方接口 ${apiVerified}`;
 
   el.footStats.textContent =
     `当前 ${items.length} 条 · 独立权益 ${recon.independent_benefits} 项（同组折叠 ${recon.collapsed} 条）· ` +
     `字段完整 ${recon.field_complete}/${recon.total} · 可照做 ${recon.executable} · 资格已解析 ${recon.eligibility_parsed}/${recon.total} · ` +
     `7 天内到期 ${recon.urgent} 条 · 已过期 ${recon.expired} 条 · 时区未标 ${recon.tz_unknown} 条 · ` +
-    `链接失效 ${deadShown} 条 · 入口待补 ${recon.hidden_entry} 条 · 合并去重 ${recon.merged} 条 · ${f.generated_at}`;
+    `链接失效 ${deadShown} 条（未判定 ${undetermined}）· 入口待补 ${recon.hidden_entry} 条 · 合并去重 ${recon.merged} 条 · ${f.generated_at}`;
 
   document.querySelectorAll('[data-expired-toggle]').forEach((c) => {
     c.checked = state.showExpired;
@@ -446,11 +464,13 @@ function cardHtml(item, verdict) {
   const riskRow = item.risk ? `<p class="risk-row"><b>风险</b><span>${esc(item.risk)}</span></p>` : '';
 
   const verdictRow =
-    verdict && verdict.blocks.length
-      ? `<p class="blockers"><b>不符合你的画像：</b>${verdict.blocks.map((b) => esc(b)).join('；')}</p>`
-      : verdict && verdict.unknowns.length
-        ? `<p class="blockers blockers--unknown"><b>未能判定：</b>${verdict.unknowns.map((b) => esc(b)).join('；')}</p>`
-        : '';
+    verdict && (verdict.blocks.length || verdict.unknowns.length)
+      ? `${verdict.blocks.length ? `<p class="blockers"><b>不符合你的画像：</b>${verdict.blocks.map((b) => esc(b)).join('；')}</p>` : ''}${
+          verdict.unknowns.length
+            ? `<p class="blockers blockers--unknown"><b>未能判定：</b>${verdict.unknowns.map((b) => esc(b)).join('；')}</p>`
+            : ''
+        }`
+      : '';
 
   const gradeRow =
     state.view === 'profile' && !profileIsEmpty(state.profile) && gradeNote(item, state.profile)
@@ -464,7 +484,17 @@ function cardHtml(item, verdict) {
         ? `<span class="badge-recheck" title="${esc(li.title)}">链接复核中</span>`
         : li.kind === 'blocked'
           ? `<span class="badge-blocked" title="${esc(li.title)}">访问受限</span>`
-          : '';
+          : li.kind === 'error'
+            ? `<span class="badge-error" title="${esc(li.title)}">检测失败（未判死）</span>`
+            : '';
+
+  const expiredBadge = dl.kind === 'expired' ? `<span class="badge-expired">已结束</span>` : '';
+  const entryBadge =
+    item.listed && item.entry_note && item.entry_type !== 'hub'
+      ? `<span class="badge-entry" title="${esc(item.entry_note)}">官方通知页 · 非报名入口</span>`
+      : !item.listed && item.hidden_reason
+        ? `<span class="badge-entry" title="${esc(item.hidden_reason)}">入口待补</span>`
+        : '';
 
   const autoBadge =
     item.auto_check && item.auto_check.length
@@ -475,15 +505,39 @@ function cardHtml(item, verdict) {
     ? `<span class="badge-stale" title="${esc(item.stale_reason || '该来源本次抓取失败，展示上次成功数据')}">未更新（快照）</span>`
     : '';
 
-  const ctaLabel = dead ? '链接可能失效' : item.entry_type === 'hub' ? '打开总入口' : item.cat === '比赛' ? '去报名' : '去领取';
-  const ctaCls = dead ? 'btn btn--ghost' : 'btn';
+  const expired = dl.kind === 'expired';
+  const ctaLabel = expired
+    ? '已结束 · 看公告'
+    : dead
+      ? '链接可能失效'
+      : !item.listed
+        ? '看通知（入口待补）'
+        : item.entry_type === 'hub'
+          ? '打开总入口'
+          : item.entry_type === 'notice' || item.entry_type === 'news'
+            ? '看官方通知'
+            : item.cat === '比赛'
+              ? '去报名'
+              : '去领取';
+  const ctaCls = expired || dead || !item.listed ? 'btn btn--ghost' : 'btn';
 
   const hubNote =
     item.entry_type === 'hub'
       ? `<p class="hub-note"><b>这是活动总入口</b>，具体活动在页内${
-          item.related_ids && item.related_ids.length ? `；另 ${item.related_ids.length} 条同入口活动已并入本条` : ''
+          item.related_ids && item.related_ids.length
+            ? `；另 ${item.related_ids.length} 条同入口活动已并入本条：${(item.related_titles || item.related_ids)
+                .map((t) => esc(String(t).slice(0, 22)))
+                .join('、')}`
+            : ''
         }</p>`
       : '';
+
+  const entryNote =
+    !item.listed && item.hidden_reason
+      ? `<p class="entry-note"><b>入口待补</b>${esc(item.hidden_reason)}</p>`
+      : item.entry_note && item.entry_type !== 'hub' && item.listed
+        ? `<p class="entry-note entry-note--weak"><b>入口说明</b>${esc(item.entry_note)}</p>`
+        : '';
 
   const eligibilityNote =
     item.eligibility_state === 'unparsed' && item.eligibility_note
@@ -496,6 +550,8 @@ function cardHtml(item, verdict) {
       ${verifyBadge(item)}
       ${autoBadge}
       ${staleBadge}
+      ${expiredBadge}
+      ${entryBadge}
       ${deadBadge}
     </div>
     <h3 class="card-title"><a href="${esc(item.url)}" target="_blank" rel="noreferrer noopener">${esc(item.name)}</a></h3>
@@ -510,6 +566,7 @@ function cardHtml(item, verdict) {
     ${verdictRow}
     ${gradeRow}
     ${hubNote}
+    ${entryNote}
     ${item.conditions ? `<p class="conds-block"><b>条件原文</b><br />${esc(item.conditions)}</p>` : ''}
     ${eligibilityNote}
     ${riskRow}
@@ -659,7 +716,9 @@ function renderList() {
     parts.push(`画像三桶：符合 ${yes} · 不符合 ${no} · 未能判定 ${unknown}`);
   }
   if (!state.showExpired) parts.push('已隐藏过期条目');
-  if (!state.showHidden) parts.push('已隐藏入口待补条目');
+  if (!state.showHidden)
+    parts.push(`已隐藏入口待补 ${state.feed.items.filter((i) => !i.listed).length} 条（通知/资讯页，不可直接报名）`);
+  else parts.push(`含 ${state.feed.items.filter((i) => !i.listed).length} 条入口待补（不可直接报名）`);
   el.resultMeta.innerHTML = parts.join(' · ');
 }
 
@@ -921,7 +980,8 @@ el.profilePanel.hidden = state.view !== 'profile';
 loadFeed(false).catch((err) => {
   el.grid.innerHTML = '';
   el.empty.hidden = false;
-  el.resultMeta.textContent = `数据加载失败：${err.message}`;
+  el.resultMeta.textContent = '数据暂时取不到（接口未响应），不是没有符合条件的条目。请稍后点「重新抓取」。';
+  console.error('[feed] 加载失败', err);
   el.staleBanner.hidden = false;
   el.staleBanner.textContent = '⚠ 数据可能未更新：接口请求失败，请稍后点「重新抓取」。页面不会显示空列表或假数据。';
 });

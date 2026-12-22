@@ -84,8 +84,13 @@ function main() {
     check('标签回扫 0 处矛盾', payload.audit.issues.length === 0, JSON.stringify(payload.audit.issues.slice(0, 6)));
     if (payload.audit.warnings.length) check('分类提示（非阻塞）', true, `${payload.audit.warnings.length} 条待人工复核：${[...new Set(payload.audit.warnings.map((w) => w.kind))].join(' / ')}`);
     // 12. 入口类型合法性
-    const badEntry = items.filter((i) => i.listed && !['claim', 'apply', 'hub'].includes(i.entry_type));
-    check('上架条目入口类型 ∈ {claim,apply,hub}', badEntry.length === 0, badEntry.map((i) => `${i.id}:${i.entry_type}`).join(', ') || 'ok');
+    const badEntry = items.filter(
+      (i) =>
+        i.listed &&
+        !['claim', 'apply', 'hub'].includes(i.entry_type) &&
+        !(i.date_known && i.deadline_state !== 'expired')
+    );
+    check('上架入口仅 claim/apply/hub（或带截止日的通知页）', badEntry.length === 0, badEntry.map((i) => `${i.id}:${i.entry_type}`).join(', ') || 'ok');
     // 13. hub 同 host 只留 1 条
     const hubHosts = {};
     for (const i of items.filter((x) => x.listed && x.entry_type === 'hub')) {
@@ -108,6 +113,24 @@ function main() {
     // 16. 人工条目证据不是文件名
     const fileEvidence = items.filter((i) => i.evidence && /data\/.*\.json/.test(String(i.evidence.page_url)));
     check('取证不出现 data/*.json', fileEvidence.length === 0, `${fileEvidence.length} 条`);
+
+    // 17. 资格未解析不变量（快照回落路径回归护栏）
+    const badElig = items.filter((i) => String(i.eligibility_note || '').trim() && i.eligibility_state !== 'unparsed');
+    const execUnparsed = items.filter((i) => i.eligibility_state === 'unparsed' && i.executable);
+    check('备注非空 ⇒ 资格未解析', badElig.length === 0, `${badElig.length} 条矛盾`);
+    check('资格未解析 ⇒ 不可照做', execUnparsed.length === 0, `${execUnparsed.length} 条`);
+    // 18. 链接覆盖率口径：error 不计入已检测
+    const lc2 = payload.link_check;
+    check(
+      '已检测 = 有结论数（不含探测失败）',
+      lc2.checked === lc2.ok + lc2.blocked + lc2.confirmed_dead,
+      `checked ${lc2.checked} vs ok ${lc2.ok}+blocked ${lc2.blocked}+dead ${lc2.confirmed_dead}`
+    );
+    check(
+      '覆盖率 = 已检测 / 唯一链接',
+      lc2.coverage_pct === Math.round((lc2.checked / lc2.unique_urls) * 100),
+      `${lc2.coverage_pct}% = ${lc2.checked}/${lc2.unique_urls}（未判定 ${lc2.undetermined}）`
+    );
 
     const failed = checks.filter((c) => !c.ok);
     console.log('\n===== 对账自查 =====');

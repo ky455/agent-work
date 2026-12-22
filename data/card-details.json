@@ -1,251 +1,251 @@
 {
-  "_comment": "卡面三要素补充层：按 id 合并进底座条目，只补「能得到什么/能用来做什么/怎么领」，不改核实状态与来源。可由后续新增文件覆盖同 id 字段。",
-  "items": [
-    {
-      "id": "trae-contest",
-      "gain": "现金奖合计 13.9 万元；优秀奖 300 名各 200 元京东卡",
-      "usage": "用 TRAE 完成一个作品参赛，方向偏 AI 编程与校园生活场景",
-      "howto": "① 扫码进官方飞书群完成报名；② 用 TRAE 做出作品；③ 到官方论坛帖提交（截止 2026-12-25）"
-    },
-    {
-      "id": "google-ai-student",
-      "gain": "美国高校生 AI Pro 免费 1 年；140+ 市场 AI Plus 免费 1 年（到期自动续费付费档）",
-      "usage": "用 Gemini 高级模型、NotebookLM、2TB 存储做作业与研究",
-      "howto": "① one.google.com/ai-student；② SheerID 验证学籍；③ 绑付款方式后领取（中国大陆不在支持地区）"
-    },
-    {
-      "id": "tencent-tokenhub-new",
-      "gain": "每个模型 100 万 Token 免费，主账号维度额度共享",
-      "usage": "调腾讯云 TokenHub 上的语言/多模态模型做对话、写作、图文生成",
-      "howto": "① 开通 TokenHub 主账号；② 模型广场手动领取，或首次 API 调用自动发放；③ 额度 1 年内有效"
-    },
-    {
-      "id": "qiniu-conatus",
-      "gain": "实名后每日 1 亿 Token；单笔充值满 100 元后每日上限 10 亿",
-      "usage": "跑 1M 超长上下文、128K 长输出的推理与批量生成",
-      "howto": "① 登录并实名；② 建 API Key；③ 调用 qiniu/conatus-free（每日 0 点重置）"
-    },
-    {
-      "id": "scnet-maas-new",
-      "gain": "新客免费 1000 万 Token（GLM-5.3-Flash，1024K 上下文）",
-      "usage": "用国产大模型做长文档处理、代码与文本推理",
-      "howto": "① 手机号注册+实名；② 活动页领取；③ 到账后 30 天内使用"
-    },
-    {
-      "id": "mobilecloud-moma",
-      "gain": "2500 万 Token（仅部分自营模型）",
-      "usage": "日常对话与文本处理；限流 3000 Token/分钟，不适合批量任务",
-      "howto": "① 移动云账号实名；② 领取体验包；③ 30 天内调用支持的自营模型"
-    },
-    {
-      "id": "siliconflow-referral",
-      "gain": "实名认证领 16 元通用代金券；邀请好友双方各 16 元",
-      "usage": "抵扣硅基流动平台上的模型 API 调用费",
-      "howto": "① 手机号注册并实名；② 活动中心手动领券；③ 券 180 天内有效"
-    },
-    {
-      "id": "sanchuang",
-      "gain": "校赛—省赛—全国赛晋级通道与学科竞赛获奖",
-      "usage": "以团队电商/创业项目参赛，可写进竞赛履历与简历",
-      "howto": "① 先看本校校赛通知；② 组队报名；③ 全国报名截止 2027-01-20"
-    },
-    {
-      "id": "career-plan",
-      "gain": "成长/就业赛道，逐级晋级全国总决赛",
-      "usage": "用职业规划作品参赛，积累就业竞争力材料",
-      "howto": "① 问辅导员/就业中心确认校赛时间；② 报名参赛；③ 截止不晚于 2027-01-31"
-    },
-    {
-      "id": "zhipu-bigmodel-new",
-      "gain": "新用户资源包合计 2000 万 Token；GLM Flash 系列长期免费",
-      "usage": "调 GLM 系列做推理、搜索增强、图片/视频生成",
-      "howto": "① 邮箱注册+手机验证；② 资源包自动到账；③ 在控制台看各分项到期日"
-    },
-    {
-      "id": "aliyun-university",
-      "gain": "300 元无门槛抵扣金（每人每 12 个月 1 张）+ 99 元/年学生机 ECS",
-      "usage": "买云服务器、数据库、对象存储等；300 元券与 99 元学生机不叠加",
-      "howto": "① 学信网完成学生认证；② 阿里云实名；③ 云工开物页领券并下单"
-    },
-    {
-      "id": "github-student-pack",
-      "gain": "GitHub Pro + Copilot Student + Codespaces 180 核时/月 + 80 余家合作方福利",
-      "usage": "私有仓库、AI 补全、云端开发环境，以及包内的域名/数据库/域名证书等子福利",
-      "howto": "① 学校邮箱或在读证明申请；② 审核通过；③ 在包页逐个子项兑换（每月复核资格）"
-    },
-    {
-      "id": "azure-students",
-      "gain": "$100 额度/12 个月 + 20 余项热门服务 + 65 项始终免费服务",
-      "usage": "开虚拟机、部署网站、跑 Azure OpenAI 等实验",
-      "howto": "① 学校邮箱注册；② 完成学术身份验证；③ 在校期间每年续订"
-    },
-    {
-      "id": "jetbrains-student",
-      "gain": "10 款专业 IDE 免费（IDEA Ultimate / PyCharm Pro 等）+ Academy 课程",
-      "usage": "写 Java/Python/前端/数据库开发，仅限非商业学习用途",
-      "howto": "① 用大学邮箱、ISIC 或 GitHub 学生包验证；② 每年续期（申请表单被 robots 禁止抓取，此处只存链接）"
-    },
-    {
-      "id": "notion-education",
-      "gain": "单人工作区免费 Plus 级功能：10GB 存储、100 访客、30 天历史",
-      "usage": "做课程笔记、项目管理、社团协作页面",
-      "howto": "① 学校邮箱须为账号主邮箱；② 提交教育申请；③ 每年用学校邮箱复核"
-    },
-    {
-      "id": "figma-education",
-      "gain": "Professional 团队功能免费（含每月 AI credits）",
-      "usage": "做 UI/UX 设计、原型、课堂小组协作",
-      "howto": "① 学校邮箱注册；② 走 SheerID 教育验证；③ 学生资格 1 年后重新申请"
-    },
-    {
-      "id": "zed-student",
-      "gain": "Zed Pro 免费 1 年：每月 $10 AI 额度 + 无限编辑预测",
-      "usage": "AI 辅助写代码、多人实时协作编辑",
-      "howto": "① GitHub 账号满 30 天；② 大学邮箱；③ 在 zed.dev/education 申请，12 个月后自动降级"
-    },
-    {
-      "id": "tencent-campus",
-      "gain": "校园云服务器 2 核 2G 25.92 元/3 月、2 核 4G 46.43 元/3 月（付费优惠）",
-      "usage": "搭个人站、跑实验、部署课程项目；云服务器限购 1 台",
-      "howto": "① 完成腾讯云学生认证；② 云+校园页选配置与时长；③ 下单购买"
-    },
-    {
-      "id": "aws-free-plan",
-      "gain": "新账号 $100 赠金 + 完成活动再得最高 $100；30 余项服务始终免费",
-      "usage": "开 EC2 / S3 / Lambda 等服务做课程实验与练手",
-      "howto": "① 注册 AWS 新账号；② 完成入门活动领赠金；③ 6 个月内用完，到期自动关户"
-    },
-    {
-      "id": "vyce-vps-mini",
-      "gain": "1 核 2G / 6G 盘免费 VPS，root SSH，公网 IPv6",
-      "usage": "练 Linux、跑轻量服务、做反向代理实验",
-      "howto": "① GitHub 账号满 30 天登录；② 申请免费机（名额有限）；③ 控制台手动续期，停机 3 天删除"
-    },
-    {
-      "id": "1password-student",
-      "gain": "1Password 个人版免费（GitHub 学生包内，现行口径 2 年）",
-      "usage": "存密码与通行密钥，跨设备同步，开发者工具可用",
-      "howto": "① 先拿到 GitHub 学生包；② 包内兑换 1Password；③ 到期前迁出密码或取消订阅"
-    },
-    {
-      "id": "heroku-student",
-      "gain": "$13/月额度 × 24 个月",
-      "usage": "部署 Web 应用与后端服务，跑课程项目",
-      "howto": "① GitHub 学生包验证；② 包内兑换；③ 绑卡后注意超额扣费"
-    },
-    {
-      "id": "mongodb-student",
-      "gain": "$50 MongoDB Atlas 额度",
-      "usage": "托管 MongoDB 数据库，做课程项目后端",
-      "howto": "① GitHub 学生包验证；② 领取兑换码；③ 90 天内使用"
-    },
-    {
-      "id": "apple-education-cn",
-      "gain": "教育价对比同款普通价：Mac 省 400–1600 元、iPad 省 200–900 元、Apple Watch 省 200–700 元；iPhone 当前无差价",
-      "usage": "买 Mac / iPad / Watch 等自用学习设备，Mac 与 iPad 每年各限购 1 台",
-      "howto": "① 进教育商店选机型与配置；② 结账走 UNiDAYS 验证（教育邮箱或学生证/录取通知书）；③ 也可到直营店现场验证购买"
-    },
-    {
-      "id": "canva-education",
-      "gain": "K-12 师生免费 Pro 级功能；高校生仅在所属学校购买 Canva for Campus 时免费",
-      "usage": "做海报、演示、课程材料与社团宣传图",
-      "howto": "① K-12 教师完成验证；② 邀请学生加入班级；③ 高校生先确认学校是否采购 Campus"
-    },
-    {
-      "id": "autodesk-education",
-      "gain": "AutoCAD / Fusion 等全线软件免费 1 年（含当前版 + 前 3 版）",
-      "usage": "CAD 制图、三维建模、工程课程作业",
-      "howto": "① 学校邮箱注册；② SheerID 在读证明验证；③ 每年续验"
-    },
-    {
-      "id": "unity-student",
-      "gain": "Unity Pro 编辑器免费 1 年 + Odin 插件 + Synty 素材包",
-      "usage": "开发 2D/3D 游戏、交互项目与毕业设计",
-      "howto": "① 16 岁以上认可院校在读；② SheerID 验证；③ 先在官网确认本地区是否提供该计划"
-    },
-    {
-      "id": "kaggle-gpu",
-      "gain": "每周约 30 GPU 小时（2×T4）+ 约 20 TPU 小时，单次会话最长 12 小时",
-      "usage": "跑深度学习训练与推理，做 Kaggle 比赛 baseline",
-      "howto": "① 注册 Kaggle；② 手机号验证后启用 GPU；③ 在 Notebook 里选加速器（注意：当前领取页探测返回 404，可能已改版）"
-    },
-    {
-      "id": "colab-free",
-      "gain": "免费 Notebook 与通常可用的 T4 GPU（不保证），单次最长 12 小时",
-      "usage": "跑 Python 数据科学、训练小模型、共享代码笔记本",
-      "howto": "① Google 账号登录；② 打开 colab.research.google.com；③ 新建 Notebook 并选择运行时"
-    },
-    {
-      "id": "railway-student-ticket",
-      "gain": "每学年 4 次单程优惠：普速硬座 5 折、动车执行票价 7.5 折",
-      "usage": "家校往返与实习通勤的火车票",
-      "howto": "① 12306 完成在校学生资质核验；② 购票时选学生票；③ 每学年 4 次不结转"
-    },
-    {
-      "id": "aliyun-bailian-new",
-      "gain": "每个模型约 100 万 Token（70+ 模型合计超 7000 万），输入输出共用",
-      "usage": "调通义千问等模型做推理，仅华北2（北京）地域、仅抵扣实时推理",
-      "howto": "① 阿里云实名；② 首次开通百炼自动发放；③ 自开通起 90 天内用完"
-    },
-    {
-      "id": "iflytek-spark-x26",
-      "gain": "10 亿 Token（仅限 Spark-X2.6 一个模型，每人限领一次）",
-      "usage": "跑长文本生成与对话实验",
-      "howto": "① 注册并实名；② 控制台领取并绑定 API Key；③ 领取弹窗里务必取消「额度用尽自动转按量计费」"
-    },
-    {
-      "id": "antdigital-maas",
-      "gain": "新客免费版 1000 Credits；支付宝冬促试用包 2000 Credits",
-      "usage": "按积分抵扣调用蚂蚁 DTMaaS 上的模型",
-      "howto": "① 支付宝授权登录；② 领冬促包（限符合条件新客）；③ 必须用 Token Plan for Agent 类型的 Key"
-    },
-    {
-      "id": "volcengine-ark-free",
-      "gain": "每个模型 50 万 Token 一次性（逐个开通，合计约 2500 万）",
-      "usage": "调方舟上的豆包等模型做推理与业务验证",
-      "howto": "① 实名并开通方舟；② 逐个模型开通领取；③ 先开「安心体验模式/用完即停」再调用"
-    },
-    {
-      "id": "baidu-qianfan-new",
-      "gain": "17 个预置模型各 100 万 Token + 实名送 20 元代金券",
-      "usage": "调 ERNIE / DeepSeek / Kimi / Qwen 等做文本推理（不含批量推理）",
-      "howto": "① 首次开通千帆并同意协议；② 额度自动发放；③ Token 3 个月内、代金券 1 个月内用完"
-    },
-    {
-      "id": "google-ai-studio",
-      "gain": "部分 Gemini 模型免费层，限流按项目计（旗舰模型无免费层）",
-      "usage": "调 Gemini API 做文本/多模态实验；免费层内容可能被用于改进产品",
-      "howto": "① Google 账号；② aistudio.google.com 取 API Key；③ 开通账单即转付费层"
-    },
-    {
-      "id": "groq-free",
-      "gain": "每模型 10 请求/分钟、100 请求/天、20 万 Token/天（2026-12-14 起口径）",
-      "usage": "跑低延迟推理，适合 demo、批处理与对比测试",
-      "howto": "① 注册 GroqCloud；② 建 API Key；③ 免绑卡直接调用"
-    },
-    {
-      "id": "openrouter-free",
-      "gain": "免费模型 20 请求/分钟；未充值 50 请求/天，累计充值 $10 后 1000 请求/天",
-      "usage": "用一个 Key 横向对比多家免费模型，做模型选型实验",
-      "howto": "① 注册 OpenRouter；② 建 API Key；③ baseURL 用 openrouter.ai/api/v1 调用 :free 模型"
-    },
-    {
-      "id": "nvidia-nim",
-      "gain": "约 33 个托管模型免费调用，限流约 40 请求/分钟（官方未公布精确值）",
-      "usage": "原型验证、模型效果对比；不可用于生产",
-      "howto": "① 注册 NVIDIA 开发者计划；② build.nvidia.com 取 Key；③ 部分账号需短信验证"
-    },
-    {
-      "id": "cerebras-trial",
-      "gain": "新账号 $5 试用额度，可用全部公开模型",
-      "usage": "跑极高吞吐的推理（如 gpt-oss-120b），做速度对比",
-      "howto": "① 注册 Cerebras Cloud；② 添加已验证的付款方式才发放额度；③ 额度 30 天内有效"
-    },
-    {
-      "id": "cloudflare-workers-ai",
-      "gain": "每账号每日 10,000 Neurons 免费（UTC 0 点重置，不结转）",
-      "usage": "在 Workers 里直接跑文本/图像/向量推理，做边缘 AI demo",
-      "howto": "① Cloudflare 账号；② 建 Workers AI API Token 并记录 Account ID；③ 在 Worker 中绑定 AI 绑定"
-    }
-  ]
+ "_comment": "卡面三要素补充层：按 id 合并进底座条目，只补「能得到什么/能用来做什么/怎么领」，不改核实状态与来源。可由后续新增文件覆盖同 id 字段。",
+ "items": [
+  {
+   "id": "trae-contest",
+   "gain": "现金奖合计 13.9 万元；优秀奖 300 名各 200 元京东卡",
+   "usage": "用 TRAE 完成一个作品参赛，方向偏 AI 编程与校园生活场景",
+   "howto": "① 扫码进官方飞书群完成报名；② 用 TRAE 做出作品；③ 到官方论坛帖提交（截止 2026-12-25）"
+  },
+  {
+   "id": "google-ai-student",
+   "gain": "美国高校生 AI Pro 免费 1 年；140+ 市场 AI Plus 免费 1 年（到期自动续费付费档）",
+   "usage": "用 Gemini 高级模型、NotebookLM、2TB 存储做作业与研究",
+   "howto": "① one.google.com/ai-student；② SheerID 验证学籍；③ 绑付款方式后领取（中国大陆不在支持地区）"
+  },
+  {
+   "id": "tencent-tokenhub-new",
+   "gain": "每个模型 100 万 Token 免费，主账号维度额度共享",
+   "usage": "调腾讯云 TokenHub 上的语言/多模态模型做对话、写作、图文生成",
+   "howto": "① 开通 TokenHub 主账号；② 模型广场手动领取，或首次 API 调用自动发放；③ 额度 1 年内有效"
+  },
+  {
+   "id": "qiniu-conatus",
+   "gain": "实名后每日 1 亿 Token；单笔充值满 100 元后每日上限 10 亿",
+   "usage": "跑 1M 超长上下文、128K 长输出的推理与批量生成",
+   "howto": "① 登录并实名；② 建 API Key；③ 调用 qiniu/conatus-free（每日 0 点重置）"
+  },
+  {
+   "id": "scnet-maas-new",
+   "gain": "新客免费 1000 万 Token（GLM-5.3-Flash，1024K 上下文）",
+   "usage": "用国产大模型做长文档处理、代码与文本推理",
+   "howto": "① 手机号注册+实名；② 活动页领取；③ 到账后 30 天内使用"
+  },
+  {
+   "id": "mobilecloud-moma",
+   "gain": "2500 万 Token（仅部分自营模型）",
+   "usage": "日常对话与文本处理；限流 3000 Token/分钟，不适合批量任务",
+   "howto": "① 移动云账号实名；② 领取体验包；③ 30 天内调用支持的自营模型"
+  },
+  {
+   "id": "siliconflow-referral",
+   "gain": "实名认证领 16 元通用代金券；邀请好友双方各 16 元",
+   "usage": "抵扣硅基流动平台上的模型 API 调用费",
+   "howto": "① 手机号注册并实名；② 活动中心手动领券；③ 券 180 天内有效"
+  },
+  {
+   "id": "sanchuang",
+   "gain": "校赛—省赛—全国赛晋级通道与学科竞赛获奖",
+   "usage": "以团队电商/创业项目参赛，可写进竞赛履历与简历",
+   "howto": "① 先看本校校赛通知；② 组队报名；③ 全国报名截止 2027-01-20"
+  },
+  {
+   "id": "career-plan",
+   "gain": "成长/就业赛道，逐级晋级全国总决赛",
+   "usage": "用职业规划作品参赛，积累就业竞争力材料",
+   "howto": "① 问辅导员/就业中心确认校赛时间；② 报名参赛；③ 截止不晚于 2027-01-31"
+  },
+  {
+   "id": "zhipu-bigmodel-new",
+   "gain": "新用户资源包合计 2000 万 Token；GLM Flash 系列长期免费",
+   "usage": "调 GLM 系列做推理、搜索增强、图片/视频生成",
+   "howto": "① 邮箱注册+手机验证；② 资源包自动到账；③ 在控制台看各分项到期日"
+  },
+  {
+   "id": "aliyun-university",
+   "gain": "300 元无门槛抵扣金（每人每 12 个月 1 张）+ 99 元/年学生机 ECS",
+   "usage": "买云服务器、数据库、对象存储等；300 元券与 99 元学生机不叠加",
+   "howto": "① 学信网完成学生认证；② 阿里云实名；③ 云工开物页领券并下单"
+  },
+  {
+   "id": "github-student-pack",
+   "gain": "GitHub Pro + Copilot Student + Codespaces 180 核时/月 + 80 余家合作方福利",
+   "usage": "私有仓库、AI 补全、云端开发环境，以及包内的域名/数据库/域名证书等子福利",
+   "howto": "① 学校邮箱或在读证明申请；② 审核通过；③ 在包页逐个子项兑换（每月复核资格）"
+  },
+  {
+   "id": "azure-students",
+   "gain": "$100 额度/12 个月 + 20 余项热门服务 + 65 项始终免费服务",
+   "usage": "开虚拟机、部署网站、跑 Azure OpenAI 等实验",
+   "howto": "① 学校邮箱注册；② 完成学术身份验证；③ 在校期间每年续订"
+  },
+  {
+   "id": "jetbrains-student",
+   "gain": "10 款专业 IDE 免费（IDEA Ultimate / PyCharm Pro 等）+ Academy 课程",
+   "usage": "写 Java/Python/前端/数据库开发，仅限非商业学习用途",
+   "howto": "① 用大学邮箱、ISIC 或 GitHub 学生包验证；② 每年续期（申请表单被 robots 禁止抓取，此处只存链接）"
+  },
+  {
+   "id": "notion-education",
+   "gain": "单人工作区免费 Plus 级功能：10GB 存储、100 访客、30 天历史",
+   "usage": "做课程笔记、项目管理、社团协作页面",
+   "howto": "① 学校邮箱须为账号主邮箱；② 提交教育申请；③ 每年用学校邮箱复核"
+  },
+  {
+   "id": "figma-education",
+   "gain": "Professional 团队功能免费（含每月 AI credits）",
+   "usage": "做 UI/UX 设计、原型、课堂小组协作",
+   "howto": "① 学校邮箱注册；② 走 SheerID 教育验证；③ 学生资格 1 年后重新申请"
+  },
+  {
+   "id": "zed-student",
+   "gain": "Zed Pro 免费 1 年：每月 $10 AI 额度 + 无限编辑预测",
+   "usage": "AI 辅助写代码、多人实时协作编辑",
+   "howto": "① GitHub 账号满 30 天；② 大学邮箱；③ 在 zed.dev/education 申请，12 个月后自动降级"
+  },
+  {
+   "id": "tencent-campus",
+   "gain": "校园云服务器 2 核 2G 25.92 元/3 月、2 核 4G 46.43 元/3 月（付费优惠）",
+   "usage": "搭个人站、跑实验、部署课程项目；云服务器限购 1 台",
+   "howto": "① 完成腾讯云学生认证；② 云+校园页选配置与时长；③ 下单购买"
+  },
+  {
+   "id": "aws-free-plan",
+   "gain": "新账号 $100 赠金 + 完成活动再得最高 $100；30 余项服务始终免费",
+   "usage": "开 EC2 / S3 / Lambda 等服务做课程实验与练手",
+   "howto": "① 注册 AWS 新账号；② 完成入门活动领赠金；③ 6 个月内用完，到期自动关户"
+  },
+  {
+   "id": "vyce-vps-mini",
+   "gain": "1 核 2G / 6G 盘免费 VPS，root SSH，公网 IPv6",
+   "usage": "练 Linux、跑轻量服务、做反向代理实验",
+   "howto": "① GitHub 账号满 30 天登录；② 申请免费机（名额有限）；③ 控制台手动续期，停机 3 天删除"
+  },
+  {
+   "id": "1password-student",
+   "gain": "1Password 个人版免费（GitHub 学生包内，现行口径 2 年）",
+   "usage": "存密码与通行密钥，跨设备同步，开发者工具可用",
+   "howto": "① 先拿到 GitHub 学生包；② 包内兑换 1Password；③ 到期前迁出密码或取消订阅"
+  },
+  {
+   "id": "heroku-student",
+   "gain": "$13/月额度 × 24 个月",
+   "usage": "部署 Web 应用与后端服务，跑课程项目",
+   "howto": "① GitHub 学生包验证；② 包内兑换；③ 绑卡后注意超额扣费"
+  },
+  {
+   "id": "mongodb-student",
+   "gain": "$50 MongoDB Atlas 额度",
+   "usage": "托管 MongoDB 数据库，做课程项目后端",
+   "howto": "① GitHub 学生包验证；② 领取兑换码；③ 90 天内使用"
+  },
+  {
+   "id": "apple-education-cn",
+   "gain": "教育价对比同款普通价：Mac 省 400–1600 元、iPad 省 200–900 元、Apple Watch 省 200–700 元；iPhone 当前无差价",
+   "usage": "买 Mac / iPad / Watch 等自用学习设备，Mac 与 iPad 每年各限购 1 台",
+   "howto": "① 进教育商店选机型与配置；② 结账走 UNiDAYS 验证（教育邮箱或学生证/录取通知书）；③ 也可到直营店现场验证购买"
+  },
+  {
+   "id": "canva-education",
+   "gain": "K-12 师生免费 Pro 级功能；高校生仅在所属学校购买 Canva for Campus 时免费",
+   "usage": "做海报、演示、课程材料与社团宣传图",
+   "howto": "① K-12 教师完成验证；② 邀请学生加入班级；③ 高校生先确认学校是否采购 Campus"
+  },
+  {
+   "id": "autodesk-education",
+   "gain": "AutoCAD / Fusion 等全线软件免费 1 年（含当前版 + 前 3 版）",
+   "usage": "CAD 制图、三维建模、工程课程作业",
+   "howto": "① 学校邮箱注册；② SheerID 在读证明验证；③ 每年续验"
+  },
+  {
+   "id": "unity-student",
+   "gain": "Unity Pro 编辑器免费 1 年 + Odin 插件 + Synty 素材包",
+   "usage": "开发 2D/3D 游戏、交互项目与毕业设计",
+   "howto": "① 16 岁以上认可院校在读；② SheerID 验证；③ 先在官网确认本地区是否提供该计划"
+  },
+  {
+   "id": "kaggle-gpu",
+   "gain": "每周约 30 GPU 小时（2×T4）+ 约 20 TPU 小时，单次会话最长 12 小时",
+   "usage": "跑深度学习训练与推理，做 Kaggle 比赛 baseline",
+   "howto": "① 注册 Kaggle；② 完成手机号验证；③ 在 Notebook 里把 Accelerator 选为 GPU（每周配额以页面为准）"
+  },
+  {
+   "id": "colab-free",
+   "gain": "免费 Notebook 与通常可用的 T4 GPU（不保证），单次最长 12 小时",
+   "usage": "跑 Python 数据科学、训练小模型、共享代码笔记本",
+   "howto": "① Google 账号登录；② 打开 colab.research.google.com；③ 新建 Notebook 并选择运行时"
+  },
+  {
+   "id": "railway-student-ticket",
+   "gain": "每学年 4 次单程优惠：普速硬座 5 折、动车执行票价 7.5 折",
+   "usage": "家校往返与实习通勤的火车票",
+   "howto": "① 12306 完成在校学生资质核验；② 购票时选学生票；③ 每学年 4 次不结转"
+  },
+  {
+   "id": "aliyun-bailian-new",
+   "gain": "每个模型约 100 万 Token（70+ 模型合计超 7000 万），输入输出共用",
+   "usage": "调通义千问等模型做推理，仅华北2（北京）地域、仅抵扣实时推理",
+   "howto": "① 阿里云实名；② 首次开通百炼自动发放；③ 自开通起 90 天内用完"
+  },
+  {
+   "id": "iflytek-spark-x26",
+   "gain": "10 亿 Token（仅限 Spark-X2.6 一个模型，每人限领一次）",
+   "usage": "跑长文本生成与对话实验",
+   "howto": "① 注册并实名；② 控制台领取并绑定 API Key；③ 领取弹窗里务必取消「额度用尽自动转按量计费」"
+  },
+  {
+   "id": "antdigital-maas",
+   "gain": "新客免费版 1000 Credits；支付宝冬促试用包 2000 Credits",
+   "usage": "按积分抵扣调用蚂蚁 DTMaaS 上的模型",
+   "howto": "① 支付宝授权登录；② 领冬促包（限符合条件新客）；③ 必须用 Token Plan for Agent 类型的 Key"
+  },
+  {
+   "id": "volcengine-ark-free",
+   "gain": "每个模型 50 万 Token 一次性（逐个开通，合计约 2500 万）",
+   "usage": "调方舟上的豆包等模型做推理与业务验证",
+   "howto": "① 实名并开通方舟；② 逐个模型开通领取；③ 先开「安心体验模式/用完即停」再调用"
+  },
+  {
+   "id": "baidu-qianfan-new",
+   "gain": "17 个预置模型各 100 万 Token + 实名送 20 元代金券",
+   "usage": "调 ERNIE / DeepSeek / Kimi / Qwen 等做文本推理（不含批量推理）",
+   "howto": "① 首次开通千帆并同意协议；② 额度自动发放；③ Token 3 个月内、代金券 1 个月内用完"
+  },
+  {
+   "id": "google-ai-studio",
+   "gain": "部分 Gemini 模型免费层，限流按项目计（旗舰模型无免费层）",
+   "usage": "调 Gemini API 做文本/多模态实验；免费层内容可能被用于改进产品",
+   "howto": "① Google 账号；② aistudio.google.com 取 API Key；③ 开通账单即转付费层"
+  },
+  {
+   "id": "groq-free",
+   "gain": "每模型 10 请求/分钟、100 请求/天、20 万 Token/天（2026-12-14 起口径）",
+   "usage": "跑低延迟推理，适合 demo、批处理与对比测试",
+   "howto": "① 注册 GroqCloud；② 建 API Key；③ 免绑卡直接调用"
+  },
+  {
+   "id": "openrouter-free",
+   "gain": "免费模型 20 请求/分钟；未充值 50 请求/天，累计充值 $10 后 1000 请求/天",
+   "usage": "用一个 Key 横向对比多家免费模型，做模型选型实验",
+   "howto": "① 注册 OpenRouter；② 建 API Key；③ baseURL 用 openrouter.ai/api/v1 调用 :free 模型"
+  },
+  {
+   "id": "nvidia-nim",
+   "gain": "约 33 个托管模型免费调用，限流约 40 请求/分钟（官方未公布精确值）",
+   "usage": "原型验证、模型效果对比；不可用于生产",
+   "howto": "① 注册 NVIDIA 开发者计划；② build.nvidia.com 取 Key；③ 部分账号需短信验证"
+  },
+  {
+   "id": "cerebras-trial",
+   "gain": "新账号 $5 试用额度，可用全部公开模型",
+   "usage": "跑极高吞吐的推理（如 gpt-oss-120b），做速度对比",
+   "howto": "① 注册 Cerebras Cloud；② 添加已验证的付款方式才发放额度；③ 额度 30 天内有效"
+  },
+  {
+   "id": "cloudflare-workers-ai",
+   "gain": "每账号每日 10,000 Neurons 免费（UTC 0 点重置，不结转）",
+   "usage": "在 Workers 里直接跑文本/图像/向量推理，做边缘 AI demo",
+   "howto": "① Cloudflare 账号；② 建 Workers AI API Token 并记录 Account ID；③ 在 Worker 中绑定 AI 绑定"
+  }
+ ]
 }

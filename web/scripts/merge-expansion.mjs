@@ -138,7 +138,9 @@ function adaptNew(it) {
     deadline_tz: it.deadline_tz || undefined,
     grad_after: it.grad_after || null,
     hub_url: it.hub_url === true || undefined,
-    related_ids: Array.isArray(it.related_ids) && it.related_ids.length ? it.related_ids : undefined,
+    // 交付里新条目的 related_ids 只是「可相互参考」，指向的 dxs 总入口本身仍是独立条目；
+    // 直接沿用会在 UI 上伪造成「已并入」，真正合并只由 server 的 hub 同 host 规则产生
+    related_ids: undefined,
     region: it.region || undefined,
     school: it.school || null,
     shelf: it.shelf || undefined,
@@ -358,7 +360,7 @@ function main() {
       writeData(dir, 'curated-expansion.json', accepted);
       console.log(`[merge] 已写入 data/curated-expansion.json：${accepted.length} 条`);
     }
-    report.adaptations.push('new_items：use_case→usage、how_to_claim→howto、verify_level→status、evidence.fetch_method/checked_at→evidence.fetch_method/verified_at、丢弃外部预生成 tags（由 server 重算）、subcat 采信（限 7 值域）、校园活动按入口性质补 entry_type');
+    report.adaptations.push('new_items：related_ids 丢弃（交付里的交叉引用不是合并事实，合并只由 hub 同 host 规则产生）；use_case→usage、how_to_claim→howto、verify_level→status、evidence.fetch_method/checked_at→evidence.fetch_method/verified_at、丢弃外部预生成 tags（由 server 重算）、subcat 采信（限 7 值域）、校园活动按入口性质补 entry_type');
   }
 
   console.log('\n===== 合并结果 =====');
