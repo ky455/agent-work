@@ -527,19 +527,25 @@ function cardHtml(item, verdict) {
     : '';
 
   const expired = dl.kind === 'expired';
+  // CTA 只说「点下去会发生什么」：按入口类型定，不按类目猜
+  //   报名表 → 去报名；领取页 → 去领取；通知页 → 看通知（入口待补）；过期 → 已结束看公告
+  const CTA_BY_ENTRY = {
+    apply: '去报名',
+    claim: '去领取',
+    hub: '打开总入口',
+    notice: '看通知（入口待补）',
+    news: '看公告',
+    faq: '看常见问题',
+  };
   const ctaLabel = expired
     ? '已结束 · 看公告'
     : dead
       ? '链接可能失效'
       : !item.listed
-        ? '看通知（入口待补）'
-        : item.entry_type === 'hub'
-          ? '打开总入口'
-          : item.entry_type === 'notice' || item.entry_type === 'news'
-            ? '看官方通知'
-            : item.cat === '比赛'
-              ? '去报名'
-              : '去领取';
+        ? item.entry_type === 'notice' || item.entry_type === 'news'
+          ? CTA_BY_ENTRY[item.entry_type]
+          : '入口待补'
+        : CTA_BY_ENTRY[item.entry_type] || '查看官方页';
   const ctaCls = expired || dead || !item.listed ? 'btn btn--ghost' : 'btn';
 
   const hubNote =
