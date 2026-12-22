@@ -1,0 +1,3207 @@
+{
+ "_comment": "全场景扩源·生活消费线：10 个子类的新增条目。schema 与 data/curated-*.json 对齐；subcat 只用指定的 10 个值；每条含官方入口、来源页+核实日期+原文摘录、A/B/C 分级、条件原文、8 组标签、卡片六段、分步教程。C 级为不通过核实/无公开入口的记录，不计数。",
+ "generated_at": "2026-12-22",
+ "baseline": "线上 /api/feed 163 条（2026-12-22）+ 仓库 data/ 三个 JSON（129 条人工条目）",
+ "counts": {
+  "total": 27,
+  "usable_ab": 23,
+  "c_level": 4,
+  "by_subcat": {
+   "生活消费": 2,
+   "出行住宿": 2,
+   "健康医疗": 3,
+   "金融保险": 3,
+   "数码软件": 3,
+   "文娱会员": 3,
+   "校园服务": 3,
+   "运营商": 3,
+   "银行": 2,
+   "云与算力": 3
+  },
+  "by_subcat_usable": {
+   "生活消费": 2,
+   "出行住宿": 2,
+   "健康医疗": 3,
+   "金融保险": 2,
+   "数码软件": 3,
+   "文娱会员": 2,
+   "校园服务": 3,
+   "运营商": 2,
+   "银行": 1,
+   "云与算力": 3
+  },
+  "by_level": {
+   "A": 8,
+   "B": 15,
+   "C": 4
+  }
+ },
+ "items": [
+  {
+   "id": "life-meituan-student-verify",
+   "name": "美团「学生认证」（在校生身份认证入口：外卖红包 / 民宿学生特权卡）",
+   "vendor": "美团",
+   "cat": "学生福利",
+   "subcat": "生活消费",
+   "value": "完成学生认证后可领学生专享权益：外卖学生红包、美团民宿「学生特权卡」；单车「校园优惠」骑行卡需在同一认证体系下购买（骑行卡价格以 App 页面为准）",
+   "gain": "一次认证打通美团系学生价：外卖红包、民宿学生特权卡、单车校园优惠购卡",
+   "use_case": "日常点外卖、校内骑共享单车、假期订民宿前先做认证，避免下单时看不到学生价入口",
+   "conditions": "原文：「学生特权认证 · 在校生 / 应届高考生 · 真实姓名 / 身份证号 / 学校信息 · 已同意《学生认证协议》」；须知：「填写姓名身份证号和学生信息即可完成认证」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明（原文只写「在校生」与「应届高考生」）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "原文只写「在校生」，未区分专科/本科/研究生",
+    "bank_card": "认证页未提绑卡；支付时按美团现有支付方式",
+    "school_email": "原文未要求学校邮箱，只需姓名+身份证号+学校信息"
+   },
+   "how_to_claim": "仅在美团 App 内完成：App 顶部搜索「学生认证」→ 进入「学生特权认证」→ 填姓名/身份证号/选择学校 → 勾选《学生认证协议》→ 立即认证；认证通过后进「骑车」页的「校园优惠」购校园骑行卡，外卖红包在认证页领取",
+   "claim_steps": [
+    "打开美团 App，顶部搜索框输入「学生认证」",
+    "点进「学生特权认证」页面，身份类型选「在校生」（应届高考生选另一项）",
+    "填写真实姓名与身份证号，选择所在学校",
+    "勾选同意《学生认证协议》，点「立即认证」",
+    "认证通过后：外卖红包在认证页领取；单车校园骑行卡到「骑车-单车-校园优惠」购买；民宿权益按《学生特权卡活动规则》在民宿频道使用"
+   ],
+   "claim_channel": "App 内（美团）",
+   "docs_needed": [
+    "身份证号",
+    "学校信息"
+   ],
+   "expires": "常设，无公开截止日期",
+   "deadline": null,
+   "deadline_note": "认证页未写截止日期，权益按月/按活动更新",
+   "url": "https://i.meituan.com/awp/ia/i-zhenguo-activity/verify-edu/index.html",
+   "source": "https://i.meituan.com/awp/ia/i-zhenguo-activity/verify-edu/index.html",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://i.meituan.com/awp/ia/i-zhenguo-activity/verify-edu/index.html",
+    "http_status": 200,
+    "bytes": 17067,
+    "fetch_method": "webfetch(curl 200 但正文由 JS 渲染)",
+    "excerpt": "学生特权认证 · 在校生 / 应届高考生 · 真实姓名 · 身份证号 · 学校信息 · 已同意《学生认证协议》 · 立即认证。学生认证须知：填写姓名身份证号和学生信息即可完成认证；权益详情以美团民宿学生特权卡活动规则为准。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低-中：认证免费且可撤销；具体红包面额与骑行卡价格按活动期变动，页面未写固定金额",
+   "notes": "本页是美团官方 claim 页（h5），不是资讯页；单车/民宿子权益共用同一认证结果",
+   "you_pay": "免绑卡（支付时按美团现有方式）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://i.meituan.com/awp/hfe/block/cb61854833f6/50198/index.html"
+   ],
+   "related_ids": [
+    "travel-meituan-bike-campus"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：免费认证",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "life-jd-student-member",
+   "name": "京东学生会员（15-28 岁在校生身份认证，学生价/学生券）",
+   "vendor": "京东",
+   "cat": "学生福利",
+   "subcat": "生活消费",
+   "value": "认证后获得「学生会员」身份：学生专享价、学生券、教育优惠等身份类权益（具体商品与券面以结算页为准，认证本身免费）",
+   "gain": "京东全品类学生价与学生券包，认证免费、不需开 PLUS",
+   "use_case": "买日用、图书、3C 前先认证，商品页会显示学生价/学生券，结算时自动可用",
+   "conditions": "原文：「学生会员是京东为15-28岁的中国内地学生打造的专属用户身份……备注：中国内地在校学生包括但不限于专科生、本科生、研究生、博士生」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "专科/本科/研究生/博士生均可（原文明确）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "App 内",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "bank_card": "认证不要求绑卡；下单支付方式另计",
+    "school_email": "原文未要求学校邮箱，走学信网核验或上传校园卡/录取通知书/准考证"
+   },
+   "how_to_claim": "网页入口 0.jd.com 只是唤端页（302 到 relay.jd.com），认证必须在京东 App 内完成：App 搜索「学生认证」→ 填基本信息 → 学信网自动核验；大一新生无学信网信息时可上传校园卡/录取通知书/准考证",
+   "claim_steps": [
+    "在京东 App 搜索「学生认证」「校园认证」或「学生会员」",
+    "进入认证页填写基本信息（需先登录京东账号）",
+    "走学信网核验；若暂无学信网信息，按页面提示上传校园卡/录取通知书/准考证",
+    "提交后等系统审核，审核通过即成为学生会员",
+    "在商品页确认是否展示学生价，学生券需手动领取并看清门槛与有效期"
+   ],
+   "claim_channel": "App 内（京东）；网页端仅唤端",
+   "docs_needed": [
+    "京东账号",
+    "学信网学籍",
+    "或校园卡/录取通知书/准考证"
+   ],
+   "expires": "常设；认证有效期按页面提示（毕业时间口径）",
+   "deadline": null,
+   "deadline_note": "官网未写统一截止日期",
+   "url": "https://0.jd.com/#/?source=JDXY&ext_tag=XS-JDXY-BZZX",
+   "source": "https://help.jd.com/user/issue/164-4484.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://help.jd.com/user/issue/164-4484.html",
+    "http_status": 200,
+    "bytes": 73978,
+    "fetch_method": "webfetch",
+    "excerpt": "学生会员是京东为15-28岁的中国内地学生打造的专属用户身份，您在京东校园频道完成基本信息填写并审核通过后，认证成功成为学生会员，可享受学生专属权益。备注：中国内地在校学生包括但不限于专科生、本科生、研究生、博士生。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：0.jd.com 为唤端页（curl 302→relay.jd.com），网页端无法完成认证；条款原文取自帮助中心",
+   "notes": "卡点写清楚：京东没有可直接用浏览器完成认证的 claim 页，认证链路在 App 内；本条 B 级",
+   "you_pay": "免绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "digital-lenovo-edu"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-any",
+     "label": "专科本科研究生均可",
+     "group": "学历",
+     "kind": "text",
+     "why": "专科/本科/研究生/博士生均可（原文明确）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "app",
+     "label": "App 内办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：仅 App 内可认证",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "travel-ceair-campus",
+   "name": "东航「爱在东航·校园行」学生会员购票权益（2026）",
+   "vendor": "中国东方航空",
+   "cat": "学生福利",
+   "subcat": "出行住宿",
+   "value": "国内机票：经济舱至高直减 6%、公务舱至高直减 10%（部分舱位与特定节假日除外）；国际及港澳台：经济舱和公务舱至高直减 3%，2026 年全年可享；优惠范围为学生会员本人及本人受益人",
+   "gain": "机票直减（国内 6%/10%，国际 3%），学生会员本人及受益人可用",
+   "use_case": "寒暑假回家、实习面试、比赛出差买机票前先做「师生惠」身份验证，比学生票渠道更直接",
+   "conditions": "原文：「限中国大陆地区在校大学生」「学生会员本人、本人受益人」「部分舱位特定节假日除外，以实际查询为准」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明（原文只写「在校大学生」）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "2026 年全年"
+   },
+   "cond_why": {
+    "degree": "原文只写「在校大学生」，未区分专科/本科/研究生",
+    "school_email": "验证走东航 App 或支付宝东航小程序，页面未要求学校邮箱",
+    "bank_card": "购票需支付，页面未把绑卡写成资格条件"
+   },
+   "how_to_claim": "方式一：东方航空 App →「全部服务」→「特色产品」→「师生惠」做学生身份验证；方式二：支付宝扫活动页二维码，唤起东航支付宝小程序进「学生专区」验证；验证后买票自动带折扣",
+   "claim_steps": [
+    "打开东航 App 或支付宝扫活动页二维码进东航小程序",
+    "进入「师生惠」/「学生专区」，按提示提交在校身份验证",
+    "验证通过后回查机票：确认舱位参与活动（部分舱位、节假日除外）",
+    "下单时核对直减是否生效，受益人需按活动规则绑定",
+    "出票后保存订单页截图，便于后续核对优惠"
+   ],
+   "claim_channel": "线上（东航 App / 支付宝东航小程序）",
+   "docs_needed": [
+    "在校学生身份（按验证页要求）"
+   ],
+   "expires": "2026 年全年可享（国际及港澳台写明 2026 年全年）",
+   "deadline": "2026-12-31",
+   "deadline_note": "页面写明「2026 年全年可享」，跨年是否延续需次年复核",
+   "url": "https://ecactivity.ceair.com/UI/54289/pc/",
+   "source": "https://ecactivity.ceair.com/UI/54289/pc/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://ecactivity.ceair.com/UI/54289/pc/",
+    "http_status": 200,
+    "bytes": 5978,
+    "fetch_method": "GET",
+    "excerpt": "爱在东航·校园行 · 限中国大陆地区在校大学生 · 2026年学生会员购票权益 · 国内机票优惠：经济舱至高直减6%；公务舱至高直减10%；部分舱位特定节假日除外，以实际查询为准。国际及港澳台机票优惠：经济舱和公务舱至高直减3%；2026年全年可享。购票优惠范围：学生会员本人、本人受益人。“校园行”学生身份验证：方式一 东航App“全部服务”-“特色产品”中选择“师生惠”进行学生身份验证；方式二 打开支付宝扫码，唤起支付宝东航小程序进入学生专区进行学生身份验证。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低-中：折扣按舱位浮动，「至高」不等于每张票都能减到上限",
+   "notes": "官方活动页可直接打开（5.9KB 静态页），是本轮少数 A 级 claim 页",
+   "you_pay": "购票需支付，不要求绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "travel-ctrip-campus"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：官方活动页可自查",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "travel-ctrip-campus",
+   "name": "携程校园（锦鲤卡 / 进阶卡：0 元领卡后解锁学生票与出行立减）",
+   "vendor": "携程旅行",
+   "cat": "学生福利",
+   "subcat": "出行住宿",
+   "value": "认证后领「锦鲤卡/进阶卡」，解锁学生票资质、火车票/门票/酒店出行立减（具体面额在卡内展示，页面为「待认证」状态）",
+   "gain": "0 元领卡 + 学生票资质，火车票/门票/酒店有学生立减",
+   "use_case": "放假回家买火车票、景区门票、短途住宿前先领卡，减少比价时间",
+   "conditions": "页面仅展示「锦鲤卡·待认证 / 进阶卡·待认证」，具体条件需在 App 内认证页查看；第三方教程一致口径为 16-26 周岁、学信网/校园邮箱/证件上传三种核验方式（本条未在官方页取到年龄条文）",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": "可能",
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "App 内",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "官方页未写学历层次",
+    "school_email": "认证支持学信网/校园邮箱/证件上传，是否必须校园邮箱未在官方页写明",
+    "bank_card": "领卡免费，页面未提绑卡"
+   },
+   "how_to_claim": "携程 App →「我的」→「学生权益」→「携程校园」→「0 元领卡」→ 填写学校/学籍信息 → 立即认证；网页版只展示卡片状态，认证在 App 内",
+   "claim_steps": [
+    "打开携程旅行 App，进「我的」",
+    "找到「学生权益」入口，进「携程校园」专区",
+    "点「0 元领卡」，选择锦鲤卡或进阶卡",
+    "按提示填写学校、学籍信息，提交「立即认证」",
+    "认证通过后在购票页选用学生资质，核对立减是否生效"
+   ],
+   "claim_channel": "App 内（携程）",
+   "docs_needed": [
+    "学籍信息",
+    "学信网/校园邮箱/学生证（任选其一）"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "官方页未写截止日期",
+   "url": "https://m.ctrip.com/webapp/market-app/wechat/campus?activityid=MKT_GROUPBUY_1618885265595",
+   "source": "https://m.ctrip.com/webapp/market-app/wechat/campus?activityid=MKT_GROUPBUY_1618885265595",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://m.ctrip.com/webapp/market-app/wechat/campus?activityid=MKT_GROUPBUY_1618885265595",
+    "http_status": 200,
+    "bytes": 0,
+    "fetch_method": "webfetch",
+    "excerpt": "携程校园 · 锦鲤卡 · 待认证 · 进阶卡 · 待认证",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：页面几乎全是图片与卡片状态，权益面额、年龄限制未在正文出现",
+   "notes": "卡点：携程校园页是重前端渲染的卡片页，条文只能进 App 才看得到；年龄/学历口径来自第三方教程，未采信为官方条件",
+   "you_pay": "免绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "travel-ceair-campus"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-maybe",
+     "label": "学校邮箱可能",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "app",
+     "label": "App 内办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：领卡需 App 内认证",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "health-taian-student-medicare",
+   "name": "大学生医保（山东泰安：按学籍地参保，个人 240 元/年）",
+   "vendor": "泰安市医疗保障局",
+   "cat": "学生福利",
+   "subcat": "健康医疗",
+   "value": "驻泰高校全日制本专科生、非在职研究生按 240 元/人/年缴费，享受居民医保二档待遇（门诊统筹、门诊慢特病、住院、大病保险）；可在校按学制趸交",
+   "gain": "一年 240 元换居民二档医保：住院报销约 70%、门诊 60% 以上，连续参保还提高大病保险限额",
+   "use_case": "开学季跟着学校统一参保，或自己用微信/支付宝/爱山东 App 缴费；避免在老家重复参保",
+   "conditions": "原文：「大学生应选择在学籍地参加基本医保，省内各类全日制普通高等学校（包括民办高校）、科研院所中接受普通高等学历教育的全日制本专科学生、非在职研究生，都可以参加高校所在地的居民医保。」「驻泰高校……个人按照240元标准缴费，享受居民二档标准缴费的医保待遇。」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "全日制本专科 + 非在职研究生（原文明确）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "山东泰安",
+    "region_key": "taian",
+    "mode": "线上+线下",
+    "deadline": "每年 10-12 月集中参保期"
+   },
+   "cond_why": {
+    "bank_card": "缴费走微信/支付宝/爱山东或学校代收，不要求绑定银行卡作资格条件",
+    "school_email": "原文未提邮箱"
+   },
+   "how_to_claim": "两种：①学校集中代收代缴（最常见）；②个人登录微信/支付宝/「爱山东」App 缴费，或到指定银行柜面、税务窗口缴费；父母职工医保个人账户可通过「家庭共济」代缴",
+   "claim_steps": [
+    "确认自己是否已在学籍地参保（一般在入学当年 10-12 月集中办理）",
+    "跟学校资助/学工部门确认是统一代收还是个人自缴",
+    "自缴的：微信/支付宝搜当地税务或医保缴费，或进「爱山东」App 完成缴费",
+    "缴费后保存凭证，次年起在医保电子凭证里核对参保状态",
+    "提醒家人不要在老家重复参保（重复参保不退待遇）"
+   ],
+   "claim_channel": "学校统一 / 线上（微信、支付宝、爱山东）/ 线下（银行柜面、税务窗口）",
+   "docs_needed": [
+    "身份证",
+    "学籍信息"
+   ],
+   "expires": "按学年度，2027 年度集中参保缴费期见当地公告",
+   "deadline": null,
+   "deadline_note": "原文写「一般入学后的10-12月份是大一新生的集中参保缴费期」，未给统一日期",
+   "url": "https://ylbzj.taian.gov.cn/art/2026/11/6/art_324120_10321437.html",
+   "source": "https://ylbzj.taian.gov.cn/art/2026/11/6/art_324120_10321437.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://ylbzj.taian.gov.cn/art/2026/11/6/art_324120_10321437.html",
+    "http_status": 200,
+    "bytes": 0,
+    "fetch_method": "webfetch（curl 420 被拦）",
+    "excerpt": "大学生应选择在学籍地参加基本医保，省内各类全日制普通高等学校（包括民办高校）、科研院所中接受普通高等学历教育的全日制本专科学生、非在职研究生，都可以参加高校所在地的居民医保。2027年度大学生居民医保缴费标准：驻泰高校（全日制本专科学生、非在职研究生）……个人按照240元标准缴费，享受居民二档标准缴费的医保待遇。通过哪些途径可以参保缴费？有的通过学校集中代收代缴，有的可以个人登录微信、支付宝、爱山东APP缴费……",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：地方标准，泰安以外金额不同；本条页面是医保局政策解读，不是缴费入口本身",
+   "notes": "卡点：大学生医保没有全国统一 claim 页，入口分散在各省税务/医保小程序与学校代收；本条按「政策原文 + 办理渠道」收录，标 B",
+   "you_pay": "240 元/年（泰安 2027 年度标准）",
+   "region": "山东泰安",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "health-luan-student-medicare",
+    "health-nhsa-register"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-specified",
+     "label": "学历按原文",
+     "group": "学历",
+     "kind": "text",
+     "why": "全日制本专科 + 非在职研究生（原文明确）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-taian",
+     "label": "限山东泰安",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "mixed",
+     "label": "线上+线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "地区差异：金额与入口按省",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "health-luan-student-medicare",
+   "name": "大学生医保（安徽六安：2027 年度个人 400 元，财政补助 724 元）",
+   "vendor": "六安市医疗保障局",
+   "cat": "学生福利",
+   "subcat": "健康医疗",
+   "value": "2027 年度城乡居民医保筹资 1124 元/人，其中个人缴 400 元、财政补助 724 元；全日制本专科生与全日制研究生在学籍地参保，手续一般由学校统一办理",
+   "gain": "个人 400 元参保，财政补 724 元，住院/门诊/大病三重保障",
+   "use_case": "核对学校代收金额是否与医保局口径一致，避免被多收；也可自查参保状态",
+   "conditions": "原文：「各类全日制普通高等学校（包括民办高校）中全日制本专科生、全日制研究生都可以参加高校所在地基本医疗保险。参保手续一般由学校统一办理，个人配合完成信息采集和费用缴纳即可。」「2027年度城乡居民医保筹资标准为每人1124元，其中个人缴费400元，各级财政补助724元。」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "全日制本专科 + 全日制研究生",
+    "school_email": false,
+    "bank_card": false,
+    "region": "安徽六安",
+    "region_key": "luan",
+    "mode": "线下",
+    "deadline": "按年度集中参保期"
+   },
+   "cond_why": {
+    "bank_card": "学校代收，原文不要求个人绑卡",
+    "school_email": "原文未提邮箱"
+   },
+   "how_to_claim": "以学校统一办理为主：新生入学后按学校通知提交信息并缴费；个人只需配合信息采集与缴费，不需要自己跑医保大厅",
+   "claim_steps": [
+    "等学校发布参保通知（一般入学后 10-12 月）",
+    "按通知提交身份证与学籍信息",
+    "按学校口径缴费（金额应与当地医保局公布的个人缴费标准一致）",
+    "缴费后在医保电子凭证核验参保状态",
+    "确认老家没有重复参保"
+   ],
+   "claim_channel": "学校统一办理",
+   "docs_needed": [
+    "身份证",
+    "学籍信息"
+   ],
+   "expires": "2027 年度（2027-01-01 至 2027-12-31）",
+   "deadline": null,
+   "deadline_note": "原文未给具体缴费截止日",
+   "url": "https://ybj.luan.gov.cn/gsgg/5505706.html",
+   "source": "https://ybj.luan.gov.cn/gsgg/5505706.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://ybj.luan.gov.cn/gsgg/5505706.html",
+    "http_status": 200,
+    "bytes": 36066,
+    "fetch_method": "GET",
+    "excerpt": "大学生医保是国家为在校大学生量身定制的医疗保障制度，本质上属于城乡居民基本医疗保险范畴……2027年度个人只需缴纳400元，财政补助高达724元，合计筹资标准1124元……Q2：哪些学生可以参保？各类全日制普通高等学校（包括民办高校）中全日制本专科生、全日制研究生都可以参加高校所在地基本医疗保险。参保手续一般由学校统一办理，个人配合完成信息采集和费用缴纳即可。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：属地标准，六安以外金额不同；无个人线上入口",
+   "notes": "用途：给「学校收我 400 元是否合理」提供官方口径；B 级因为入口是学校而非公开 claim 页",
+   "you_pay": "400 元/年（六安 2027 年度）",
+   "region": "安徽六安",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "health-taian-student-medicare"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-specified",
+     "label": "学历按原文",
+     "group": "学历",
+     "kind": "text",
+     "why": "全日制本专科 + 全日制研究生"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-luan",
+     "label": "限安徽六安",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "offline",
+     "label": "线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "地区差异：金额与入口按省",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "health-nhsa-register",
+   "name": "国家医保服务平台（城乡居民参保登记 / 参保状态查询，含在校学生）",
+   "vendor": "国家医疗保障局",
+   "cat": "学生福利",
+   "subcat": "健康医疗",
+   "value": "App 内可办理城乡居民参保登记、查询参保状态、办理「医保关系先参后停」（换省就读时先停原参保地再在新学籍地参保）",
+   "gain": "跨省就读时的参保/停保线上办理入口 + 参保状态自查",
+   "use_case": "从外省考来、或毕业后换城市，先在国家医保服务平台停原参保关系，避免重复参保",
+   "conditions": "原文（福州 2026 年度大学生居民医保公告）：「原省外参保大学生在参加福州市大学生居民医保前，请及时通过原参保地政务服务平台暂停参保关系，也可通过『国家医保服务平台APP-医保关系先参后停』办理」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "App 内",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "平台本身不限学历，学生参保按地方规则",
+    "school_email": "App 实名注册，不要求学校邮箱",
+    "bank_card": "参保登记不要求绑卡，缴费另按地方渠道"
+   },
+   "how_to_claim": "下载「国家医保服务平台」App → 实名注册并人脸核验 → 「城乡居民参保登记」或「医保关系先参后停」按提示办理；学生身份与缴费标准仍按学籍地规则",
+   "claim_steps": [
+    "应用商店下载「国家医保服务平台」App",
+    "实名注册 + 人脸核验登录",
+    "查「参保状态」，确认当前参保地",
+    "需要换参保地时用「医保关系先参后停」先停原参保地",
+    "再按学籍地学校/医保局渠道办理参保登记与缴费"
+   ],
+   "claim_channel": "App 内（国家医保服务平台）",
+   "docs_needed": [
+    "身份证",
+    "人脸核验"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "平台常设，参保期按各地年度公告",
+   "url": "https://fuwu.nhsa.gov.cn/",
+   "source": "https://fuwu.nhsa.gov.cn/",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://fuwu.nhsa.gov.cn/",
+    "http_status": 200,
+    "bytes": 410,
+    "fetch_method": "GET（页面为前端壳，正文 410 字节）",
+    "excerpt": "（平台首页为前端壳，未取到正文）条件侧原文引自福州市 2026 年度大学生居民医保公告：「也可通过『国家医保服务平台APP-医保关系先参后停』办理」",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：官网为 SPA 空壳，功能须在 App 内验证；本条条件原文来自地方政府公告而非平台页",
+   "notes": "卡点写清楚：fuwu.nhsa.gov.cn 返回 410 字节前端壳；平台功能描述取自国务院客户端/地方公告的一致口径，未经平台页复核",
+   "you_pay": "按学籍地标准",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "health-taian-student-medicare"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "app",
+     "label": "App 内办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险：入口未取到原文",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "fin-cdb-syd-loan",
+   "name": "生源地信用助学贷款（国家开发银行学生在线系统，本专科每年最高 2 万元）",
+   "vendor": "国家开发银行 / 全国学生资助管理中心",
+   "cat": "学生福利",
+   "subcat": "金融保险",
+   "value": "本专科生每人每年最高 2 万元、研究生 2.5 万元；在校期间利息由财政全额补贴；利率为同期 LPR 减 70 个基点；期限为学制+15 年、最长 22 年，还本宽限期最长 5 年",
+   "gain": "在校零利息的信用贷款：学费住宿费优先，还能补生活费；毕业有 5 年还本宽限期",
+   "use_case": "家庭经济困难学生开学前办贷款交学费，比校园贷/分期便宜且合规",
+   "conditions": "原文：「国家助学贷款面向高校家庭经济困难的全日制普通本专科学生（含第二学士学位、高职学生、预科生）和全日制研究生」「本专科生每人每年最高可以申请2万元，研究生每人每年最高可以申请2.5万元」「生源地信用助学贷款需要共同借款人……共同借款人和学生的户籍需要在同一个县（市、区）」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "全日制本专科（含第二学士学位、高职、预科）+ 全日制研究生",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上+线下",
+    "deadline": "每年暑期集中受理"
+   },
+   "cond_why": {
+    "bank_card": "贷款需绑定本人银行卡作为放款/还款账户（属业务要求，页面未作为「资格」条件单列）",
+    "school_email": "原文未要求学校邮箱",
+    "degree": "原文明确全日制本专科与研究生，非全日制不在范围"
+   },
+   "how_to_claim": "电脑登录学生在线系统 https://sls.cdb.com.cn/ 或手机装「国家助学贷款」App → 注册 → 填本人与共同借款人信息 → 提交申请并导出打印《申请表》→ 与共同借款人到户籍所在县级学生资助管理中心现场签合同（共同借款人可线上授权）",
+   "claim_steps": [
+    "先确认家庭经济困难认定口径（学校资助中心/县级资助中心）",
+    "电脑登录 sls.cdb.com.cn 或装「国家助学贷款」App 注册",
+    "填写本人与共同借款人信息，提交贷款申请",
+    "导出并打印《申请表》，本人与共同借款人签字",
+    "带《申请表》、身份证、户口簿、录取通知书到县级资助中心签合同",
+    "领取《受理证明》交学校，入学后由学校录入回执"
+   ],
+   "claim_channel": "线上申请（学生在线系统/App）+ 线下签约（县级学生资助管理中心）",
+   "docs_needed": [
+    "身份证",
+    "户口簿",
+    "录取通知书/学生证",
+    "《申请表》",
+    "共同借款人身份证"
+   ],
+   "expires": "按年度申请、审批、发放；受理期一般集中在暑期",
+   "deadline": null,
+   "deadline_note": "原文未给全国统一截止日，按县级资助中心当年公告",
+   "url": "https://sls.cdb.com.cn/",
+   "source": "https://jyt.jiangsu.gov.cn/art/2026/7/24/art_60307_11808210.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://jyt.jiangsu.gov.cn/art/2026/7/24/art_60307_11808210.html",
+    "http_status": 200,
+    "bytes": 20946,
+    "fetch_method": "GET",
+    "excerpt": "国家助学贷款是由政府主导、财政贴息，国家开发银行、中国银行、中国工商银行、中国邮政储蓄银行等金融机构向高校家庭经济困难学生提供的信用贷款……本专科生每人每年最高可以申请2万元，研究生每人每年最高可以申请2.5万元。国家助学贷款利率为同期同档次贷款市场报价利率（LPR）减70个基点。贷款期限为学制加15年，最长不超过22年……学生在校期间的利息全部由财政补贴。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：学生在线系统是登录态页面，条文取自江苏省学生资助管理中心官方发布；各省受理时间不同",
+   "notes": "卡点：sls.cdb.com.cn 打开只有 95593 热线与登录框，无公开条款；条件原文用省级资助中心发布页取证",
+   "you_pay": "在校期间财政贴息（学生不付息）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://jyt.jiangsu.gov.cn/art/2026/7/24/art_60307_11808210.html"
+   ],
+   "related_ids": [
+    "fin-pingan-xuepingxian"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-specified",
+     "label": "学历按原文",
+     "group": "学历",
+     "kind": "text",
+     "why": "全日制本专科（含第二学士学位、高职、预科）+ 全日制研究生"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "mixed",
+     "label": "线上+线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：需共同借款人+线下签约",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "fin-pingan-xuepingxian",
+   "name": "平安学平险·学生意外保障（互联网版，官方在线投保页）",
+   "vendor": "平安产险",
+   "cat": "学生福利",
+   "subcat": "金融保险",
+   "value": "一单保一年：意外伤害医疗、意外身故/残疾、疾病住院医疗、少儿门急诊、特定药品费用、重疾保险金、第三者财产损失/人身伤亡、意外齿科、狂犬疫苗费用、疾病身故等责任（分基础版等档位）",
+   "gain": "百元级保费换一年意外+住院医疗组合，补充医保不报的部分",
+   "use_case": "学校不统一投保学平险时，自己在线买一份；或作为医保的补充（医保报完剩下的意外医疗）",
+   "conditions": "投保页要求填写投保人（姓名/证件/手机/邮箱）与被保险人信息，保险期限 1 年；具体投保年龄、职业与健康告知以页面投保须知为准（正文未在本轮取到）",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设（按保单起期）"
+   },
+   "cond_why": {
+    "degree": "学平险按学段设计，页面未单列高校学历限制",
+    "school_email": "投保页要邮箱（发电子保单），但不要求是学校邮箱",
+    "bank_card": "需在线支付保费"
+   },
+   "how_to_claim": "打开平安官网学平险投保页 → 选档位（如基础版）→ 填投保人与被保险人信息 → 选生效日期 → 在线支付 → 电子保单发到邮箱",
+   "claim_steps": [
+    "打开平安学平险投保页，先读投保须知与免责条款",
+    "选保障档位，核对保障责任与保额是否覆盖需求",
+    "填写投保人（家长或本人）与被保险人信息",
+    "选择保险起期（一般次日零时生效）",
+    "在线支付，保存电子保单号（理赔只需保单号+身份证）"
+   ],
+   "claim_channel": "线上（平安官网投保页）",
+   "docs_needed": [
+    "身份证",
+    "手机号",
+    "邮箱",
+    "支付方式"
+   ],
+   "expires": "保单一年期",
+   "deadline": null,
+   "deadline_note": "随时可投保，按保单起期计算",
+   "url": "https://baoxian.pingan.com/pa18shopnst/quote/pc/index.html",
+   "source": "https://baoxian.pingan.com/pa18shopnst/quote/pc/index.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://baoxian.pingan.com/pa18shopnst/quote/pc/index.html",
+    "http_status": 200,
+    "bytes": 27040,
+    "fetch_method": "webfetch",
+    "excerpt": "投保人 · 类型 · 个人用户 · 姓名 · 证件信息 · 手机号码 · 电子邮箱 · 被保险人 · 为谁投保 · 本人 · 保单及发票：电子保单将发送至您的邮箱……保险期限：1年……请仔细核对保险起止日期，确保与您的保障需求一致",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：保障责任清单来自搜索抓到的同域页面摘要，本轮渲染只取到投保表单字段；投保前必须读投保须知",
+   "notes": "卡点：投保页是表单型 SPA，保障责任文案随档位异步加载，本轮未取到完整条款原文",
+   "you_pay": "按档位保费（页面为准）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "fin-cdb-syd-loan"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：需读条款与健康告知",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "fin-campus-loan",
+   "name": "校园地国家助学贷款（在就读高校申请，承办行为中行/工行/邮储等）",
+   "vendor": "承办银行 / 高校学生资助中心",
+   "cat": "学生福利",
+   "subcat": "金融保险",
+   "value": "与生源地贷款同额度（本专科 2 万/年、研究生 2.5 万/年）、同贴息政策；区别是申请地点在就读高校，由学校统一组织向承办银行提交",
+   "gain": "错过生源地受理期、或户籍地不便办理时的第二条路",
+   "use_case": "已在读、暑假没回家办生源地贷款的学生，开学后走校园地渠道",
+   "conditions": "原文：「校园地国家助学贷款借款学生须在新学年开学后（具体时间由各校规定）通过学校向银行提出贷款申请。按照承办银行的要求，线上或者线下提交申请。」；两类贷款不可同时申请",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "全日制本专科 + 全日制研究生",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线下",
+    "deadline": "开学后（各校自定）"
+   },
+   "cond_why": {
+    "bank_card": "放款/还款需本人银行卡",
+    "school_email": "未要求",
+    "degree": "同国家助学贷款口径"
+   },
+   "how_to_claim": "开学后关注学校学生资助中心通知 → 通过学校向承办银行提出申请 → 按银行要求线上或线下提交材料 → 签合同",
+   "claim_steps": [
+    "开学后到学校学生资助中心问本校园地贷款承办银行与时间",
+    "按学校清单准备材料（身份证、家庭经济困难认定、录取/在读证明等）",
+    "通过学校向银行提交申请",
+    "按银行要求线下面签或线上签署",
+    "确认放款与学费抵扣，保存合同编号"
+   ],
+   "claim_channel": "线下（学校学生资助中心 + 承办银行）",
+   "docs_needed": [
+    "身份证",
+    "家庭经济困难认定材料",
+    "学籍证明"
+   ],
+   "expires": "按学年申请",
+   "deadline": null,
+   "deadline_note": "各校自定，原文未给日期",
+   "url": "https://www.boc.cn/bcservice/",
+   "source": "https://jyt.jiangsu.gov.cn/art/2026/7/24/art_60307_11808210.html",
+   "verify_level": "C",
+   "evidence": {
+    "page_url": "https://jyt.jiangsu.gov.cn/art/2026/7/24/art_60307_11808210.html",
+    "http_status": 200,
+    "bytes": 20946,
+    "fetch_method": "GET",
+    "excerpt": "校园地国家助学贷款借款学生须在新学年开学后（具体时间由各校规定）通过学校向银行提出贷款申请。按照承办银行的要求，线上或者线下提交申请。生源地信用助学贷款和校园地国家助学贷款……不可以同时申请。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：无公开的全国统一 claim 页（各校/各承办行口径不同），入口必须问学校",
+   "notes": "C 级不上架：只有政策口径，没有可点开的申请入口；保留记录用于补齐（下一步需拿到具体高校的校园地贷款申请页或多个承办行入口）",
+   "you_pay": "在校期间财政贴息",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "fin-cdb-syd-loan"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "未通过核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-specified",
+     "label": "学历按原文",
+     "group": "学历",
+     "kind": "text",
+     "why": "全日制本专科 + 全日制研究生"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "offline",
+     "label": "线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-c",
+     "label": "页面不可用/已下线",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险：无公开入口",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "digital-lenovo-edu",
+   "name": "联想教育优惠（在校生/教师认证，edu 邮箱或学生证二选一）",
+   "vendor": "联想（联想商城）",
+   "cat": "学生福利",
+   "subcat": "数码软件",
+   "value": "认证后发教育认证优惠券（部分商品可用，结算页为准）；在校生认证有效期至预计毕业当年 6 月 31 日；认证 1 个工作日内发券，审核一般 1-5 日",
+   "gain": "笔记本/平板/手机等联想系产品教育价，学生最高可减到活动上限（以当期活动页为准）",
+   "use_case": "买笔记本、平板前先认证，比学生证线下核验更快；edu 邮箱可秒验",
+   "conditions": "原文：「中国大陆地区各高等院校的在校生（包括……专科生、本科生、硕士研究生、博士研究生……）」「edu 教育邮箱认证：……电子邮箱地址（格式必须为xxx@xxx.edu.cn/xxx@xxx.xxx.edu.cn）」「学生证件上传认证：学生证号、预计毕业时间、上传学生证照片」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "专科/本科/硕士/博士均可（原文明确）",
+    "school_email": true,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设（按学期活动）"
+   },
+   "cond_why": {
+    "bank_card": "认证免费，购机支付另计",
+    "degree": "原文明确含专科到博士"
+   },
+   "how_to_claim": "联想商城（PC/ Wap/小程序/联想智选 App）登录账号 → 搜索「教育优惠」进认证页 → 选身份类型（在校生/考生/教师）→ 走 edu 邮箱验证或上传学生证 → 审核通过后券自动进账户",
+   "claim_steps": [
+    "登录联想商城账号（任一端口）",
+    "搜索「教育优惠」进入认证页",
+    "选「在校生」身份",
+    "优先选 edu 邮箱认证：填院校、预计毕业时间、学历、edu 邮箱，去邮箱点验证链接",
+    "没有 edu 邮箱就上传学生证照片走人工审核（1-5 日）",
+    "认证通过后到「个人中心」查券，结算时确认可用商品"
+   ],
+   "claim_channel": "线上（联想商城 PC/Wap/小程序/联想智选 App）",
+   "docs_needed": [
+    "edu 邮箱",
+    "或学生证照片"
+   ],
+   "expires": "在校生认证有效期至预计毕业当年 6 月 31 日",
+   "deadline": null,
+   "deadline_note": "认证长期有效至毕业，券有效期按张计算",
+   "url": "https://mactivity.lenovo.com.cn/education/index.html",
+   "source": "https://m.lenovo.com.cn/statement/student/hdgz.html",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://m.lenovo.com.cn/statement/student/hdgz.html",
+    "http_status": 200,
+    "bytes": 28146,
+    "fetch_method": "GET",
+    "excerpt": "【适用对象】中国大陆地区各高等院校的在校生（包括……专科生、本科生、硕士研究生、博士研究生……）……【参与方式】edu 教育邮箱认证：……电子邮箱地址（格式必须为xxx@xxx.edu.cn/xxx@xxx.xxx.edu.cn）……联想商城将向此邮箱发送验证链接……学生证件上传认证：……学生证号、预计毕业时间、上传学生证照片……认证成功后，优惠券在认证成功1个工作日内将自动发放至您本人的联想帐号。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：规则页把认证方式、审核时效、有效期写全了",
+   "notes": "规则页（m.lenovo.com.cn/statement/student/hdgz.html）是全文可读的官方规则，认证页本身是 SPA",
+   "you_pay": "免绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://m.lenovo.com.cn/statement/student/hdgz.html"
+   ],
+   "related_ids": [
+    "digital-oppo-edu",
+    "digital-huawei-edu"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-any",
+     "label": "专科本科研究生均可",
+     "group": "学历",
+     "kind": "text",
+     "why": "专科/本科/硕士/博士均可（原文明确）"
+    },
+    {
+     "key": "email-yes",
+     "label": "需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：规则透明",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "digital-oppo-edu",
+   "name": "OPPO 商城教育优惠（高校在校生学生认证）",
+   "vendor": "OPPO",
+   "cat": "学生福利",
+   "subcat": "数码软件",
+   "value": "完成学生认证后在 OPPO 商城购机享教育优惠价/专属权益（具体机型与幅度以活动页与结算页为准）",
+   "gain": "OPPO 手机/平板教育价，微信学生身份可快速验证",
+   "use_case": "换手机/平板前先认证，比价时能看到教育优惠价",
+   "conditions": "原文：「本活动适用主体仅限于中华人民共和国境内(不含港澳台)普通高等学校在校学生」「活动期间，凡满足中国大陆高等学校在读大学生条件的用户，在注册 OPPO 会员后，可参与学生认证及页面相关活动。补充说明：『中国大陆高等学校在读大学生』具体涵盖：全日制大专、本科、研究生、博士及非全日制硕士群体」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "全日制大专/本科/研究生/博士 + 非全日制硕士（原文明确）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设（按活动期）"
+   },
+   "cond_why": {
+    "school_email": "支持微信学生身份验证，未要求学校邮箱",
+    "bank_card": "认证免费，购机支付另计"
+   },
+   "how_to_claim": "登录 OPPO 商城 → 进「教育优惠」活动页 → 注册/登录 OPPO 会员 → 用微信学生身份验证（或按页面要求的其他方式）→ 认证通过后选机型下单",
+   "claim_steps": [
+    "打开 OPPO 商城教育优惠活动页",
+    "注册并登录 OPPO 会员",
+    "点学生认证，选微信学生身份快速验证",
+    "认证通过后挑机型，确认商品页显示教育优惠价",
+    "结算时核对优惠是否生效"
+   ],
+   "claim_channel": "线上（OPPO 商城）",
+   "docs_needed": [
+    "OPPO 会员账号",
+    "微信（学生身份验证）"
+   ],
+   "expires": "按活动期，页面未写统一截止日",
+   "deadline": null,
+   "deadline_note": "活动页未给截止日期",
+   "url": "https://hd.opposhop.cn/bp/074308dda6431fb4",
+   "source": "https://hd.opposhop.cn/bp/074308dda6431fb4",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://hd.opposhop.cn/bp/074308dda6431fb4",
+    "http_status": 200,
+    "bytes": 8940,
+    "fetch_method": "GET（页面标题与主体由 JS 渲染，仅取到标题与规则片段）",
+    "excerpt": "教育优惠-学生认证及权益规则（页面标题）；规则要点（同域规则页摘要）：本活动适用主体仅限于中华人民共和国境内(不含港澳台)普通高等学校在校学生……全日制大专、本科、研究生、博士及非全日制硕士群体",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：活动页正文异步加载，本轮只取到标题与规则摘要；具体机型与折扣需在页内确认",
+   "notes": "卡点：hd.opposhop.cn 活动页是 JS 渲染，curl 只拿到 14 字正文",
+   "you_pay": "免绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "digital-lenovo-edu"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-undergrad",
+     "label": "限本科及以上",
+     "group": "学历",
+     "kind": "text",
+     "why": "全日制大专/本科/研究生/博士 + 非全日制硕士（原文明确）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：正文未完全取到",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "digital-huawei-edu",
+   "name": "华为商城教育优惠（高校在校生/教职工认证，微信学生身份验证）",
+   "vendor": "华为（华为商城）",
+   "cat": "学生福利",
+   "subcat": "数码软件",
+   "value": "在读高校学生购买指定商品享额外专属优惠；可用「微信学生身份验证」，验证成功后微信把学生身份状态同步给华为商城；教职人员同享（活动期至 2026-12-31）",
+   "gain": "MatePad/MateBook 等指定机型教育价；微信学生身份可免上传证件",
+   "use_case": "开学季买平板/笔记本，先用微信学生身份验一下，比线下学生证核验快",
+   "conditions": "原文：「『教育优惠』是华为终端有限公司……面向在读高校学生，在购买相关商品时可享受额外的专属优惠权益。若您选择『微信学生身份验证』方式，将由微信验证您的状态，验证成功后微信将同步您的学生身份验证状态信息给我们」；官方微博口径：即日起至 2026 年 12 月 31 日，高校师生及教职员工认证享专属优惠",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明（原文只写「在读高校学生」）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "2026-12-31"
+   },
+   "cond_why": {
+    "degree": "原文未列专科/本科/研究生细分",
+    "school_email": "走微信学生身份验证，不需要学校邮箱"
+   },
+   "how_to_claim": "华为商城 App/小程序/网页 → 教育优惠活动页 → 选「微信学生身份验证」→ 微信授权同步学生状态 → 认证通过后购买指定商品；也可在「我的华为」App 搜「教育优惠」进权益页",
+   "claim_steps": [
+    "打开华为商城教育优惠活动页（或我的华为 App 搜「教育优惠」）",
+    "选微信学生身份验证并授权",
+    "验证通过后回商城挑选带教育优惠标识的商品",
+    "结算页核对优惠金额",
+    "如需发票/售后，按商城订单页流程办理"
+   ],
+   "claim_channel": "线上（华为商城 App/小程序/网页、我的华为 App）",
+   "docs_needed": [
+    "华为账号",
+    "微信（学生身份）"
+   ],
+   "expires": "活动页口径：即日起至 2026-12-31",
+   "deadline": "2026-12-31",
+   "deadline_note": "官方微博写明至 2026 年 12 月 31 日",
+   "url": "https://m.vmall.com/portal/activity/index.html?isShowLayout=false&pageId=401128653",
+   "source": "https://m.vmall.com/portal/activity/index.html?isShowLayout=false&pageId=401128653",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://m.vmall.com/portal/activity/index.html?isShowLayout=false&pageId=401128653",
+    "http_status": 200,
+    "bytes": 7263,
+    "fetch_method": "webfetch",
+    "excerpt": "“教育优惠”是华为终端有限公司（即华为商城的运营主体）面向在读高校学生，在购买相关商品时可享受额外的专属优惠权益。若您选择“微信学生身份验证”方式，将由微信验证您的状态，验证成功后微信将同步您的学生身份验证状态信息给我们，用于为您提供教育优惠的服务。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：该页渲染结果是教育优惠的隐私声明段，权益清单/机型与折扣幅度未在正文给出",
+   "notes": "卡点：华为教育优惠没有单列「规则页」，权益明细在不同活动页；截止日 2026-12-31 来自官方微博，需在页内复核",
+   "you_pay": "免绑卡",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "digital-lenovo-edu"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：权益明细未在正文",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ent-tencent-jump-student",
+   "name": "腾讯视频 JUMP 学生卡（18-24 岁在校生，包年 148 元）",
+   "vendor": "腾讯视频",
+   "cat": "学生福利",
+   "subcat": "文娱会员",
+   "value": "JUMP 学生卡 = 腾讯视频 VIP + 个性装扮/活动权益，包年 148 元、连续包月 15 元（JUMP 普通卡包年 199 元/月付 25 元）；原「学生会员」已于 2024-05-13 升级为 JUMP 学生卡",
+   "gain": "比普通 JUMP 卡每年省 51 元，另含学生专属权益",
+   "use_case": "常看剧/动漫的学生包年最划算；暑期活动报名也会挂在 JUMP 卡权益里",
+   "conditions": "官方服务协议原文提到「腾讯视频JUMP卡、腾讯视频JUMP学生卡套餐」并指向「JUMP卡开通页的【开通规则】」；年龄口径（18-24 岁在校生、需资质认证）来自公开报道，未在腾讯官方页取到条文",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "官方页未写学历层次",
+    "school_email": "未要求学校邮箱，走资质认证",
+    "bank_card": "连续包月/包年需支付方式（自动续费）"
+   },
+   "how_to_claim": "腾讯视频 App/网页 → 会员中心 → 找 JUMP 卡/JUMP 学生卡 → 做学生资质认证 → 选包年或连续包月下单；自动续费需在支付渠道里管理",
+   "claim_steps": [
+    "打开腾讯视频会员中心",
+    "找 JUMP 学生卡入口（原「学生会员」已并入）",
+    "按开通规则做学生资质认证",
+    "核对价格（包年 148 元 / 月付 15 元）与自动续费条款",
+    "下单后在支付渠道里确认是否开自动续费，不需要就关掉"
+   ],
+   "claim_channel": "线上（腾讯视频 App/网页）",
+   "docs_needed": [
+    "腾讯账号",
+    "学生资质（按认证页要求）"
+   ],
+   "expires": "常设（会员按期）",
+   "deadline": null,
+   "deadline_note": "按会员套餐期，官网未写活动截止日",
+   "url": "https://film.qq.com/support/term.html",
+   "source": "https://film.qq.com/support/term.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://film.qq.com/support/term.html",
+    "http_status": 200,
+    "bytes": 0,
+    "fetch_method": "webfetch",
+    "excerpt": "2.7.2 若您购买/开通腾讯视频JUMP卡、腾讯视频JUMP学生卡套餐的，则您除了享有购买套餐内对应的腾讯视频系列会员时长外，还享有特定的专属福利，具体服务内容及规则以腾讯视频JUMP卡开通页的【开通规则】为准。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：本条证据是服务协议对套餐的确认，不是开通页；价格与年龄口径来自公开报道（IT之家/卡饭），需在开通页复核",
+   "notes": "卡点：JUMP 学生卡开通页（v.qq.com/jump/ 403、film.qq.com/jump 404）未能打开，属于登录态/风控页",
+   "you_pay": "包年 148 元 / 月付 15 元",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "ent-netease-student"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：开通页未能取证",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ent-netease-student",
+   "name": "网易云音乐学生会员（每月 5 元，权益同黑胶 VIP）",
+   "vendor": "网易云音乐",
+   "cat": "学生福利",
+   "subcat": "文娱会员",
+   "value": "学生会员 5 元/月，权益与黑胶 VIP 一致（会员曲库、无损音质、会员音效、每月免费下载额、专属装扮等 20+ 项）；面向 13-22 周岁用户",
+   "gain": "5 元/月拿黑胶 VIP 全量权益，比常规黑胶便宜",
+   "use_case": "每天听歌/下歌的学生，月付 5 元比买黑胶套餐省一半以上",
+   "conditions": "媒体口径（官方发布）：面向 13-22 周岁用户，实名认证后在 App 内「会员中心-青春套餐」或搜索「学生会员」开通；官方活动页未提供独立网页入口",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "App 内",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "原文只写年龄区间 13-22 岁，未写学历",
+    "school_email": "未要求学校邮箱",
+    "bank_card": "订阅需支付方式"
+   },
+   "how_to_claim": "网易云音乐 App → 我的 → 会员中心 → 「青春套餐」→ 前往实名/学生认证 → 认证通过后 5 元/月开通",
+   "claim_steps": [
+    "打开网易云音乐 App 进「会员中心」",
+    "找「青春套餐」",
+    "点「开通前往进行实名认证」",
+    "提交实名与学校/学籍信息",
+    "认证通过后按 5 元/月开通，注意自动续费开关"
+   ],
+   "claim_channel": "App 内（网易云音乐）",
+   "docs_needed": [
+    "实名信息",
+    "学籍信息"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "官网未写截止日期",
+   "url": "https://music.163.com/st/vipcenter",
+   "source": "https://music.163.com/st/vipcenter",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://music.163.com/st/vipcenter",
+    "http_status": 200,
+    "bytes": 43,
+    "fetch_method": "GET（页面仅 43 字节，前端渲染）",
+    "excerpt": "（/st/student 返回「很抱歉，你要查找的网页找不到」；会员中心页仅 43 字节前端壳，未取到正文）",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：无网页 claim 页，价格与年龄口径全部来自官方对外发布稿，未能在产品页复核",
+   "notes": "卡点：music.163.com/st/student 已 404，学生会员只在 App 内开通；本条保留为「App 内权益」记录，建议上架时标注需在 App 内办理",
+   "you_pay": "5 元/月",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "ent-tencent-jump-student"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "app",
+     "label": "App 内办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险：无网页入口",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ent-iqiyi-student",
+   "name": "爱奇艺「师生专属订阅特惠」（黄金/白金 VIP 低至五折）",
+   "vendor": "爱奇艺",
+   "cat": "学生福利",
+   "subcat": "文娱会员",
+   "value": "16-24 岁学生完成身份认证后，黄金 VIP / 白金 VIP 连续包月、连续包年低至五折，最低 12 元/月",
+   "gain": "视频会员半价档（12 元/月起）",
+   "use_case": "追剧学生用认证价订连续包月，比原价省一半",
+   "conditions": "媒体口径：全国教师及 16-24 岁学生，在爱奇艺完成身份认证后可订阅优惠价；官方对应页面未定位（www.iqiyi.com/vip/student 404，vip.iqiyi.com/student.html 为 2018 年旧活动页）",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "原文只写年龄 16-24 岁",
+    "school_email": "未要求学校邮箱",
+    "bank_card": "连续包月/包年需支付方式"
+   },
+   "how_to_claim": "爱奇艺 App/网页 → 会员中心 → 找「师生特惠/学生认证」→ 做身份认证 → 选黄金或白金 VIP 连续包月/包年",
+   "claim_steps": [
+    "打开爱奇艺会员中心",
+    "找师生特惠入口并做身份认证",
+    "核对折后价与自动续费条款",
+    "下单后在支付渠道管理自动续费"
+   ],
+   "claim_channel": "线上（爱奇艺 App/网页）",
+   "docs_needed": [
+    "爱奇艺账号",
+    "学生身份（按认证页要求）"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "官方未公布截止日",
+   "url": "https://vip.iqiyi.com/student.html",
+   "source": "https://vip.iqiyi.com/student.html",
+   "verify_level": "C",
+   "evidence": {
+    "page_url": "https://vip.iqiyi.com/student.html",
+    "http_status": 200,
+    "bytes": 54718,
+    "fetch_method": "GET",
+    "excerpt": "学生套餐活动 …… 95后才能办的卡，青春防伪二维码 …… ofo小黄车免费骑行：每张月卡30天有效期……（页面为 2018 年前后的旧活动，未出现「师生专属订阅特惠」条文）",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：能找到的「学生」页面是过期活动页，与官方公布的师生特惠不是同一套",
+   "notes": "C 级不上架：避免把过期活动页当成现行入口；补齐方向是拿到爱奇艺现行「师生特惠」认证页 URL",
+   "you_pay": "12 元/月起（媒体口径）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "school": null,
+   "hub_url": null,
+   "status": "未通过核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-c",
+     "label": "页面不可用/已下线",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险：官方入口未定位",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "campus-chsi-report",
+   "name": "学信网《教育部学籍在线验证报告》（免费申请，16 位在线验证码）",
+   "vendor": "中国高等教育学生信息网（学信网）",
+   "cat": "学生福利",
+   "subcat": "校园服务",
+   "value": "免费申请《教育部学籍在线验证报告》《教育部学历证书电子注册备案表》《中国高等教育学位在线验证报告》中文版及英文翻译件；2019-03-15 起验证码升级为 16 位；2025-03-27 起启用新版学籍报告",
+   "gain": "一份官方可验证的学籍/学历证明，几乎所有学生认证都要它（京东、携程、酒店、签证）",
+   "use_case": "做任何平台的学生认证前，先在学信网生成报告，把在线验证码填给对方",
+   "conditions": "原文：「自2018年1月1日起，学信网将对《教育部学籍在线验证报告》及《教育部学历证书电子注册备案表》提供免费申请服务。」需有学信档案账号（实名注册）",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "高等教育学籍（专科/本科/研究生等）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "学籍库覆盖高等教育各层次，页面按学籍数据出报告",
+    "school_email": "学信档案实名注册，不需要学校邮箱",
+    "bank_card": "免费，不涉及支付"
+   },
+   "how_to_claim": "学信网 → 学信档案（my.chsi.com.cn）登录 → 「在线验证报告」→ 选学籍/学历/学位报告 → 申请（可设置有效期）→ 复制 16 位验证码给用方",
+   "claim_steps": [
+    "打开学信网，进「学信档案」并实名登录（无账号先注册）",
+    "顶部菜单点「在线验证报告」",
+    "选《教育部学籍在线验证报告》或学历/学位报告",
+    "申请时设置报告有效期（到期可延长）",
+    "把在线验证码/PDF 交给需要核验的一方"
+   ],
+   "claim_channel": "线上（学信网学信档案）",
+   "docs_needed": [
+    "学信网账号（实名）"
+   ],
+   "expires": "常设；报告按你设置的有效期",
+   "deadline": null,
+   "deadline_note": "免费服务无截止日",
+   "url": "https://www.chsi.com.cn/xlcx/bgcx.jsp",
+   "source": "https://www.chsi.com.cn/xlcx/bgcx.jsp",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.chsi.com.cn/xlcx/bgcx.jsp",
+    "http_status": 403,
+    "bytes": 3144,
+    "fetch_method": "webfetch（curl 403，渲染后取到正文）",
+    "excerpt": "关于免费申请学籍、学历电子验证报告的温馨提示：为贯彻落实国务院常务会议精神，方便群众办事，减轻群众负担，自2018年1月1日起，学信网将对《教育部学籍在线验证报告》及《教育部学历证书电子注册备案表》提供免费申请服务。2019年3月15日起，新申请的……在线验证码升级为16位。2025年3月27日起，启用新版《教育部学籍在线验证报告》。提供的验证：1.《教育部学籍在线验证报告》（含中文版和翻译件（英文））2.《教育部学历证书电子注册备案表》3.《中国高等教育学位在线验证报告》。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：官方免费服务，条文完整",
+   "notes": "curl 直连 403，需渲染；报告是多数学生认证的上游材料，建议在详情页做「先去学信网」的引导",
+   "you_pay": "免费",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://my.chsi.com.cn/archive/index.jsp"
+   ],
+   "related_ids": [
+    "campus-icourse163"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-specified",
+     "label": "学历按原文",
+     "group": "学历",
+     "kind": "text",
+     "why": "高等教育学籍（专科/本科/研究生等）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：官方免费",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "campus-icourse163",
+   "name": "中国大学 MOOC（网易与高教社，905 所高校课程免费学）",
+   "vendor": "网易 / 高等教育出版社",
+   "cat": "学生福利",
+   "subcat": "校园服务",
+   "value": "免费学习名校名师精品课程，覆盖理学工学农学、四六级、考研、计算机、求职就业、AI 等；认证学习可获证书（部分课程收费）",
+   "gain": "免费系统课 + 考研/四六级/求职专题，用来补课与考证",
+   "use_case": "期末突击、跨专业补基础、考研公共课入门，先在这里找对应高校的课",
+   "conditions": "原文：「免费学习来自名校名师的精品课程」「网易和高等教育出版社出品」「全部905所合作高校」；注册即可学，认证证书按课程规则",
+   "cond": {
+    "student": "非学生专属",
+    "degree": "不限（在校/社会均可）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "平台不限学历，学生为主要用户",
+    "school_email": "注册不需要学校邮箱",
+    "bank_card": "免费课程不需绑卡；认证证书可能收费"
+   },
+   "how_to_claim": "打开 icourse163.org → 注册/登录网易账号 → 选课 → 「立即参加」免费学；需要证书的课按课程页说明付费认证",
+   "claim_steps": [
+    "打开中国大学 MOOC 首页",
+    "按学校或分类找课（也可搜课程名）",
+    "登录网易账号后点「立即参加」",
+    "按课程节奏看视频、做测验",
+    "需要证书时在课程页看认证学习规则与费用"
+   ],
+   "claim_channel": "线上（网页/App）",
+   "docs_needed": [
+    "网易账号"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "课程按开课期，平台常设",
+   "url": "https://www.icourse163.org/",
+   "source": "https://www.icourse163.org/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.icourse163.org/",
+    "http_status": 200,
+    "bytes": 71801,
+    "fetch_method": "webfetch",
+    "excerpt": "免费学习来自名校名师的精品课程 · 网易和高等教育出版社出品 · [全部905所合作高校] · 北京大学 / 浙江大学 / 南京大学 / 武汉大学 / 哈尔滨工业大学 · 最近直播：考研 / 考研选课 / 期末突击 / 大学生涯规划 / 专升本 / 一流课程 / 认证学习 / 智慧慕课 / 理学工学农学 / 四六级 / 计算机 / 经济管理 / 外语 / 求职就业 / 专四专八",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：免费课程为主，证书类课程需看清是否收费",
+   "notes": "免费学习是核心权益，注意「认证学习」类课程要付费，别在卡片上写成一律免费",
+   "you_pay": "免费（证书课另计）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "campus-ncss"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-na",
+     "label": "非学生专属",
+     "group": "身份",
+     "kind": "field",
+     "why": "structured"
+    },
+    {
+     "key": "degree-any",
+     "label": "专科本科研究生均可",
+     "group": "学历",
+     "kind": "text",
+     "why": "不限（在校/社会均可）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：免费为主",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "campus-ncss",
+   "name": "国家大学生就业服务平台（ncss.cn，教育部主管，岗位与招聘会免费）",
+   "vendor": "教育部 / 全国高等学校学生信息咨询与就业指导中心",
+   "cat": "学生福利",
+   "subcat": "校园服务",
+   "value": "免费查看国企、机关事业单位、实习与重点领域岗位，含面向应届生的专场招聘会与就业政策；岗位标注学历要求与薪资区间",
+   "gain": "官方就业岗位库（国企/事业单位/实习），投递不收费",
+   "use_case": "找实习/秋招时用官方平台筛国企与事业单位岗位，避开收费中介",
+   "conditions": "平台对高校毕业生开放，注册后投递；页面未写统一学历门槛，按各岗位标注（如「本科及以上」「专科及以上」）",
+   "cond": {
+    "student": "部分人群",
+    "degree": "未写明（按岗位）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "主要面向高校毕业生，部分岗位不限应届",
+    "degree": "平台不设统一学历门槛，各岗位自定",
+    "school_email": "注册不要求学校邮箱",
+    "bank_card": "投递免费"
+   },
+   "how_to_claim": "打开 ncss.cn → 学生注册/登录 → 完善简历 → 按「国有企业/机关事业单位/实习职位/重点领域」筛岗位 → 在线投递；招聘会按公告报名",
+   "claim_steps": [
+    "打开国家大学生就业服务平台",
+    "注册学生账号并完善简历",
+    "按单位性质或重点领域筛岗位",
+    "看岗位学历/专业要求后在线投递",
+    "关注首页招聘会公告，按时间参加"
+   ],
+   "claim_channel": "线上（ncss.cn）",
+   "docs_needed": [
+    "学生账号",
+    "简历"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "平台常设，岗位滚动更新",
+   "url": "https://www.ncss.cn/",
+   "source": "https://www.ncss.cn/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.ncss.cn/",
+    "http_status": 200,
+    "bytes": 116955,
+    "fetch_method": "webfetch",
+    "excerpt": "最新职位 · 国有企业 · 机关事业单位 · 实习职位 · 重点领域 · 更多 —— 中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告 5K-15K 北京市市辖区｜本科及以上；应急管理部所属单位2027年度第一批次公开招聘公告 5K-15K 北京市西城区｜硕士及以上；基础教育招聘丨2026年辽阳市教育系统公开招聘 辽宁省沈阳市｜硕士及以上",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：官方平台，岗位信息以用人单位公告为准",
+   "notes": "属于「平台型」权益，收录时按 1 条计，不按岗位拆条",
+   "you_pay": "免费",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "campus-chsi-report"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-partial",
+     "label": "仅部分学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "structured"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：官方平台",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "carrier-gx-mobile-mango-campus",
+   "name": "中国移动 广西「动感地带校园芒果卡」39 元档（官方套餐详情页）",
+   "vendor": "中国移动（广西公司）",
+   "cat": "学生福利",
+   "subcat": "运营商",
+   "value": "动感地带校园芒果卡 39 元档，含校园/定向流量与通话（套餐详情在官方页按档位展示）；购买须知写明「一个证件号码30天内仅可购买一张号卡产品」「号卡产品仅限区内配送，无法寄送外省」",
+   "gain": "广西区内可线上选号下单的校园套餐（39 元档），不用跑营业厅",
+   "use_case": "广西读大学的新生线上选号；外省学生买不了（限区内配送）",
+   "conditions": "原文（购买须知）：「一个证件号码30天内仅可购买一张号卡产品(移动副卡除外)」「号卡产品仅限区内配送，无法寄送外省」；标题：「动感地带校园芒果卡(39元档)」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "广西",
+    "region_key": "guangxi",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "套餐页未写学历限制",
+    "school_email": "办卡用身份证实名，不要求学校邮箱",
+    "bank_card": "线上选号需在线支付/实名，页面未单列绑卡条件"
+   },
+   "how_to_claim": "打开广西移动套餐详情页 → 选「动感地带校园芒果卡(39元档)」→ 线上选号 → 实名认证 → 等待区内配送 → 按指引激活",
+   "claim_steps": [
+    "打开广西移动套餐详情页确认档位与套内资源",
+    "点「立即购买」，选号码",
+    "按提示做实名认证（身份证）",
+    "填广西区内收货地址（不支持寄外省）",
+    "收到卡后按指引激活，核对套内流量与通话"
+   ],
+   "claim_channel": "线上（广西移动网上商城）+ 快递激活",
+   "docs_needed": [
+    "身份证",
+    "广西区内收货地址"
+   ],
+   "expires": "常设资费，下线以移动公告为准",
+   "deadline": null,
+   "deadline_note": "套餐页未写截止日",
+   "url": "https://www.gx.10086.cn/shop/tariff/TariffDetailMini?tariffId=4636647",
+   "source": "https://www.gx.10086.cn/shop/tariff/TariffDetailMini?tariffId=4636647",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://www.gx.10086.cn/shop/tariff/TariffDetailMini?tariffId=4636647",
+    "http_status": 412,
+    "bytes": 2561,
+    "fetch_method": "webfetch（curl 412 反爬，渲染后仅得标题与购买须知）",
+    "excerpt": "套餐详情-广西移动套餐详情 · 购买须知 · 8.一个证件号码30天内仅可购买一张号卡产品(移动副卡除外)。9.号卡产品仅限区内配送，无法寄送外省，如有不便敬请谅解。· 动感地带校园芒果卡(39元档) · 立即购买",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：页面正文由 JS 渲染，套内流量/通话数值未在本轮取到；仅区内配送",
+   "notes": "卡点：gx.10086.cn 对 curl 返 412，渲染后只剩标题与购买须知，套内资源数值需再抓或找资费公示页",
+   "you_pay": "39 元/月",
+   "region": "广西",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "carrier-mobile-sh-campus"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-guangxi",
+     "label": "限广西",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：仅区内配送",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "carrier-mobile-sh-campus",
+   "name": "上海移动「动感地带芒果卡（2026 年青春版）」校园套餐（复旦校园渠道公示）",
+   "vendor": "中国移动（上海公司）",
+   "cat": "学生福利",
+   "subcat": "运营商",
+   "value": "基础套餐原价 59 元：国内通用流量 70GB/月、国内通话 100 分钟/月、国内接听免费、来电显示；校园版专属活动再叠加：套餐费优惠 10 元/月、通用流量 10GB/月、通话 100 分钟/月、免算力豆 10 元档月费、上海本地同学间畅聊、5G 极速速率，优惠至年满 30 周岁",
+   "gain": "上海校园渠道 59 元档（活动叠加后实付更低）+ 宽带/校园卡首年权益可搭配",
+   "use_case": "上海读大学的新生办校园卡；毕业前一直是学生价，30 岁到期恢复原价",
+   "conditions": "原文：「动感地带芒果卡（2026年青春版）- 原价 59 元 √国内通用流量70GB/月 √国内通话100分钟/月 √超出套餐后，国内主叫0.1元/分钟；国内流量5元/GB」；「2026年动感地带芒果卡（校园版）专属活动 √套餐费优惠10元/月 … 生效日起至年满30周岁」；开通方式：「通过营业厅/拨打10086/中国移动APP开通」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "上海",
+    "region_key": "shanghai",
+    "mode": "线上+线下",
+    "deadline": "至年满 30 周岁"
+   },
+   "cond_why": {
+    "degree": "套餐页未写学历限制，按校园渠道身份办理",
+    "school_email": "不要求学校邮箱",
+    "bank_card": "话费扣款，页面未要求绑卡"
+   },
+   "how_to_claim": "校园渠道开通：上海移动营业厅 / 拨打 10086 / 中国移动 App；复旦各校区有日常受理点（邯郸/江湾/枫林/张江）",
+   "claim_steps": [
+    "确认自己是否属于上海校园渠道（学籍在上海高校）",
+    "到营业厅、拨 10086 或用中国移动 App 说明办「动感地带芒果卡（2026年青春版）」",
+    "核对基础套餐 70GB/100 分钟与校园版活动叠加项",
+    "问清优惠期（至年满 30 周岁）与到期后恢复原价规则",
+    "首年权益体验要在开卡 3 个月内领取（发 TYJ20 或 TYJ10 到 10086）"
+   ],
+   "claim_channel": "线下（校园营业厅/受理点）+ 线上（10086、中国移动 App）",
+   "docs_needed": [
+    "身份证",
+    "学籍/校园渠道身份"
+   ],
+   "expires": "优惠至年满 30 周岁，到期恢复原价",
+   "deadline": null,
+   "deadline_note": "按年龄到期，非固定日期",
+   "url": "https://icampus.fudan.edu.cn/ydsswl/list.htm",
+   "source": "https://icampus.fudan.edu.cn/ydsswl/list.htm",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://icampus.fudan.edu.cn/ydsswl/list.htm",
+    "http_status": 200,
+    "bytes": 50965,
+    "fetch_method": "GET",
+    "excerpt": "动感地带芒果卡（2026年青春版）- 原价59元 √国内通用流量70GB/月 √国内通话100分钟/月，国内接听免费，来电显示 √超出套餐后，国内主叫0.1元/分钟；国内流量5元/GB …2026年动感地带芒果卡（校园版）专属活动 √套餐费优惠10元/月 …生效日起至年满30周岁 … 通过营业厅/拨打10086/中国移动APP开通 … * 具体活动细则以营业厅及10086为准。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：页面由复旦信息办发布（校方渠道公示），不是移动官网；细则以营业厅/10086 为准",
+   "notes": "与已收录的「复旦联通沃派」不是同一条（运营商/套餐不同）；本条是上海移动校园套餐",
+   "you_pay": "59 元/月（校园版活动再减 10 元/月）",
+   "region": "上海",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "carrier-gx-mobile-mango-campus"
+   ],
+   "school": "复旦大学",
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-shanghai",
+     "label": "限上海",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "mixed",
+     "label": "线上+线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：校方页发布，细则以营业厅为准",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "carrier-gd-10099",
+   "name": "中国广电网上营业厅（资费公示 / 线上选号，校园套餐未见独立专区）",
+   "vendor": "中国广播电视网络集团",
+   "cat": "学生福利",
+   "subcat": "运营商",
+   "value": "官网提供资费公示、线上选号、靓号办理、补换卡政策等入口；本轮未在官网找到「校园/学生」套餐专区或青春卡页面",
+   "gain": "作为第四家运营商的查资费/线上选号入口",
+   "use_case": "想比价第四家运营商资费时查公示；但目前查不到面向学生的专属档",
+   "conditions": "官网导航可见「资费公示」「靓号办理」「产品资费」；未见学生专属套餐条文",
+   "cond": {
+    "student": "非学生专属",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "官网未单列学生套餐",
+    "degree": "未见学历相关条文",
+    "school_email": "未见邮箱要求",
+    "bank_card": "选号/办卡按实名，页面未见绑卡条件"
+   },
+   "how_to_claim": "10099.com.cn → 资费公示/号卡 → 线上选号；校园类套餐目前需咨询 10099 或当地广电营业厅",
+   "claim_steps": [
+    "打开中国广电网上营业厅",
+    "查「资费公示」看现行档位",
+    "如需校园优惠，拨 10099 或到当地营业厅问",
+    "线上选号需实名认证"
+   ],
+   "claim_channel": "线上（10099.com.cn）+ 线下营业厅",
+   "docs_needed": [
+    "身份证"
+   ],
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "未写截止日",
+   "url": "https://www.10099.com.cn/",
+   "source": "https://www.10099.com.cn/",
+   "verify_level": "C",
+   "evidence": {
+    "page_url": "https://www.10099.com.cn/",
+    "http_status": 200,
+    "bytes": 23682,
+    "fetch_method": "webfetch",
+    "excerpt": "欢迎来到中国广电！首页 服务 号卡 个人中心 · 资费公示 · 靓号办理 · 话费充值 · 产品资费 · 资费公示 · 终端适配 · 用户权限 · 特色服务 · 中国广播电视网络集团有限公司 客户服务热线：10099",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：官网是 SPA（#/zifei 路由），未见校园套餐；「广电青春卡校园版」只在广东广电网络宣传稿里出现，无 claim 页",
+   "notes": "C 级不上架：留作补齐线索——广电青春卡校园版需拿到省级广电网络的订购页才算可用",
+   "you_pay": "按公示资费",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "carrier-gx-mobile-mango-campus"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "未通过核实",
+   "tags": [
+    {
+     "key": "student-na",
+     "label": "非学生专属",
+     "group": "身份",
+     "kind": "field",
+     "why": "structured"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-c",
+     "label": "页面不可用/已下线",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险：无学生套餐入口",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "bank-abc-youka",
+   "name": "农业银行 大学生优卡（面向全日制在读本科生，需书面落实第二还款来源）",
+   "vendor": "中国农业银行",
+   "cat": "学生福利",
+   "subcat": "银行",
+   "value": "面向全日制在读本科生发行的银联品牌普卡，提供一定授信额度；申请需书面落实第二还款来源；磁条芯片复合介质，支持接触/非接触交易；账单日与还款日均为 02 日",
+   "gain": "合规的大学生信用卡：先建立征信记录，额度受监管约束（需第二还款来源）",
+   "use_case": "想办第一张信用卡的学生；家长做第二还款来源才能释放额度",
+   "conditions": "原文：「大学生优卡是面向全日制在读本科生发行的一款信用卡产品，产品提供一定授信额度，申请该产品需书面落实第二还款来源。产品为银联品牌普卡……账单日 02日 还款日 02日」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "限全日制在读本科生（原文明确）",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上+线下",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "school_email": "申请页未要求学校邮箱，按身份证+学籍材料核验",
+    "degree": "原文明确「全日制在读本科生」，专科/研究生需另问网点"
+   },
+   "how_to_claim": "农行信用卡「申请 e 站」在线申请，或到网点办理；需准备身份证、学生证明与第二还款来源材料（第二还款人信息+证明材料，部分网点要求本人到场）",
+   "claim_steps": [
+    "先在农行信用卡申请页/网点确认大学生优卡是否在售",
+    "准备身份证、学生证/学籍证明",
+    "与第二还款人沟通，准备其身份与收入证明材料",
+    "线上申请或到网点提交（部分网点要求第二还款人到场）",
+    "下卡后激活，核对称谓与额度是否与申请一致"
+   ],
+   "claim_channel": "线上（农行信用卡申请 e 站）+ 线下网点",
+   "docs_needed": [
+    "身份证",
+    "学生证/学籍证明",
+    "第二还款来源材料"
+   ],
+   "expires": "常设（产品在售期内）",
+   "deadline": null,
+   "deadline_note": "产品页未写截止日",
+   "url": "https://www.abchina.com/cn/CreditCard/ApplyCard/cardinfo/202308/t20230828_2321675.htm?cardId=2023082815471689555",
+   "source": "https://www.abchina.com/cn/CreditCard/ApplyCard/cardinfo/202308/t20230828_2321675.htm?cardId=2023082815471689555",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.abchina.com/cn/CreditCard/ApplyCard/cardinfo/202308/t20230828_2321675.htm?cardId=2023082815471689555",
+    "http_status": 200,
+    "bytes": 74791,
+    "fetch_method": "GET",
+    "excerpt": "大学生优卡是面向全日制在读本科生发行的一款信用卡产品，产品提供一定授信额度，申请该产品需书面落实第二还款来源。产品为银联品牌普卡，采用磁条芯片复合介质……账单日 02日 还款日 02日 免息期 02日",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：农行 2026-03-31 已公告停止发行「大学生青春卡」，办卡前必须确认优卡仍在售",
+   "notes": "同页信息另记：农行信用卡频道 2026-03-31 发布《关于停止发行大学生青春卡的公告》——那条已下线，本条是仍在架的大学生优卡",
+   "you_pay": "年费/额度按审批",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://eapply.abchina.com.cn/CreditCardApp/CreditcardsInfo/CreditIndex"
+   ],
+   "related_ids": [
+    "bank-abc-qingchunka-stopped"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-undergrad",
+     "label": "限本科及以上",
+     "group": "学历",
+     "kind": "text",
+     "why": "限全日制在读本科生（原文明确）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "mixed",
+     "label": "线上+线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：需第二还款来源",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "bank-abc-qingchunka-stopped",
+   "name": "农业银行 大学生青春卡（2026-03-31 已公告停止发行）",
+   "vendor": "中国农业银行",
+   "cat": "学生福利",
+   "subcat": "银行",
+   "value": "已停止发行：农行信用卡频道 2026-03-31 挂出《关于停止发行大学生青春卡的公告》",
+   "gain": "（无，已停发）用于避免学生白跑网点",
+   "use_case": "网上还能搜到「农行大学生青春卡」的旧攻略，本条用来提示已停发",
+   "conditions": "原文（列表标题）：「关于停止发行大学生青春卡的公告 2026-03-31」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线下",
+    "deadline": "已停发"
+   },
+   "cond_why": {
+    "degree": "已停发，无需再判定"
+   },
+   "how_to_claim": "已停发，不能申请；需要学生卡改看农行大学生优卡或其他行产品",
+   "claim_steps": [
+    "不要再按旧攻略去网点办「大学生青春卡」",
+    "改看同页在售的大学生优卡",
+    "或对比其他行校园卡"
+   ],
+   "claim_channel": "无（已停发）",
+   "docs_needed": [],
+   "expires": "已停发",
+   "deadline": null,
+   "deadline_note": "2026-03-31 公告停止发行",
+   "url": "http://www.95599.cn/Cn/CreditCard/",
+   "source": "http://www.95599.cn/Cn/CreditCard/",
+   "verify_level": "C",
+   "evidence": {
+    "page_url": "http://www.95599.cn/Cn/CreditCard/",
+    "http_status": 200,
+    "bytes": 0,
+    "fetch_method": "webfetch",
+    "excerpt": "最新动态：关于停止发行大学生青春卡的公告 2026-03-31；关于实行电子渠道信用卡透支转账手续费优惠…2026-03-20；关于停止发行部分信用卡产品的公告 2026-03-06",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：产品已停发，仅作为避坑记录",
+   "notes": "C 级不上架（只保留在报告里）；价值在于告诉用户「别再按旧攻略去办」",
+   "you_pay": "—",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "bank-abc-youka"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "未通过核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "offline",
+     "label": "线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-c",
+     "label": "页面不可用/已下线",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "已停发",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "cloud-autodl-student",
+   "name": "AutoDL 算力云 学生认证（教育邮箱认证，直接升级会员价）",
+   "vendor": "AutoDL（北京硒钒科技）",
+   "cat": "AI额度",
+   "subcat": "云与算力",
+   "value": "学生认证进入会员快速升级通道，租 GPU 直接享会员价；单次认证有效期一年，过期需再次认证；认证方式为控制台首页按钮 + 教育邮箱，邮箱不行可微信扫码找客服；新用户注册另送 30 天会员",
+   "gain": "按会员价租 GPU（H800 等按型号计价），学生不用凑充值门槛",
+   "use_case": "跑课程大作业、微调小模型、毕设实验时按小时租卡，比买卡便宜",
+   "conditions": "原文：「学生认证进入会员快速升级通道，优享会员价。单次认证周期为一年有效期，过期需再次认证。认证方式：注册后进入控制台首页，点击下方截图中的按钮通过教育邮件进行认证。如无法进行邮箱认证，请微信扫描客服二维码进行认证。」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": true,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "认证一年有效"
+   },
+   "cond_why": {
+    "degree": "文档未写学历层次，按教育邮箱判定",
+    "bank_card": "租用实例需充值/支付"
+   },
+   "how_to_claim": "注册 AutoDL → 进控制台首页 → 点学生认证按钮 → 用教育邮箱（.edu.cn）收验证邮件 → 认证通过即升级会员价；邮箱认证不通过则微信扫码找客服",
+   "claim_steps": [
+    "AutoDL 官网注册账号",
+    "进控制台首页，找「学生认证」按钮",
+    "用学校教育邮箱收验证邮件并确认",
+    "认证通过后看会员价，按型号选实例租用",
+    "一年后记得重新认证（到期会掉回普通价）"
+   ],
+   "claim_channel": "线上（AutoDL 控制台）+ 客服微信",
+   "docs_needed": [
+    "教育邮箱",
+    "AutoDL 账号"
+   ],
+   "expires": "认证一年有效",
+   "deadline": null,
+   "deadline_note": "滚动有效，非固定截止日",
+   "url": "https://api.autodl.com/docs/student/",
+   "source": "https://api.autodl.com/docs/student/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://api.autodl.com/docs/student/",
+    "http_status": 200,
+    "bytes": 0,
+    "fetch_method": "webfetch",
+    "excerpt": "学生认证进入会员快速升级通道，优享会员价。单次认证周期为一年有效期，过期需再次认证。认证方式：注册后进入控制台首页，点击下方截图中的按钮通过教育邮件进行认证。如无法进行邮箱认证，请微信扫描客服二维码进行认证。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低-中：学生价是「会员价」而非免费额度，实际按小时计费；认证一年要续",
+   "notes": "与已收录的国内云厂商学生计划不重复：这是第三方 GPU 零售平台的会员价通道",
+   "you_pay": "按实例计费（会员价）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://www.autodl.com/",
+    "https://api.autodl.com/docs/member/"
+   ],
+   "related_ids": [
+    "cloud-openi-computing"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "已核实",
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-yes",
+     "label": "需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "低风险：条款清楚",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "cloud-openi-computing",
+   "name": "OpenI 启智 AI 开源社区「普惠算力」（鹏城实验室，注册后可申请）",
+   "vendor": "OpenI 启智社区（鹏城实验室）",
+   "cat": "AI额度",
+   "subcat": "云与算力",
+   "value": "社区提供「普惠算力」入口，注册后可申请/NPU 训练资源（具体卡型、时长与审批规则在平台内按项目申请，本轮未取到公开配额条文）",
+   "gain": "国内可申请的普惠算力通道（国产 NPU 为主），适合开源项目/课程实验",
+   "use_case": "没有经费买云算力时，用开源项目身份申请社区算力",
+   "conditions": "平台导航含「普惠算力」；注册需实名，算力按项目申请审批（公开页未写具体配额）",
+   "cond": {
+    "student": "非学生专属",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "面向开发者/高校，非学生专属",
+    "degree": "未见学历条文",
+    "school_email": "实名注册即可，未要求学校邮箱",
+    "bank_card": "申请算力本身不收费，页面未见绑卡"
+   },
+   "how_to_claim": "openi.pcl.ac.cn 注册（实名）→ 进「普惠算力」→ 按项目/任务提交算力申请 → 审批通过后在平台创建训练任务",
+   "claim_steps": [
+    "注册 OpenI 账号并实名",
+    "进「普惠算力」页看当前可申请资源",
+    "按项目提交申请（说明用途、时长、框架）",
+    "审批通过后在工作台建任务",
+    "用完释放资源，避免占用配额"
+   ],
+   "claim_channel": "线上（OpenI 平台）",
+   "docs_needed": [
+    "实名信息",
+    "项目说明"
+   ],
+   "expires": "常设（按批次审批）",
+   "deadline": null,
+   "deadline_note": "平台未写截止日",
+   "url": "https://openi.pcl.ac.cn/",
+   "source": "https://openi.pcl.ac.cn/",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://openi.pcl.ac.cn/",
+    "http_status": 200,
+    "bytes": 78344,
+    "fetch_method": "GET",
+    "excerpt": "OpenI - 启智AI开源社区提供普惠算力！ 我的工作台 智能体 大模型基地 公开资源 普惠算力 我的工作台 智能体 大模型基地 公开资源 普惠算力 注册 登录",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：首页只到导航层，配额/审批规则在登录后；本条不承诺具体卡时",
+   "notes": "卡点：普惠算力详情页需登录，公开页只有导航文案；上架时文案不要写具体免费卡时",
+   "you_pay": "免费申请（审批制）",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [
+    "cloud-autodl-student"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-na",
+     "label": "非学生专属",
+     "group": "身份",
+     "kind": "field",
+     "why": "structured"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：审批制，配额未公开",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "cloud-scnet-trial",
+   "name": "国家超算互联网「试用专区」（算力市场，AI 计算/高性能计算/存储可试用）",
+   "vendor": "国家超算互联网（scnet.cn）",
+   "cat": "AI额度",
+   "subcat": "云与算力",
+   "value": "算力市场设「试用专区」，覆盖 AI 计算、高性能计算、存储、云服务器、裸金属服务器；可按需选购算力与服务",
+   "gain": "国家队超算/智算资源的统一入口，含试用专区可先试后买",
+   "use_case": "需要大规模训练或仿真、又想要正规发票与合规链路时用超算互联网",
+   "conditions": "平台「试用专区」可自助获取 AI 算力，具体试用额度与机型在登录后按专区规则（公开页未写配额）",
+   "cond": {
+    "student": "非学生专属",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": true,
+    "region": "全国",
+    "region_key": "national",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "面向科研/企业/个人开发者，非学生专属",
+    "degree": "未见学历条文",
+    "school_email": "实名注册即可",
+    "bank_card": "试用超出后按量计费需支付方式"
+   },
+   "how_to_claim": "scnet.cn → 注册实名 → 算力市场「试用专区」→ 选 AI 计算/高性能计算资源 → 按专区规则领取试用并创建实例",
+   "claim_steps": [
+    "注册国家超算互联网账号并实名",
+    "进「算力市场」看「试用专区」",
+    "选资源类型（AI 计算/高性能计算/存储）",
+    "按专区规则领取试用额度/创建实例",
+    "用完确认计费方式，避免转按量后欠费"
+   ],
+   "claim_channel": "线上（scnet.cn 算力市场）",
+   "docs_needed": [
+    "实名信息"
+   ],
+   "expires": "按试用专区批次",
+   "deadline": null,
+   "deadline_note": "公开页未写截止日",
+   "url": "https://www.scnet.cn/ui/mall/",
+   "source": "https://www.scnet.cn/ui/mall/",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://www.scnet.cn/ui/mall/",
+    "http_status": 200,
+    "bytes": 132920,
+    "fetch_method": "GET",
+    "excerpt": "超算互联网 · 算力市场 · 试用专区 · AI计算 · 高性能计算 · 存储 · 云服务器 · 裸金属服务器 · 集成算力、数据、模型三大要素，提供一站式AI服务：自助获取AI算力，按需获取业内通用数据集，一键部署热点大模型运行环境",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：试用额度需登录后在专区内确认；与已收录的「MaaS 新客尝鲜」不是同一权益（那是模型服务，这是算力试用）",
+   "notes": "去重说明：仓库已有 scnet-maas-new（MaaS 新客），本条是算力市场试用专区，权益与入口都不同",
+   "you_pay": "试用后按量计费",
+   "region": "全国",
+   "verified_at": "2026-12-22",
+   "alt_urls": [
+    "https://www.scnet.cn/"
+   ],
+   "related_ids": [
+    "cloud-openi-computing"
+   ],
+   "school": null,
+   "hub_url": null,
+   "status": "部分核实",
+   "tags": [
+    {
+     "key": "student-na",
+     "label": "非学生专属",
+     "group": "身份",
+     "kind": "field",
+     "why": "structured"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-yes",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-national",
+     "label": "全国",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·条文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛：额度登录后确认",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  }
+ ]
+}
