@@ -1,0 +1,3449 @@
+{
+ "_comment": "扩源与内容生产：新增条目 + 对现有条目的修订；不含代码改动。",
+ "generated_at": "2026-12-22",
+ "counts": {
+  "new": 31,
+  "patches": 19
+ },
+ "new_items": [
+  {
+   "id": "cn-telecom-hn-campus",
+   "name": "中国电信 湖南校园套餐 38 元 / 58 元档（2026 资费专区）",
+   "vendor": "中国电信（湖南公司）",
+   "cat": "学生福利",
+   "subcat": "运营商",
+   "value": "38 元/月：20G 校区流量 + 200 分钟国内语音；58 元/月：40G 校区流量 + 300 分钟国内语音 + 50M 校园宽带。套餐外流量 5 元/G，国内通话 0.1 元/分钟，短/彩信 0.1 元/条",
+   "use_case": "在湖南读大学、主要在校内用网：38 元档覆盖日常刷课与社交，需要宿舍宽带就上 58 元档（含 50M 校园宽带）",
+   "conditions": "原文（表格「备注」列）：「仅限身份证信息14-28周岁的在校大学生用户办理」。页面未写学历层次、未写是否限新用户",
+   "cond": {
+    "student": "需在校大学生",
+    "degree": "未写明（原文只写「在校大学生」）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "湖南",
+    "mode": "线下校园营业厅",
+    "deadline": "常设资费公示"
+   },
+   "cond_why": {
+    "degree": "原文只写「在校大学生」，未区分专科/本科/研究生",
+    "bank_card": "资费页未提绑卡，办理为话费扣款",
+    "school_email": "资费页未提邮箱"
+   },
+   "how_to_claim": "该页是湖南电信资费公示，没有线上办理按钮：带身份证到湖南电信校园营业厅/校园客户经理处核验年龄与学籍后办理",
+   "claim_steps": [
+    "打开湖南电信「校园资费」页，确认 38 元或 58 元档的套内内容（本页为资费公示，不是下单页）",
+    "准备本人身份证（页面限制 14-28 周岁，按身份证信息核验）",
+    "到本校校园营业厅或联系校园客户经理，说明办理「校园套餐 38/58 元档」",
+    "现场确认合约期与到期后资费（页面未写合约期，务必当场问清）",
+    "办理后在电信 App 核对套内流量与语音是否与公示一致"
+   ],
+   "claim_channel": "线下（校园营业厅/校园客户经理）",
+   "docs_needed": [
+    "身份证"
+   ],
+   "expires": "资费公示页，未写上下线时间",
+   "deadline": null,
+   "deadline_note": "常设资费公示，官网未写截止日期",
+   "url": "http://hn.189.cn/support/xyzf/xyzf.html",
+   "source": "http://hn.189.cn/support/xyzf/xyzf.html",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "http://hn.189.cn/support/xyzf/xyzf.html",
+    "http_status": 200,
+    "fetch_method": "webfetch",
+    "excerpt": "38元 | 20G校区流量 | 200分钟 | 无 | 流量超出部分按照5元/G收取 … 仅限身份证信息14-28周岁的在校大学生用户办理 | 58元 | 40G校区流量 | 300分钟 | 50M",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：套餐普遍带合约期与到期转标准资费，页面未写合约期；沙箱 curl 被拦（202 空壳），本条经 WebFetch 渲染核对",
+   "notes": "分省资费，湖南以外不适用；同页 58 元档含 50M 校园宽带",
+   "you_pay": "免绑卡",
+   "region": "湖南",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校大学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-361",
+     "label": "限湖南",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：湖南"
+    },
+    {
+     "key": "offline",
+     "label": "线下办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "cn-telecom-sc-tianyi39",
+   "name": "中国电信 四川「天翼学子 39 套餐」（校园学生 27 周岁及以下）",
+   "vendor": "中国电信（四川公司）",
+   "cat": "学生福利",
+   "subcat": "运营商",
+   "value": "39 元/月，含国内通话 200 分钟 + 国内流量 15GB、来电显示、国内接听免费；套餐外流量先 5 元/GB，满 15 元后 3 元/GB；通话 0.15 元/分钟",
+   "use_case": "四川在校生想用一张低月租、带 15GB 通用流量的卡：适合流量需求中等、主要在校内用 Wi-Fi 的学生",
+   "conditions": "原文：「适用范围：限校园学生（27周岁及以下）」；「销售渠道：线上及线下校园渠道」；「上下线时间：20220803至20420802」；「已订购电信其他套餐及优惠的资费不可订购该资费」",
+   "cond": {
+    "student": "需校园学生",
+    "degree": "未写明（原文只写「校园学生」）",
+    "school_email": false,
+    "bank_card": false,
+    "region": "四川",
+    "mode": "线上+线下校园渠道",
+    "deadline": "2042-08-02 下线"
+   },
+   "cond_why": {
+    "degree": "原文只写「校园学生」，未区分学历"
+   },
+   "how_to_claim": "在四川电信资费专区搜「天翼学子39套餐」确认方案编号 25SC100103，然后走校园渠道（线上校园渠道或校内营业厅）办理",
+   "claim_steps": [
+    "打开四川电信资费专区，搜索「天翼学子39套餐」（方案编号 25SC100103）",
+    "核对资费标准 39 元/月、套内 200 分钟 + 15GB 是否仍为当前版本",
+    "走「线上及线下校园渠道」提交办理（页面写明线上渠道可用）",
+    "注意：已订购电信其他套餐/优惠的号码不可订购，需先确认自己是否冲突",
+    "开通后在电信 App 核对套内资源与套餐外资费"
+   ],
+   "claim_channel": "线上校园渠道 / 校内营业厅",
+   "expires": "上下线时间 2022-08-03 至 2042-08-02",
+   "deadline": null,
+   "deadline_note": "官网写「上下线时间 20220803 至 20420802」，未写报名/办理截止日",
+   "url": "https://www.189.cn/jtzfzq/sc",
+   "source": "https://www.189.cn/jtzfzq/sc",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.189.cn/jtzfzq/sc",
+    "http_status": 200,
+    "fetch_method": "webfetch",
+    "excerpt": "天翼学子39套餐 方案编号：25SC100103 资费标准：39元/月 适用范围：限校园学生（27周岁及以下） 销售渠道：线上及线下校园渠道 上下线时间：20220803至20420802 … 基本费39元/月，每月包含国内通话200分钟和国内流量15G",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：分省资费；合约期 3 年、到期自动续展；沙箱 curl 返回 412，本条经 WebFetch 渲染核对",
+   "notes": "四川资费专区同页有 191 条资费，需按方案编号定位；本条不是全国套餐",
+   "you_pay": "免绑卡",
+   "region": "四川",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需校园学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-893",
+     "label": "限四川",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：四川"
+    },
+    {
+     "key": "hybrid",
+     "label": "线上+线下",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "cf-workers-ai-free",
+   "name": "Cloudflare Workers AI 每日免费额度（10,000 Neurons/天）",
+   "vendor": "Cloudflare",
+   "cat": "AI额度",
+   "subcat": "云与AI额度",
+   "value": "免费额度：每天 10,000 Neurons，全站任何账号可用；超出按 $0.011 / 1,000 Neurons 计费（需 Workers Paid 计划）",
+   "use_case": "在个人项目/课程作业里跑开源模型推理（文本生成、翻译、向量），不绑卡也能拿到每天 1 万 Neurons 的额度",
+   "conditions": "原文：「Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.」未写学生限制；超出免费额度需升级 Workers Paid（付费计划需绑卡）",
+   "cond": {
+    "student": "不限学生（任何人可用）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全球（含中国大陆可访问，需自行确认网络）",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "bank_card": "免费额度不需要绑卡；只有升级到 Workers Paid 才需付费信息"
+   },
+   "how_to_claim": "注册 Cloudflare 账号 → 进入 Workers & Pages → 绑定 Workers AI → 在代码里调用模型，免费额度自动生效",
+   "claim_steps": [
+    "注册/登录 Cloudflare 账号（免费）",
+    "进入控制台 Workers & Pages，创建一个 Worker",
+    "在 Worker 设置里添加 Workers AI 绑定，选择模型",
+    "调用模型验证返回，后台可看到当日 Neuron 消耗（每天 0 点重置）"
+   ],
+   "claim_channel": "网页控制台",
+   "expires": "常设（免费额度按日重置）",
+   "deadline": null,
+   "deadline_note": "常设政策，官网未写截止日期",
+   "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：免费额度按日重置；超出后若已升级付费计划会产生费用，注意不要误升级",
+   "notes": "Neuron 是 Cloudflare 的计费单位，不同模型折算不同",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "vercel-hobby-free",
+   "name": "Vercel Hobby 免费计划（$0/月，个人项目）",
+   "vendor": "Vercel",
+   "cat": "学生福利",
+   "subcat": "实践",
+   "value": "Hobby 计划 $0/月：导入仓库后秒级部署、自动 CI/CD、Serverless 函数与预览环境",
+   "use_case": "把课程作业、作品集、比赛 Demo 一键部署成可访问链接，省掉买服务器和配 Nginx",
+   "conditions": "原文：「Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD」。适合个人项目，非学生专属",
+   "cond": {
+    "student": "不限学生（个人项目即可）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "官方页未设学生限制，条款按个人项目定义"
+   },
+   "how_to_claim": "用 GitHub 账号注册 Vercel → New Project → 选仓库 → 部署，免费额度无需绑卡",
+   "claim_steps": [
+    "用 GitHub 账号登录 Vercel",
+    "点 New Project，选择要部署的仓库",
+    "确认框架预设后点 Deploy，等待构建完成",
+    "拿到 *.vercel.app 预览链接（个人项目免费）"
+   ],
+   "claim_channel": "网页控制台",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设免费计划，官网未写截止日期",
+   "url": "https://vercel.com/pricing",
+   "source": "https://vercel.com/pricing",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://vercel.com/pricing",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Hobby $0 /mo. The perfect starting place for your web app. Import your repo, deploy in seconds Automatic CI/CD",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：免费计划有流量/构建时长上限，商用需升级 Pro",
+   "notes": "非学生专属条目，用于覆盖「零成本上线」需求",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "supabase-free",
+   "name": "Supabase Free 计划（$0/月，2 个活跃项目）",
+   "vendor": "Supabase",
+   "cat": "学生福利",
+   "subcat": "实践",
+   "value": "Free 计划 $0/月：Postgres 数据库、Auth、存储等；最多 2 个活跃项目，项目闲置 1 周会暂停",
+   "use_case": "给课程项目/比赛 Demo 配一个真实数据库和登录，不用自己买云数据库",
+   "conditions": "原文：「Free Perfect for passion projects & simple websites. $ 0 / month … Free projects are paused after 1 week of inactivity. Limit of 2 active projects.」",
+   "cond": {
+    "student": "不限学生",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "bank_card": "免费计划注册不需要绑卡"
+   },
+   "how_to_claim": "注册 Supabase → New project → 选区域 → 拿到数据库连接串与 API Key",
+   "claim_steps": [
+    "用 GitHub 账号注册 Supabase",
+    "New project，设置数据库密码并选择离你最近的区域",
+    "在 Project Settings 里复制 API URL 与 anon key",
+    "接进前端或后端验证读写（闲置 1 周会暂停，需要手动恢复）"
+   ],
+   "claim_channel": "网页控制台",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设免费计划，官网未写截止日期",
+   "url": "https://supabase.com/pricing",
+   "source": "https://supabase.com/pricing",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://supabase.com/pricing",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Free Perfect for passion projects & simple websites. $ 0 / month Start for Free Free projects are paused after 1 week of inactivity. Limit of 2 active projects.",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：闲置暂停是常见坑，演示前要先唤醒项目",
+   "notes": "免费额度细节以官网 pricing 页为准",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "aliyun-free-trial",
+   "name": "阿里云免费试用（170+ 云产品，每款独立试用）",
+   "vendor": "阿里云",
+   "cat": "AI额度",
+   "subcat": "云与AI额度",
+   "value": "170+ 云产品免费试用，「每款产品均可独立试用」，面向产品新用户，按时间段或额度免费",
+   "use_case": "毕设要跑 ECS/对象存储/数据库或大模型 API 时，先领免费试用，不花钱验证方案",
+   "conditions": "原文：「170+云产品免费试用 每款产品均可独立试用」「免费试用旨在面向产品新用户，提供一定时间段内或一定额度内免费的阿里云产品」；需实名认证",
+   "cond": {
+    "student": "不限学生（产品新用户）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": "未写明（部分产品试用需实名，是否绑卡按产品说明）",
+    "region": "中国大陆",
+    "mode": "线上",
+    "deadline": "按产品，未统一"
+   },
+   "cond_why": {
+    "bank_card": "页面未统一写是否绑卡，按各产品试用规则"
+   },
+   "how_to_claim": "登录阿里云（实名）→ 打开免费试用页 → 选产品 → 点「立即试用」按提示开通",
+   "claim_steps": [
+    "完成阿里云账号实名认证",
+    "打开 free.aliyun.com，按分类找目标产品（如 ECS、OSS、百炼）",
+    "点产品卡片里的「立即试用」，阅读该产品的试用规则",
+    "开通后在控制台确认试用额度与到期时间"
+   ],
+   "claim_channel": "网页控制台",
+   "expires": "按产品，各产品时长/额度不同",
+   "deadline": null,
+   "deadline_note": "按产品分别计算，页面未给统一截止日期",
+   "url": "https://free.aliyun.com/",
+   "source": "https://free.aliyun.com/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://free.aliyun.com/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "170+云产品免费试用 每款产品均可独立试用 … 免费试用旨在面向产品新用户，提供一定时间段内或一定额度内免费的阿里云产品",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：试用到期会转按量计费，需自己设提醒；部分产品要绑卡",
+   "related_ids": [
+    "aliyun-university",
+    "aliyun-bailian-new",
+    "aliyun-fc-free"
+   ],
+   "notes": "与「云工开物学生 300 元券」是两个不同权益，不合并",
+   "you_pay": "原文未写",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-unknown",
+     "label": "绑卡要求未写明",
+     "group": "绑卡",
+     "kind": "text",
+     "why": "官方原文未写是否需绑卡"
+    },
+    {
+     "key": "region-120",
+     "label": "限中国大陆",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：中国大陆"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "huawei-free-test",
+   "name": "华为云免费体验中心（云数据库可领取至 2027-01-15）",
+   "vendor": "华为云",
+   "cat": "AI额度",
+   "subcat": "云与AI额度",
+   "value": "每天 0 点开放领取云产品免费体验名额；页面写明「云数据库可领取日期：即日起-2027年1月15日」，名额有限、领完即止",
+   "use_case": "想试华为云数据库/服务器但不想先付费：卡点抢免费体验名额做课程实验",
+   "conditions": "原文：「每天0点开放领取，云产品体验名额有限，领完即止。云数据库可领取日期：即日起-2027年1月15日。」参与对象按「免费专区」规则，需实名认证",
+   "cond": {
+    "student": "不限学生",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": "未写明",
+    "region": "中国大陆",
+    "mode": "线上",
+    "deadline": "2027-01-15（云数据库）"
+   },
+   "cond_why": {
+    "bank_card": "活动页未写是否需绑卡，按具体产品领取页"
+   },
+   "how_to_claim": "登录华为云（实名）→ 免费体验中心 → 选产品 → 点「立即体验」，每天 0 点放名额",
+   "claim_steps": [
+    "完成华为云账号实名认证",
+    "打开发免费体验中心页面，查看当日可领产品",
+    "每天 0 点后点「立即体验」，名额有限先到先得",
+    "领取后在控制台确认体验时长与到期时间"
+   ],
+   "claim_channel": "网页控制台",
+   "expires": "云数据库领取期至 2027-01-15，体验时长按产品",
+   "deadline": "2027-01-15",
+   "deadline_note": "页面只给云数据库的领取截止日；其他产品按各自规则",
+   "url": "https://activity.huaweicloud.com/free_test/index.html",
+   "source": "https://activity.huaweicloud.com/free_test/index.html",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://activity.huaweicloud.com/free_test/index.html",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "1、活动时间 每天0点开放领取，云产品体验名额有限，领完即止。 云数据库可领取日期：即日起-2027年1月15日。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：名额制，抢不到属正常；到期转按量计费",
+   "related_ids": [
+    "huawei-cloud-student-auth",
+    "huawei-edu-cert-exchange"
+   ],
+   "notes": "与华为云学生认证是两条不同路径（学生认证给的是权益/折扣，这里是免费体验名额）",
+   "you_pay": "原文未写",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-unknown",
+     "label": "绑卡要求未写明",
+     "group": "绑卡",
+     "kind": "text",
+     "why": "官方原文未写是否需绑卡"
+    },
+    {
+     "key": "region-120",
+     "label": "限中国大陆",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：中国大陆"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "aws-educate-free",
+   "name": "AWS Educate（完全免费的自学云课程 + 实验）",
+   "vendor": "AWS",
+   "cat": "学生福利",
+   "subcat": "学习资源",
+   "value": "AWS Educate「完全免费」，按自己的进度学云技能，含课程与动手实验；面向任何处于教育/技术经历/职业阶段的人",
+   "use_case": "零基础补云基础：跟着官方课程做实验，为投实习/比赛打底，不花钱",
+   "conditions": "原文：「AWS Educate 按自己的进度和时间安排培养云技能，完全免费」「面向任何个人，无论其处于教育、技术经历或职业生涯中的哪个阶段」；注册需年满 13 岁（以注册页条款为准，本条未逐条核对）",
+   "cond": {
+    "student": "不限学生（任何个人）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "官方写明面向任何个人，不限在校生"
+   },
+   "how_to_claim": "打开 AWS Educate 页 → 点「立即注册」→ 用邮箱注册 → 进入课程与实验",
+   "claim_steps": [
+    "打开 AWS Educate 中文页，点「立即注册」",
+    "用邮箱注册账号并完成验证",
+    "在课程列表里选入门课程，进入动手实验（浏览器内环境，无需自己开云账号）",
+    "完成课程后按页面提示获取证书/徽章（以页面为准）"
+   ],
+   "claim_channel": "网页",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设项目，官网未写截止日期",
+   "url": "https://aws.amazon.com/education/awseducate/",
+   "source": "https://aws.amazon.com/education/awseducate/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://aws.amazon.com/education/awseducate/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "AWS Educate 按自己的进度和时间安排培养云技能，完全免费 立即注册 … AWS Educate 面向任何个人，无论其处于教育、技术经历或职业生涯中的哪个阶段。",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：免费课程；若后续开通 AWS 云账号可能产生费用，与本条无关",
+   "related_ids": [
+    "aws-free-plan"
+   ],
+   "notes": "与「AWS 免费计划（12 个月免费层）」不是同一权益",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "sketch-education",
+   "name": "Sketch 学生/教师免费一年（Education 计划）",
+   "vendor": "Sketch",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "学生与教师可免费获得 1 年 Sketch 使用权；提交资料通过验证前有 30 天免费使用",
+   "use_case": "做 UI/原型作业、比赛界面设计：Mac 上正版 Sketch，不用订阅",
+   "conditions": "原文：「Get Sketch for free as a student or educator Provide your details and get one year of access to your design platform … we need a few details as proof of eligibility … Once we've verified you, you'll have free access for a year!」",
+   "cond": {
+    "student": "需在校学生或教师",
+    "degree": "未写明（只要求提供在读/在职证明）",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面只写 student or educator，未写学历层次",
+    "school_email": "页面写提供 eligibility 证明材料，未指定学校邮箱"
+   },
+   "how_to_claim": "打开 Sketch Education 页 → Apply now → 填学校/身份信息 → 等待验证通过（验证期可用 30 天）",
+   "claim_steps": [
+    "打开 sketch.com/education，点 Apply now",
+    "填写学校、身份（学生/教师）与在读证明信息",
+    "提交后等待官方验证；验证期间可先免费用 30 天",
+    "收到通过邮件后在账号里确认许可证有效期（1 年）"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "许可证 1 年",
+   "deadline": null,
+   "deadline_note": "常设教育计划，官网未写截止日期",
+   "url": "https://www.sketch.com/education/",
+   "source": "https://www.sketch.com/education/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.sketch.com/education/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Get Sketch for free as a student or educator Provide your details and get one year of access to your design platform … Once we've verified you, you'll have free access for a year!",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：Sketch 仅 macOS；一年后需重新验证",
+   "notes": "需提供在读证明，页面未指定必须是学校邮箱",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生或教师"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "framer-education",
+   "name": "Framer 学生免费（含每月 1000 AI credits）",
+   "vendor": "Framer",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "学生免费使用 Framer：官方称可免费托管作品集/个人站（价值 $120/年），含 Design Canvas、CMS、每月 1000 AI credits",
+   "use_case": "不会写前端也能把作品集/项目介绍做成正式网站，直接放进简历和比赛材料",
+   "conditions": "原文：「Students get Framer for free Host your portfolio or personal site worth $120 per year … Get 1000 free AI credits per month … Apply for the discount」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面未写学历限制",
+    "school_email": "页面只写 Apply for the discount，未指定邮箱"
+   },
+   "how_to_claim": "打开 Framer Education 页 → Apply for the discount → 用学校邮箱/证明材料申请 → 通过后账号变为教育折扣",
+   "claim_steps": [
+    "打开 framer.com/education，点 Apply for the discount",
+    "填写学校与在读信息（建议用学校邮箱）",
+    "等待审核通过，账号显示教育折扣",
+    "新建站点，确认每月 1000 AI credits 与免费托管是否生效"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "常设（按年复核）",
+   "deadline": null,
+   "deadline_note": "常设教育折扣，官网未写截止日期",
+   "url": "https://www.framer.com/education/",
+   "source": "https://www.framer.com/education/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.framer.com/education/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Students get Framer for free Host your portfolio or personal site worth $120 per year … Get 1000 free AI credits per month to use with Agents",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：教育折扣需定期复核；自定义域名等可能另收费",
+   "notes": "—",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ansys-student-free",
+   "name": "Ansys 学生版免费仿真软件",
+   "vendor": "Ansys",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "学生可免费获得 Ansys 仿真软件许可（各学习阶段），并配套免费课程、教程与社区",
+   "use_case": "机械/材料/电子类课程设计要做有限元或流体仿真：用正版 Ansys 出图写报告",
+   "conditions": "原文：「Students get free access to world-class simulation software」「providing free simulation engineering software licenses to students at all levels」",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "不限（页面写 at all levels）",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "school_email": "页面未指定必须学校邮箱"
+   },
+   "how_to_claim": "打开 Ansys for Students → Get Free Student Software → 注册账号 → 下载学生版并在线激活",
+   "claim_steps": [
+    "打开 ansys.com/academic/students，点 Get Free Student Software",
+    "注册 Ansys 账号并填写学校信息",
+    "按引导下载学生版安装包",
+    "安装后用账号激活许可，确认可用的求解器范围"
+   ],
+   "claim_channel": "网页下载",
+   "expires": "学生版按学年复核（以官网为准）",
+   "deadline": null,
+   "deadline_note": "常设学生计划，官网未写截止日期",
+   "url": "https://www.ansys.com/academic/students",
+   "source": "https://www.ansys.com/academic/students",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.ansys.com/academic/students",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Ansys for Students Empowering tomorrow's engineers with free simulation software, courses, tutorials, and a global support community. Get Free Student Software … Students get free access to world-class simulation software.",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：学生版有网格/节点数限制，商用需正版授权",
+   "notes": "—",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：不限（页面写 at all levels）"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "altium-education",
+   "name": "Altium 学生免费 PCB 设计软件与培训",
+   "vendor": "Altium",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "学生可免费学习并使用 Altium Designer 做 PCB 设计，官方另设奖学金/培训与团队赞助",
+   "use_case": "电子设计竞赛/嵌入式课设要画原理图和 PCB：用正版 Altium 出板",
+   "conditions": "原文：「Learn Altium Designer PCB design for free.」「Get your engineering team geared up with free Altium software and tools」「See If You Qualify」「Apply Now」——具体资格需在申请页核对",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面未写学历限制；具体资格在 See If You Qualify 里"
+   },
+   "how_to_claim": "打开 Altium Education 学生页 → Apply Now / See If You Qualify → 提交学籍信息 → 按邮件指引激活",
+   "claim_steps": [
+    "打开 altium.com/education/students",
+    "先点 See If You Qualify 核对你的学校/身份是否符合",
+    "点 Apply Now 提交申请（学籍/学校信息）",
+    "按邮件指引下载 Altium Designer 并激活教育许可"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "教育许可按年（以官网为准）",
+   "deadline": null,
+   "deadline_note": "常设教育计划，官网未写截止日期",
+   "url": "https://www.altium.com/education/students",
+   "source": "https://www.altium.com/education/students",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.altium.com/education/students",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Get your engineering team geared up with free Altium software and tools built for real-world design. See If You Qualify … Learn Altium Designer PCB design for free.",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：资格审核可能要求学校在合作名单内，未通过即无法激活",
+   "notes": "页面政策可能按地区不同（本条抓取为默认地区版本）",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ibm-skillsbuild",
+   "name": "IBM SkillsBuild 免费课程与数字徽章（含大学生通道）",
+   "vendor": "IBM",
+   "cat": "学生福利",
+   "subcat": "学习资源",
+   "value": "免费访问 1000+ 在线课程，完成后可得可分享的数字徽章/证书；设有 College Students 通道",
+   "use_case": "补 AI/数据/网络安全基础并拿到可写进简历的数字徽章，不花钱",
+   "conditions": "原文：「IBM SkillsBuild offers you an enhanced, free education experience with access to more than 1,000 online courses and shareable digital credentials」「College Students Explore more on IBM SkillsBuild」",
+   "cond": {
+    "student": "不限（有大学生通道）",
+    "degree": "不限",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "student": "页面同时面向高中生/大学生/教育者，不限在校"
+   },
+   "how_to_claim": "打开 IBM SkillsBuild → 选 College Students → 注册 → 选课程学习 → 完成测验领徽章",
+   "claim_steps": [
+    "打开 ibm.com/academic，进入 College Students 通道",
+    "注册 SkillsBuild 账号（邮箱即可）",
+    "选一门课（如 AI 基础）按模块学习",
+    "完成课程测验，在 Credly 领取数字徽章"
+   ],
+   "claim_channel": "网页",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设平台，官网未写截止日期",
+   "url": "https://www.ibm.com/academic",
+   "source": "https://www.ibm.com/academic",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.ibm.com/academic",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "IBM SkillsBuild offers you an enhanced, free education experience with access to more than 1,000 online courses and shareable digital credentials",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：课程免费；证书是否收费以具体项目页为准",
+   "notes": "—",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：不限"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "overleaf-student-free",
+   "name": "Overleaf 学生免费版（Student Free $0）",
+   "vendor": "Overleaf",
+   "cat": "学生福利",
+   "subcat": "学习资源",
+   "value": "在读学位授予机构的学生可用 Student Free 计划（$0/月），共享协作、在线 LaTeX 编辑",
+   "use_case": "写论文/课程报告用 LaTeX 排版，和组员在线协作改稿，不用本地装 TeX 环境",
+   "conditions": "原文：「Available to students currently enrolled at a degree-granting institution. Student Free $0 /month」「the student discount is only for students at educational institutions. This includes graduate students.」",
+   "cond": {
+    "student": "需在读学生（含研究生）",
+    "degree": "不限（明确含 graduate students）",
+    "school_email": "未写明（按学校验证）",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "school_email": "页面未要求学校邮箱，验证方式以注册页为准"
+   },
+   "how_to_claim": "注册 Overleaf → 打开 Account → 选择 Student 身份并填学校 → 自动切到 Student Free",
+   "claim_steps": [
+    "注册/登录 Overleaf 账号",
+    "在账号设置里选择学生身份，填写学校名称",
+    "确认计划变为 Student Free（$0/月）",
+    "新建项目邀请同组同学协作"
+   ],
+   "claim_channel": "网页",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设计划，官网未写截止日期",
+   "url": "https://www.overleaf.com/user/subscription/plans",
+   "source": "https://www.overleaf.com/user/subscription/plans",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.overleaf.com/user/subscription/plans",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Available to students currently enrolled at a degree-granting institution. Student Free $0 /month … the student discount is only for students at educational institutions. This includes graduate students.",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：学生版协作人数与编译时长有限制",
+   "notes": "—",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在读学生（含研究生）"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：不限（明确含 graduate students）"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "tableau-student-free",
+   "name": "Tableau for Students 免费（Desktop Public Edition + 学习资源）",
+   "vendor": "Tableau (Salesforce)",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "学生可免费下载 Tableau Desktop Public Edition，并获得官方学习路径与社区资源",
+   "use_case": "数据可视化课程/比赛做仪表盘：免费用正版 Tableau 出图",
+   "conditions": "原文：「1. Download Tableau for Free Download your free software with Tableau Desktop: Public Edition . 2. Create your profile Create your profile on Tableau Public」",
+   "cond": {
+    "student": "面向学生（页面 Tableau for Students）",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面未写学历限制"
+   },
+   "how_to_claim": "打开 Tableau for Students → 下载 Tableau Desktop Public Edition → 注册 Tableau Public 账号",
+   "claim_steps": [
+    "打开 tableau.com/academic/students",
+    "点下载 Tableau Desktop Public Edition（免费版）",
+    "注册/登录 Tableau Public 账号",
+    "安装后用 Public 账号发布仪表盘（公开可见）"
+   ],
+   "claim_channel": "网页下载",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "常设学生资源，官网未写截止日期",
+   "url": "https://www.tableau.com/academic/students",
+   "source": "https://www.tableau.com/academic/students",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.tableau.com/academic/students",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "1. Download Tableau for Free Download your free software with Tableau Desktop: Public Edition . 2. Create your profile Create your profile on Tableau Public",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：Public Edition 的作品必须公开发布，含敏感数据的作业不要用",
+   "notes": "学校若购买 Tableau 教育授权，可另申请完整版（本条不含）",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：面向学生（页面 Tableau for Students）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "miro-education-student",
+   "name": "Miro 学生版免费（10 人团队 / 2 年）",
+   "vendor": "Miro",
+   "cat": "学生福利",
+   "subcat": "教育价",
+   "value": "Student 计划免费：10 个团队成员、2 年、无限白板、1 个工作区、无限项目、无限外部访客",
+   "use_case": "小组作业画流程图/架构图/头脑风暴，多人同时在线改同一块白板",
+   "conditions": "原文：「Student 10 Work on assignments and group projects Free Apply as student What's included: 10 team members 2 years Unlimited boards 1 workspace, unlimited projects」",
+   "cond": {
+    "student": "需学生身份（Apply as student）",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面未写学历限制"
+   },
+   "how_to_claim": "打开 Miro Education → Apply as student → 填学校与用途 → 通过后团队升级为 Student 计划",
+   "claim_steps": [
+    "打开 miro.com/education，点 Apply as student",
+    "填写学校、身份与用途说明",
+    "提交后等待审核通过",
+    "在工作区确认 Student 计划（10 成员/2 年）已生效"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "2 年",
+   "deadline": null,
+   "deadline_note": "常设教育计划，官网未写截止日期（权益期 2 年）",
+   "url": "https://miro.com/education/",
+   "source": "https://miro.com/education/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://miro.com/education/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Student 10 Work on assignments and group projects Free Apply as student What's included: 10 team members 2 years Unlimited boards 1 workspace, unlimited projects",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：2 年后需重新申请；团队人数上限 10",
+   "notes": "—",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需学生身份（Apply as student）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "m365-a1-free",
+   "name": "Microsoft 365 A1（学校提供的免费网页版 Office）",
+   "vendor": "Microsoft",
+   "cat": "学生福利",
+   "subcat": "学习资源",
+   "value": "Office 365 A1 免费版（由 Microsoft 捐赠）：含 Word/Excel/PowerPoint/Outlook/OneNote 等核心应用的网页版，由学校统一开通",
+   "use_case": "写论文、做表格、做答辩 PPT：用学校账号登录就能用正版网页版 Office，不装盗版",
+   "conditions": "原文：「Office 365 A1 包括核心 Office 应用的网页版。1 免费版 由 Microsoft 捐赠」；需学校已订阅并给账号分配许可证",
+   "cond": {
+    "student": "需学校已开通并分配账号",
+    "degree": "不限（按学校订阅）",
+    "school_email": "通常是学校邮箱/学校账号",
+    "bank_card": false,
+    "region": "全球（中国区由学校统一采购）",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "school_email": "以学校账号体系为准，部分学校用学号邮箱"
+   },
+   "how_to_claim": "确认学校是否订阅 A1 → 用学校账号登录 office.com → 直接使用网页版；未开通则找学校信息中心申请",
+   "claim_steps": [
+    "用学校邮箱尝试登录 office.com",
+    "若能进入且看到 Word/Excel 网页版，说明学校已分配 A1 许可证",
+    "若提示无许可证，联系学校信息化部门申请",
+    "在 OneDrive 里保存作业文件，换设备也能接着写"
+   ],
+   "claim_channel": "网页 / 学校信息中心",
+   "expires": "常设（跟随学校订阅）",
+   "deadline": null,
+   "deadline_note": "常设，官网未写截止日期",
+   "url": "https://www.microsoft.com/zh-cn/education/products/office",
+   "source": "https://www.microsoft.com/zh-cn/education/products/office",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.microsoft.com/zh-cn/education/products/office",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Office 365 A1 包括核心 Office 应用的网页版。 1 免费版 由 Microsoft 捐赠",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：A1 是网页版，桌面版需学校购买 A3/A5；毕业离校后许可证会失效",
+   "notes": "本条不是「个人自助注册」，取决于学校订阅状态",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需学校已开通并分配账号"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：不限（按学校订阅）"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "apple-music-student-cn",
+   "name": "Apple Music 学生方案（中国大陆 ¥7/月）",
+   "vendor": "Apple",
+   "cat": "学生福利",
+   "subcat": "会员",
+   "value": "学生方案每月 RMB 7（个人方案 RMB 12/月）；需通过学生身份验证，仅限高校学生，最多可享受 48 个月",
+   "use_case": "在校期间听歌/听播客，每月省 5 元；也能用学生价听古典乐专区",
+   "conditions": "原文：「学生可选择 Apple Music 学生方案，每月仅需 RMB 7」「仅限高校学生。需要通过验证」「此优惠活动仅适用于通过验证的高校学生和教育工作者，且不适用于家人共享群组」",
+   "cond": {
+    "student": "需高校学生并通过验证",
+    "degree": "高校（未细分专科/本科）",
+    "school_email": "未指定（走 UNiDAYS 类验证）",
+    "bank_card": "需绑卡（订阅自动续费）",
+    "region": "中国大陆",
+    "mode": "线上",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面写「高校学生」，未细分学历",
+    "bank_card": "订阅制，需绑定支付方式且自动续费"
+   },
+   "how_to_claim": "打开 Apple Music 订阅页 → 选学生方案 → 按提示完成学生验证 → 确认 ¥7/月",
+   "claim_steps": [
+    "在 iPhone/iPad 或网页打开 Apple Music 订阅页",
+    "选择「学生」方案，点验证学生身份",
+    "按引导提交学校信息完成验证（第三方验证服务）",
+    "确认订阅价格为 RMB 7/月，并留意自动续费日期"
+   ],
+   "claim_channel": "网页 / App",
+   "expires": "常设（学生资格最长 48 个月）",
+   "deadline": null,
+   "deadline_note": "常设订阅方案，官网未写截止日期",
+   "url": "https://www.apple.com/cn/apple-music/",
+   "source": "https://www.apple.com/cn/apple-music/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.apple.com/cn/apple-music/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "学生可选择 Apple Music 学生方案，每月仅需 RMB 7",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "高：订阅自动续费，忘记取消会按月扣费；学生资格需每年复核",
+   "notes": "价格与资格以订阅页实时显示为准",
+   "you_pay": "需绑卡（可能自动续费）",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需高校学生并通过验证"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：高校（未细分专科/本科）"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-required",
+     "label": "需绑卡",
+     "group": "绑卡",
+     "kind": "field",
+     "why": "需绑卡（订阅自动续费）"
+    },
+    {
+     "key": "region-120",
+     "label": "限中国大陆",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：中国大陆"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-high",
+     "label": "高风险（扣费/自动续费）",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "mcm-icm-2027",
+   "name": "美国大学生数学建模竞赛 MCM/ICM（2027）",
+   "vendor": "COMAP",
+   "cat": "比赛",
+   "subcat": null,
+   "value": "国际大学生数学建模竞赛，3 人一队，从 6 道题中选 1 道在赛期内完成建模与论文；设 Outstanding/ Finalist/ Meritorious 等奖项",
+   "use_case": "想用国际赛事给保研/留学简历加分：一次参赛同时练建模、写作与英文表达",
+   "conditions": "原文：「MCM and ICM are international contests for high school students and college undergraduates. The contests challenge teams of up to three students」「Contest teams of up to three students address one of the following six problem choices」",
+   "cond": {
+    "student": "面向本科生（college undergraduates）",
+    "degree": "本科（高中生组另计）",
+    "school_email": false,
+    "bank_card": "需付费报名（报名费金额以官网当期为准）",
+    "region": "全球线上",
+    "mode": "线上组队",
+    "deadline": "按年度赛期，未写明"
+   },
+   "cond_why": {
+    "bank_card": "报名需缴费，通常在线支付（官网当期金额未在本页写明）",
+    "deadline": "页面只给赛期，未给 2027 报名截止日"
+   },
+   "how_to_claim": "在 COMAP 官网注册队伍并缴费 → 赛期开始后下载题目 → 赛期内提交论文",
+   "claim_steps": [
+    "打开 comap.com/contests/mcm-icm，读当期规则与赛期",
+    "由 1 名队员注册队伍并缴纳报名费（3 人一队）",
+    "赛期开始后在官网下载题目，选 1 题",
+    "赛期内完成论文并按官网指引提交"
+   ],
+   "claim_channel": "网页",
+   "expires": "按年度",
+   "deadline": null,
+   "deadline_note": "官网本页只写赛期，未写 2027 报名截止日",
+   "url": "https://www.comap.com/contests/mcm-icm",
+   "source": "https://www.comap.com/contests/mcm-icm",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.comap.com/contests/mcm-icm",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Mathematical Contest in Modeling (MCM) and Interdisciplinary Contest in Modeling (ICM) are international contests for high school students and college undergraduates. The contests challenge teams of up to three students",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：报名收费且全英文；赛期强度大（通常连续数日）",
+   "related_ids": [
+    "cumcm-math-modeling"
+   ],
+   "notes": "与国赛 CUMCM 不是同一赛事，不合并",
+   "you_pay": "需绑卡（可能自动续费）",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：面向本科生（college undergraduates）"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：本科（高中生组另计）"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-unknown",
+     "label": "绑卡要求未写明",
+     "group": "绑卡",
+     "kind": "text",
+     "why": "官方原文未写是否需绑卡"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "ciscn-20",
+   "name": "第二十届全国大学生信息安全竞赛（创新实践能力赛）",
+   "vendor": "中国信息安全测评中心 / 教育部高等学校信息安全专业教学指导委员会",
+   "cat": "比赛",
+   "subcat": null,
+   "value": "全国大学生信息安全竞赛（创新实践能力赛），设自由作品赛道与命题挑战赛道，另有长城杯网数智安全大赛（防护赛）联动",
+   "use_case": "想走安全方向：用竞赛把 CTF/渗透/防护实践写进简历，比只刷课更有说服力",
+   "conditions": "官网标注「第二十届全国大学生信息安全竞赛（创新实践能力赛）」报名进行中；具体队伍人数、学籍要求以官网报名页为准（校方转发通知写「每队不超过 4 人、不可跨校组队」，本条未在官网正文逐条核到）",
+   "cond": {
+    "student": "需全日制在校学生（含高职高专/本科/研究生，校方通知口径）",
+    "degree": "未在官网正文写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "mode": "线上报名+线上/线下赛",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "degree": "官网正文未写学历限制，需进报名页确认",
+    "deadline": "官网首页未写报名截止日"
+   },
+   "how_to_claim": "在 ciscn.cn 注册账号 → 进赛事通道 → 队长创建队伍并邀请队员 → 等待学校管理员与组委会审核",
+   "claim_steps": [
+    "打开 ciscn.cn，注册/登录竞赛账号",
+    "进入「第二十届全国大学生信息安全竞赛（创新实践能力赛）」赛事通道",
+    "队长发起组队，按顺序邀请队员，队员接受邀请",
+    "等学校管理员审核与组委会终审（报名结果以终审为准）"
+   ],
+   "claim_channel": "网页",
+   "expires": "按年度",
+   "deadline": null,
+   "deadline_note": "官网首页未写报名截止日，需进赛事页确认",
+   "url": "http://www.ciscn.cn",
+   "source": "http://www.ciscn.cn",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "http://www.ciscn.cn",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "全国大学生信息安全竞赛官方网站 … 注册 登录 … 赛事通道 更多 进行中 第二十届全国大学生信息安全竞赛（创新实践能力赛）暨...",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：需组队且不可跨校；报名要过学校管理员审核，卡在期末容易错过",
+   "related_ids": [
+    "cnsoftbei-16",
+    "huawei-ict-2026"
+   ],
+   "notes": "条件里的队伍人数来自高校转发通知，官网正文未复核，已标注",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需全日制在校学生（含高职高专/本科/研究生，校方通知口径）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "hybrid",
+     "label": "线上+线下",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "jnjp-19",
+   "name": "全国大学生节能减排社会实践与科技竞赛（第十九届已完赛，第二十届按年度启动）",
+   "vendor": "教育部高等教育司 / 全国大学生节能减排社会实践与科技竞赛委员会",
+   "cat": "比赛",
+   "subcat": null,
+   "value": "面向大学生的节能减排主题社会实践与科技作品竞赛，设优秀组织奖、等级奖与证书；第十九届获奖名单与证书发放公告已在官网发布",
+   "use_case": "做双碳/节能方向的项目：把课程调研或科创作品整理成参赛作品，拿国家级竞赛证书",
+   "conditions": "官网为竞赛官方网站，参赛以学校为单位组织报名；具体届次报名时间与资格以官网「通知公告」当期文件为准（本页未写）",
+   "cond": {
+    "student": "需在校大学生（按官网竞赛章程）",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": "未写明（一般由学校统一报送）",
+    "region": "全国",
+    "mode": "学校组织报送",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "degree": "官网首页未写学历限制",
+    "deadline": "首页只有往届公告，未写下一届截止日",
+    "bank_card": "报名是否收费官网未写"
+   },
+   "how_to_claim": "关注官网「通知公告」里的当届通知 → 按通知要求组队做作品 → 由学校统一报送",
+   "claim_steps": [
+    "打开 jienengjianpai.org，看「竞赛动态-通知公告」里最新一届通知",
+    "按通知确认主题、作品类型与报送时间",
+    "在校内组队并找指导教师，完成作品与申报书",
+    "按学校教务处/团委要求统一报送"
+   ],
+   "claim_channel": "学校组织报送（官网通知）",
+   "expires": "按年度",
+   "deadline": null,
+   "deadline_note": "官网首页未写下一届报名截止日，需看当届通知",
+   "url": "http://www.jienengjianpai.org/",
+   "source": "http://www.jienengjianpai.org/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "http://www.jienengjianpai.org/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "全国大学生节能减排竞赛官方网站 … 通知公告 更多 关于公布“大工能动杯”第十九届全国大学生节能减排社会实践与科技竞赛优秀组织奖获奖院校名单的通知 2026-09-24",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：以学校报送为主，个人无法直接报名；届次时间以通知为准",
+   "notes": "第十九届已完赛，本条按下一年度常设条目收录",
+   "you_pay": "原文未写",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校大学生（按官网竞赛章程）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-unknown",
+     "label": "绑卡要求未写明",
+     "group": "绑卡",
+     "kind": "text",
+     "why": "官方原文未写是否需绑卡"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "iflytek-aidev-2026",
+   "name": "iFLYTEK AI 开发者大赛（讯飞开放平台，含算法赛/应用赛/星火杯）",
+   "vendor": "科大讯飞",
+   "cat": "比赛",
+   "subcat": null,
+   "value": "面向开发者的 AI 竞赛平台：691+ 赛题、AI 算法赛与应用赛；报名任意算法赛题并提交有效作品，可领「讯飞星辰 MaaS 平台 30 元礼品卡」（限领 1 次）",
+   "use_case": "手里有 AI 项目想练手/拿奖金：选一个赛题提交，顺带把 30 元 MaaS 额度拿到手",
+   "conditions": "原文：「报名任意算法赛题并成功提交有效作品，即可获得『讯飞星辰MaaS平台 30元礼品卡』（限领1次）」；参赛对象以各赛题页为准（平台面向全球开发者）",
+   "cond": {
+    "student": "未限定学生（面向开发者，含学生）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国/线上",
+    "mode": "线上",
+    "deadline": "按赛题"
+   },
+   "cond_why": {
+    "student": "平台面向开发者，未限定在校生"
+   },
+   "how_to_claim": "在 challenge.xfyun.cn 注册 → 选赛题点「我要参赛」→ 提交作品 → 领 30 元 MaaS 礼品卡",
+   "claim_steps": [
+    "打开 challenge.xfyun.cn，注册讯飞开放平台账号",
+    "选一个算法赛题，点「我要参赛」并完成报名",
+    "按赛题要求训练模型并提交有效作品",
+    "提交成功后按页面指引领取 30 元 MaaS 礼品卡（限 1 次）"
+   ],
+   "claim_channel": "网页",
+   "expires": "按赛题",
+   "deadline": null,
+   "deadline_note": "各赛题截止时间不同，平台首页未写统一截止日",
+   "url": "https://challenge.xfyun.cn/",
+   "source": "https://challenge.xfyun.cn/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://challenge.xfyun.cn/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "报名任意算法赛题并成功提交有效作品，即可获得“ 讯飞星辰MaaS平台 30元礼品卡”（限领1次）",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：礼品卡限领 1 次且需提交有效作品；赛题质量参差，选赛题前先看数据与评测",
+   "related_ids": [
+    "iflytek-spark-x26"
+   ],
+   "notes": "与「星辰 MaaS Spark-X2.6 送 10 亿 tokens」是两个权益",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：未限定学生（面向开发者，含学生）"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "datafountain-platform",
+   "name": "DataFountain 数据科学竞赛平台（常设赛事）",
+   "vendor": "DataFountain（中科天玑）",
+   "cat": "比赛",
+   "subcat": null,
+   "value": "常设数据科学竞赛平台，长期挂载多场算法/应用赛（如 6G/B6G 无线通信 AI 大赛、睿创杯高校创新创业大赛），可在线组队报名、下载数据集",
+   "use_case": "想找带真实数据集的比赛练手：按赛道筛一个正在报名的赛题，边打比赛边攒项目",
+   "conditions": "平台公开注册报名；具体赛题的参赛资格、组队人数、截止时间在各赛题页（平台首页未统一写）",
+   "cond": {
+    "student": "未限定（部分赛道设高校组）",
+    "degree": "未写明",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国/线上",
+    "mode": "线上",
+    "deadline": "按赛题"
+   },
+   "cond_why": {
+    "student": "平台首页未限定学生身份，按赛题"
+   },
+   "how_to_claim": "注册 DataFountain → 在竞赛列表选正在报名的赛题 → 组队报名 → 下载数据集提交结果",
+   "claim_steps": [
+    "打开 datafountain.cn，注册账号",
+    "在竞赛列表按状态筛「报名中」",
+    "进赛题页读参赛规则（组队人数、提交次数）",
+    "组队报名，下载数据集并提交结果看排行榜"
+   ],
+   "claim_channel": "网页",
+   "expires": "常设平台",
+   "deadline": null,
+   "deadline_note": "按赛题，平台首页未写统一截止日",
+   "url": "https://www.datafountain.cn",
+   "source": "https://www.datafountain.cn",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://www.datafountain.cn",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "DataFountain - 数据科学竞赛创新平台 … 6G/B6G无线通信AI大赛 … “睿创杯”第二届高校创新创业大赛 … 加入DF，成为数据科学家！",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "低：平台聚合多条赛事，注意分辨已结束的往届赛题",
+   "related_ids": [
+    "tianchi-competition"
+   ],
+   "notes": "与天池是两个平台，不合并",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：未限定（部分赛道设高校组）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-low",
+     "label": "风险低",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "gh-campus-experts",
+   "name": "GitHub Campus Experts（全球校园技术领袖计划）",
+   "vendor": "GitHub",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "通过申请成为 GitHub Campus Expert：获得演讲、社区运营、项目管理培训与支持，可在本校组织技术活动并获得官方资源",
+   "use_case": "想在校内办技术活动/带社团：拿官方培训与资源，简历上多一个国际项目身份",
+   "conditions": "原文：「Become a leader in tech with GitHub Campus Experts As a GitHub Campus Expert, you'll receive training and support to enhance your skills in public speaking, technical …」；需在校学生并通过申请审核",
+   "cond": {
+    "student": "需在校学生",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球线上",
+    "mode": "线上申请",
+    "deadline": "常设"
+   },
+   "cond_why": {
+    "degree": "页面未写学历限制",
+    "school_email": "页面未指定学校邮箱"
+   },
+   "how_to_claim": "打开 education.github.com/experts → 点申请入口 → 填写学校、组织经历与计划 → 等待审核",
+   "claim_steps": [
+    "打开 education.github.com/experts，读申请要求",
+    "准备一段本校技术社区经历与活动计划",
+    "提交申请表（GitHub 账号 + 学校信息）",
+    "通过后参加线上培训，按计划在本校办活动"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "常设（按年）",
+   "deadline": null,
+   "deadline_note": "常设计划，官网未写截止日期",
+   "url": "https://education.github.com/experts",
+   "source": "https://education.github.com/experts",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://education.github.com/experts",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "Become a leader in tech with GitHub Campus Experts As a GitHub Campus Expert, you'll receive training and support to enhance your skills in public speaking, technical",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：审核看重本校社区经历，纯个人无组织经验较难通过",
+   "related_ids": [
+    "github-student-pack",
+    "hsd-huawei-ambassador",
+    "hcsd-huaweicloud"
+   ],
+   "notes": "英文申请材料",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "iflytek-campus-ambassador",
+   "name": "讯飞星火校园实习生 / 校园大使（高校招募）",
+   "vendor": "科大讯飞",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "面向高校的校园大使/星火校园实习生招募：参与讯飞 AI 大赛与校园推广，页面标注「开启你的职场第一站」",
+   "use_case": "想进 AI 公司但没实习经历：先做校园大使积累项目与内推机会",
+   "conditions": "原文：「加入我们 KOL&实习生招募 星火校园实习生 面向高校的校园大使招募，开启你的职场第一站」；具体岗位要求与报名方式在招募页（本条未取到细则）",
+   "cond": {
+    "student": "面向高校学生",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全国线上",
+    "mode": "线上",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "degree": "招募页未写学历限制",
+    "deadline": "未写截止日期"
+   },
+   "how_to_claim": "在 challenge.xfyun.cn 底部「加入我们」进招募入口 → 选星火校园实习生 → 提交报名",
+   "claim_steps": [
+    "打开 challenge.xfyun.cn，拉到底部「加入我们」",
+    "点「KOL&实习生招募」进入招募页",
+    "选择「星火校园实习生」并填写报名信息",
+    "按邮件/群通知参加面试或培训"
+   ],
+   "claim_channel": "网页报名",
+   "expires": "按招募批次",
+   "deadline": null,
+   "deadline_note": "官网未写招募截止日期",
+   "url": "https://challenge.xfyun.cn/",
+   "source": "https://challenge.xfyun.cn/",
+   "verify_level": "A",
+   "evidence": {
+    "page_url": "https://challenge.xfyun.cn/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "加入我们 KOL&实习生招募 星火校园实习生 面向高校的校园大使招募，开启你的职场第一站",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：大使类岗位通常无固定薪酬，以资源与内推为主；需确认是否收费（官方不收费）",
+   "related_ids": [
+    "iflytek-aidev-2026"
+   ],
+   "notes": "与讯飞 AI 开发者大赛同站不同入口",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：面向高校学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-a",
+     "label": "官方原文核实",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "mlsa-microsoft",
+   "name": "Microsoft Learn Student Ambassadors（微软学生大使）",
+   "vendor": "Microsoft",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "微软官方学生大使计划：面向全球高校学生，提供学习资源、社区与活动支持（申请入口 studentambassadors.microsoft.com）",
+   "use_case": "想在校内做微软技术社区/办活动，拿官方身份与学习资源",
+   "conditions": "官网为申请入口（需登录 Microsoft 账号）；具体资格（年龄、在读状态、活动要求）在申请页，本条未取到正文",
+   "cond": {
+    "student": "需在校学生（按计划定位）",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球线上",
+    "mode": "线上申请",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "student": "页面为前端渲染，未取到资格原文；按计划定位推定需在校学生",
+    "degree": "正文需登录后查看"
+   },
+   "how_to_claim": "打开 studentambassadors.microsoft.com → 用 Microsoft 账号登录 → 按引导提交申请",
+   "claim_steps": [
+    "打开 studentambassadors.microsoft.com",
+    "用 Microsoft 账号登录（无账号先注册）",
+    "按页面引导填写学校、专业与社区经历",
+    "提交后等待审核邮件（周期不定）"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "按年度",
+   "deadline": null,
+   "deadline_note": "官网未写截止日期",
+   "url": "https://studentambassadors.microsoft.com",
+   "source": "https://studentambassadors.microsoft.com",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://studentambassadors.microsoft.com",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：页面为 SPA，资格与权益未能核对；申请前需人工打开确认",
+   "related_ids": [
+    "gh-campus-experts"
+   ],
+   "notes": "B 级：官方页存在但正文未取到，条件按计划定位推定并已标注",
+   "you_pay": "原文未写",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校学生（按计划定位）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "zyz-beijing",
+   "name": "志愿北京（北京市志愿服务项目库，个人可报名）",
+   "vendor": "北京市志愿服务联合会",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "北京地区志愿服务项目库：按「招募中」筛选可直接报名，含赛会服务、社区服务等岗位，报名后由发起人审核",
+   "use_case": "想攒志愿时长/社会实践证明：按标签找本校或本区正在招募的项目，线上提交报名",
+   "conditions": "原文（官方操作指引）：「第一步：实名注册志愿者在活动列表中，根据活动名称和活动ID等信息进行检索 … 点击活动详情页右下方点击『我要报名』，提交报名信息，等待活动发起人的审核」；需实名注册，部分项目限北京地区",
+   "cond": {
+    "student": "不限（在校生可报）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "北京",
+    "mode": "线上报名+线下服务",
+    "deadline": "按项目"
+   },
+   "cond_why": {
+    "region": "市级平台，项目多在北京；外地学生只能参加线上类项目"
+   },
+   "how_to_claim": "用京通 App/小程序注册志愿者 → 在志愿北京项目列表检索 → 点「我要报名」→ 等发起人审核",
+   "claim_steps": [
+    "在微信/支付宝搜「京通」小程序，进志愿北京专区完成实名注册",
+    "打开志愿北京项目列表，按区域/标签筛「招募中」",
+    "进项目详情页，点右下角「我要报名」",
+    "等发起人审核，通过后按项目通知参加服务并记录时长"
+   ],
+   "claim_channel": "网页 + 京通小程序",
+   "expires": "按项目",
+   "deadline": null,
+   "deadline_note": "项目级截止时间，平台未统一",
+   "url": "https://www.bv2008.cn/app/opp/list.php?area=0&area2=0&members=1&mode=list&scope=1&state=2",
+   "source": "https://www.bv2008.cn/wzpz/cjwt/zyzczcjwt/art/2026/art_10180510a4bc4a6ea26916bd44433ba7.html",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://www.bv2008.cn/wzpz/cjwt/zyzczcjwt/art/2026/art_10180510a4bc4a6ea26916bd44433ba7.html",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：项目列表页为前端渲染，沙箱只取到 4 字外壳；需人工打开确认项目状态与地域限制",
+   "related_ids": [
+    "dxs-activity-hub",
+    "fanjiaxiang-2026"
+   ],
+   "notes": "B 级；入口可用（项目列表 URL），但正文需渲染",
+   "you_pay": "免绑卡",
+   "region": "北京",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-252",
+     "label": "限北京",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：北京"
+    },
+    {
+     "key": "hybrid",
+     "label": "线上+线下",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "5idream-daomeng",
+   "name": "到梦空间（第二课堂活动平台，个人可报名）",
+   "vendor": "到梦空间（共青团「第二课堂成绩单」体系）",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "高校第二课堂活动平台：学校发布的社团/讲座/志愿活动在平台内报名，完成活动后计入第二课堂成绩单；提供实践证书查询",
+   "use_case": "想找本校近期活动并计入第二课堂学分：在 App 里按学校筛活动直接报名",
+   "conditions": "需用本校账号登录（多数学校由团委统一开通）；活动报名资格由各校/各活动决定，平台不统一",
+   "cond": {
+    "student": "需本校在籍学生（按学校开通）",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "按学校",
+    "mode": "App 线上报名",
+    "deadline": "按活动"
+   },
+   "cond_why": {
+    "student": "平台按学校组织，需本校账号",
+    "region": "活动按学校/地区分布"
+   },
+   "how_to_claim": "下载到梦空间 App → 用学校账号登录 → 按学校/分类找活动 → 报名并签到",
+   "claim_steps": [
+    "在应用商店下载「到梦空间」App",
+    "用学校下发的账号登录（没有就问学院团委）",
+    "在活动列表按学校/类型筛选正在报名的活动",
+    "点报名并按要求签到，活动结束后查第二课堂记录"
+   ],
+   "claim_channel": "App",
+   "expires": "按活动",
+   "deadline": null,
+   "deadline_note": "活动级截止时间，平台未统一",
+   "url": "https://www.5idream.net",
+   "source": "https://www.5idream.net",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://www.5idream.net",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：需学校已接入；页面为前端渲染，活动库未取到正文",
+   "related_ids": [
+    "dxs-activity-hub"
+   ],
+   "notes": "B 级；聚合型平台，按「同一聚合入口只计 1 条」只保留本条",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需本校在籍学生（按学校开通）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-57",
+     "label": "限按学校",
+     "group": "地区",
+     "kind": "field",
+     "why": "结构化条件：按学校"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "chinavolunteer",
+   "name": "中国志愿服务网（全国志愿服务项目，个人可注册报名）",
+   "vendor": "民政部 中国志愿服务网",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "全国性志愿服务信息系统：实名注册志愿者后可检索并报名全国各地的志愿服务项目，服务记录可查询",
+   "use_case": "暑假/课余想参加正规志愿项目并留下可查记录：按地区筛项目直接报名",
+   "conditions": "需实名注册为志愿者后报名；具体项目的地域、年龄与技能要求由各发起组织设定（本条沙箱内被拦，未取到正文）",
+   "cond": {
+    "student": "不限（在校生可报）",
+    "degree": "无学历要求",
+    "school_email": false,
+    "bank_card": false,
+    "region": "全国",
+    "mode": "线上报名+线下服务",
+    "deadline": "按项目"
+   },
+   "cond_why": {
+    "student": "平台面向全体公民，不限在校生"
+   },
+   "how_to_claim": "打开中国志愿服务网 → 实名注册志愿者 → 在项目列表按地区筛选 → 点报名并等组织方审核",
+   "claim_steps": [
+    "打开 chinavolunteer.mca.gov.cn，点注册并完成实名认证",
+    "进入「志愿项目」列表，按省市与类别筛选",
+    "进项目详情页点报名，等待发起组织审核",
+    "服务完成后在个人中心确认服务时长记录"
+   ],
+   "claim_channel": "网页/小程序",
+   "expires": "按项目",
+   "deadline": null,
+   "deadline_note": "项目级截止时间，平台未统一",
+   "url": "https://chinavolunteer.mca.gov.cn",
+   "source": "https://chinavolunteer.mca.gov.cn",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://chinavolunteer.mca.gov.cn",
+    "http_status": 0,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：沙箱直连返回 000（被拦），条件与报名流程需人工打开核对；注意分辨山寨志愿平台",
+   "related_ids": [
+    "zyz-beijing",
+    "dxs-activity-hub"
+   ],
+   "notes": "B 级；A 档（全国/线上可报名）活动，用于补校园活动缺口",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-open",
+     "label": "不限学生身份",
+     "group": "身份",
+     "kind": "field"
+    },
+    {
+     "key": "degree-open",
+     "label": "学历不限",
+     "group": "学历",
+     "kind": "field",
+     "why": "结构化条件：无学历要求"
+    },
+    {
+     "key": "email-no",
+     "label": "不需学校邮箱",
+     "group": "邮箱",
+     "kind": "field"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "hybrid",
+     "label": "线上+线下",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "gdsc-lead",
+   "name": "Google Developer Student Clubs（GDSC 校园社团负责人）",
+   "vendor": "Google",
+   "cat": "校园活动",
+   "subcat": null,
+   "value": "Google 学生开发者社团计划：在校内组建/带领 GDSC，获得 Google 的技术资源、培训与全球社区连接（官方入口 developers.google.com/community/gdsc）",
+   "use_case": "想在校内组织技术社团/办工作坊：用官方课程与品牌资源，把社团经历写进简历",
+   "conditions": "需为在校大学生并申请成为所在校 GDSC Lead；具体资格、任期与支持内容在官方页（本条沙箱内被拦，未取到正文）",
+   "cond": {
+    "student": "需在校大学生",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球线上",
+    "mode": "线上申请",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "student": "页面被拦，未取到资格原文；按计划定位为在校大学生",
+    "degree": "正文未取到"
+   },
+   "how_to_claim": "打开 GDSC 官方页 → 找到所在学校或申请成为 Lead → 用 Google 账号提交申请 → 等待审核",
+   "claim_steps": [
+    "打开 developers.google.com/community/gdsc",
+    "先确认本校是否已有 GDSC 社团（有就申请加入）",
+    "没有则申请成为 Lead：填写学校、年级与活动计划",
+    "通过审核后按官方指引组队并申请学期活动资源"
+   ],
+   "claim_channel": "网页申请",
+   "expires": "按学年",
+   "deadline": null,
+   "deadline_note": "官网未写截止日期",
+   "url": "https://developers.google.com/community/gdsc",
+   "source": "https://developers.google.com/community/gdsc",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://developers.google.com/community/gdsc",
+    "http_status": 0,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：沙箱直连返回 000（被拦），条件与权益需人工打开核对；Lead 有名额竞争",
+   "related_ids": [
+    "gh-campus-experts",
+    "mlsa-microsoft"
+   ],
+   "notes": "B 级；A 档（全国/线上可报名）活动，用于补校园活动缺口",
+   "you_pay": "原文未写",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：需在校大学生"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  },
+  {
+   "id": "postman-student-expert",
+   "name": "Postman Student Expert（学生认证徽章）",
+   "vendor": "Postman",
+   "cat": "学生福利",
+   "subcat": "学习资源",
+   "value": "Postman 学生计划：完成学习路径并通过考核可获得 Student Expert 徽章（页面入口 postman.com/student-program）",
+   "use_case": "后端/接口方向想加一个可验证的技能徽章，顺带把 API 调试用熟",
+   "conditions": "官网为申请/学习入口；具体资格与考核要求在页面内（本条未取到正文）",
+   "cond": {
+    "student": "面向学生（按计划定位）",
+    "degree": "未写明",
+    "school_email": "未写明",
+    "bank_card": false,
+    "region": "全球线上",
+    "mode": "线上",
+    "deadline": "未写明"
+   },
+   "cond_why": {
+    "student": "正文未取到，按计划名推定面向学生"
+   },
+   "how_to_claim": "打开 postman.com/student-program → 按引导注册 → 完成学习路径 → 参加考核领徽章",
+   "claim_steps": [
+    "打开 postman.com/student-program",
+    "按页面引导提交学生信息",
+    "完成指定的 API 基础学习模块",
+    "通过考核后在账号里查看徽章"
+   ],
+   "claim_channel": "网页",
+   "expires": "常设",
+   "deadline": null,
+   "deadline_note": "官网未写截止日期",
+   "url": "https://www.postman.com/student-program/",
+   "source": "https://www.postman.com/student-program/",
+   "verify_level": "B",
+   "evidence": {
+    "page_url": "https://www.postman.com/student-program/",
+    "http_status": 200,
+    "fetch_method": "curl",
+    "excerpt": "",
+    "checked_at": "2026-12-22"
+   },
+   "risk": "中：页面正文未取到，考核与徽章细节需人工确认",
+   "notes": "B 级",
+   "you_pay": "免绑卡",
+   "verified_at": "2026-12-22",
+   "alt_urls": [],
+   "related_ids": [],
+   "docs_needed": [],
+   "school": null,
+   "hub_url": null,
+   "tags": [
+    {
+     "key": "student-yes",
+     "label": "需在校学生",
+     "group": "身份",
+     "kind": "field",
+     "why": "结构化条件：面向学生（按计划定位）"
+    },
+    {
+     "key": "degree-unknown",
+     "label": "学历要求未写明",
+     "group": "学历",
+     "kind": "text",
+     "why": "官方原文未写专科/本科/研究生限制"
+    },
+    {
+     "key": "email-unknown",
+     "label": "邮箱要求未写明",
+     "group": "邮箱",
+     "kind": "text",
+     "why": "官方原文未指定邮箱类型"
+    },
+    {
+     "key": "card-free",
+     "label": "免绑卡",
+     "group": "绑卡",
+     "kind": "field"
+    },
+    {
+     "key": "region-open",
+     "label": "全国/线上",
+     "group": "地区",
+     "kind": "field"
+    },
+    {
+     "key": "online",
+     "label": "线上办理",
+     "group": "参与方式",
+     "kind": "field"
+    },
+    {
+     "key": "v-b",
+     "label": "官方页存在·正文待补",
+     "group": "核实状态",
+     "kind": "field"
+    },
+    {
+     "key": "risk-mid",
+     "label": "有门槛/时效风险",
+     "group": "风险",
+     "kind": "field"
+    }
+   ]
+  }
+ ],
+ "patches": [
+  {
+   "id": "trae-contest",
+   "set": {
+    "cat": "比赛"
+   },
+   "why": "要报名+交作品，属比赛不属活动"
+  },
+  {
+   "id": "sanchuang",
+   "set": {
+    "cat": "比赛"
+   },
+   "why": "创新大赛参赛通道"
+  },
+  {
+   "id": "career-plan",
+   "set": {
+    "cat": "比赛"
+   },
+   "why": "职业规划大赛，有评审与奖项"
+  },
+  {
+   "id": "red-dream-journey",
+   "set": {
+    "cat": "比赛",
+    "url": "https://cy.ncss.cn/"
+   },
+   "why": "原入口落到 FAQ 页，改指大赛官网，仍需人工补报名页"
+  },
+  {
+   "id": "art-festival-8",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "省级展演报送，个人不可报名"
+  },
+  {
+   "id": "integrity-education-11",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "单位组织报送，个人不可报名"
+  },
+  {
+   "id": "college-student-of-year",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "推选展示，个人不可自荐"
+  },
+  {
+   "id": "xiaomi-mifans-club",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "非活动页且正文为空"
+  },
+  {
+   "id": "cgb-faner-discontinued",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "产品已实质下线，无条款可核"
+  },
+  {
+   "id": "vyce-vps-mini",
+   "set": {
+    "shelf": "下架"
+   },
+   "why": "HTTP 522，源站不可达"
+  },
+  {
+   "id": "sanxiaxiang-2026",
+   "set": {
+    "shelf": "并入 hub",
+    "hub_url": "https://dxs.moe.gov.cn/zx/"
+   },
+   "why": "无独立报名页，与 cyber/lijing 共用总入口，只保留 dxs-activity-hub"
+  },
+  {
+   "id": "cyber-culture-festival-9",
+   "set": {
+    "shelf": "并入 hub",
+    "hub_url": "https://dxs.moe.gov.cn/zx/"
+   },
+   "why": "同上"
+  },
+  {
+   "id": "xibu-west-plan",
+   "set": {
+    "shelf": "过期"
+   },
+   "why": "deadline 2026-05-10 已过期"
+  },
+  {
+   "id": "moe-social-practice-2026",
+   "set": {
+    "shelf": "过期"
+   },
+   "why": "deadline 2026-09-04 已过期"
+  },
+  {
+   "id": "self-improvement-star-2026",
+   "set": {
+    "shelf": "过期"
+   },
+   "why": "deadline 2026-12-15 已过期"
+  },
+  {
+   "id": "cn-telecom-sc-campus99",
+   "set": {
+    "verify_level": "B"
+   },
+   "why": "412 反爬，资格原文未取到"
+  },
+  {
+   "id": "cerebras-trial",
+   "set": {
+    "value": "$5 试用额度（需先绑定已验证的支付方式），额度 30 天过期；官方明确「没有永久免费层」",
+    "risk": "高：必须先绑卡才给额度，且 30 天过期"
+   },
+   "why": "原文案把试用额度写成长期免费，与官网原文不符，需改文案"
+  },
+  {
+   "id": "pingan-fresh-campus",
+   "set": {
+    "conditions": "校园卡仍在试点：目前仅在北京/上海/广州等 6 个城市的 30 所高校可申请，之后逐步放开"
+   },
+   "why": "原条件未写试点限制，会让非名单学校学生白跑"
+  },
+  {
+   "id": "1password-student",
+   "set": {
+    "verify_level": "B"
+   },
+   "why": "GitHub 学生包内权益，未在当次渲染定位到条目原文"
+  }
+ ]
+}
