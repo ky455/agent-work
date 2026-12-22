@@ -623,6 +623,7 @@ function main() {
       }
     }
     if (pack.counts && pack.counts.step_count_distribution) howtoSummary.delivery_distribution = pack.counts.step_count_distribution;
+    howtoSummary.distribution = howtoSummary.by_step_count;
     report.howto = howtoSummary;
     report.adaptations.push('howto-steps：只给已有条目补 howto_steps/howto_steps_status/howto_basis（不新增条数）；status「已改写」→rewritten（3—5 步，含去哪/准备什么/点什么/注意什么 + basis 原文依据），「原文未给步骤」→not_splittable（保持原 howto，不编造步骤）');
     console.log(`[merge] 分步教程：${howtoSummary.applied}/${howtoSummary.reviewed} 条落库，共 ${howtoSummary.steps_total} 步（未拆 ${howtoSummary.not_splittable} 条）`);

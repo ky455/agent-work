@@ -40,7 +40,11 @@
   "not_splittable": 2,
   "steps_total": 433,
   "applied": 116,
-  "distribution": {},
+  "distribution": {
+   "3": 43,
+   "4": 51,
+   "5": 20
+  },
   "by_step_count": {
    "3": 43,
    "4": 51,
