@@ -1,0 +1,13 @@
+{
+  "name": "campus-benefits-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "校园福利雷达 · 正式版：多源现场抓取 + 条件标签 + 画像筛选（FunctionWeb / Node.js 20）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>校园福利雷达 · 比赛 / 学生福利 / AI 额度，先看条件再决定领不领</title>
+<meta name="description" content="把散落在官网与接口里的比赛、学生福利、AI 免费额度收进一张可筛选的雷达：每条都标来源链接、核实方式、条件标签和截止时间，也能按你的画像自动判断能不能领。" />
+<meta name="theme-color" content="#f4f7fc" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>TRAE AI 全国大学生创造力大赛 · 校园生活赛道</span>
+      <h1>校园福利雷达</h1>
+      <p class="lede">
+        信息先全部收进来，不预先过滤：比赛和学生福利本身就带着条件限制，所以每条都把条件打成标签。
+        你可以只按标签自己挑，也可以填一次画像让雷达替你筛——不符合的不会消失，会告诉你卡在哪一条。
+      </p>
+      <div class="stats">
+        <div class="stat"><strong data-stat="total">—</strong><span>收录条数</span></div>
+        <div class="stat stat--warn"><strong data-stat="urgent">—</strong><span>7 天内截止</span></div>
+        <div class="stat stat--ok"><strong data-stat="verified">—</strong><span>有来源核实</span></div>
+        <div class="stat stat--bad"><strong data-stat="dead">—</strong><span>链接失效</span></div>
+      </div>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <div class="radar-face">
+        <span class="radar-ring r1"></span><span class="radar-ring r2"></span><span class="radar-ring r3"></span>
+        <span class="radar-cross"></span><span class="radar-sweep"></span>
+        <span class="radar-blip b1"></span><span class="radar-blip b2"></span><span class="radar-blip b3"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="statusbar" id="statusbar" aria-label="数据来源状态">
+    <div class="statusbar-main">
+      <span class="statusbar-title">数据来源</span>
+      <div class="source-chips" id="sourceChips"></div>
+    </div>
+    <div class="statusbar-meta">
+      <span id="dataStamp">正在抓取…</span>
+      <button class="linkbtn" id="reloadBtn" type="button">重新抓取</button>
+    </div>
+  </section>
+
+  <p class="stale-banner" id="staleBanner" hidden></p>
+
+  <nav class="viewtabs" id="viewTabs" role="tablist" aria-label="查看方式">
+    <button class="viewtab is-active" type="button" data-view="tag" role="tab" aria-selected="true">
+      <b>按标签挑</b><span>自己看条件标签选</span>
+    </button>
+    <button class="viewtab" type="button" data-view="profile" role="tab" aria-selected="false">
+      <b>按我的画像</b><span>填一次，自动判断能不能领</span>
+    </button>
+  </nav>
+
+  <section class="profile" id="profilePanel" hidden aria-label="我的画像">
+    <div class="profile-head">
+      <h2>我的画像</h2>
+      <p>只用来在本机筛选，不上传、不存储到服务器（保存在浏览器 localStorage）。</p>
+    </div>
+    <div class="profile-grid">
+      <label>学校类型
+        <select id="pDegree">
+          <option value="">不限 / 未填</option>
+          <option value="专科">专科（高职）</option>
+          <option value="本科">本科</option>
+          <option value="研究生">研究生</option>
+          <option value="非在校">非在校</option>
+        </select>
+      </label>
+      <label>年级
+        <select id="pGrade">
+          <option value="">不限 / 未填</option>
+          <option value="大一">大一</option><option value="大二">大二</option>
+          <option value="大三">大三</option><option value="大四">大四</option>
+          <option value="研一">研一</option><option value="研二">研二</option>
+          <option value="研三">研三</option>
+          <option value="已毕业">已毕业</option>
+        </select>
+      </label>
+      <label>学校邮箱
+        <select id="pEmail">
+          <option value="">不确定</option>
+          <option value="有">有</option>
+          <option value="无">没有</option>
+        </select>
+      </label>
+      <label>信用卡（含外币卡）
+        <select id="pCard">
+          <option value="">不确定</option>
+          <option value="有">有</option>
+          <option value="无">没有</option>
+        </select>
+      </label>
+      <label>所在地区
+        <select id="pRegion">
+          <option value="">不确定</option>
+          <option value="中国大陆">中国大陆</option>
+          <option value="港澳台">港澳台</option>
+          <option value="海外">海外</option>
+        </select>
+      </label>
+    </div>
+    <div class="profile-cats">
+      <span class="profile-label">感兴趣的类别</span>
+      <div class="chips" id="pCats"></div>
+    </div>
+    <div class="profile-foot">
+      <div class="switch-row">
+        <label class="switch"><input type="checkbox" id="pDim" checked /><span>不符合的置灰并说明原因</span></label>
+        <label class="switch"><input type="checkbox" id="pHide" /><span>不符合的直接隐藏</span></label>
+      </div>
+      <p class="profile-summary" id="profileSummary"></p>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="筛选">
+    <div class="chips" id="catChips" role="group" aria-label="按类别筛选"></div>
+    <div class="tag-filters" id="tagFilters" aria-label="按条件标签筛选"></div>
+    <div class="filters-foot">
+      <div class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜名称、厂商、条件关键词…" autocomplete="off" aria-label="搜索" />
+        <button class="search-clear" id="clearSearch" type="button" aria-label="清空搜索" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div class="filters-toggles">
+        <label class="switch"><input type="checkbox" id="showExpired" /><span>显示已过期</span></label>
+        <button class="linkbtn" id="clearFilters" type="button">清空筛选</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="list-head">
+    <p id="resultMeta" role="status"></p>
+    <p class="hint">虚线下划线的标签是机器从条件原文抽取，可能不准；标「未写明／需确认」的把鼠标放上去能看到原因</p>
+  </div>
+
+  <section id="cardGrid" class="grid" aria-label="福利列表"></section>
+
+  <div id="emptyState" class="empty" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55" />
+      <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35" />
+      <path d="M24 7v34M7 24h34" stroke="currentColor" stroke-width="1.4" opacity=".25" />
+      <circle cx="31" cy="17" r="3" fill="currentColor" />
+    </svg>
+    <strong>没有匹配的条目</strong>
+    <span>换个标签或关键词试试，也可以勾上「显示已过期」</span>
+    <button id="resetFilter" type="button">清空筛选条件</button>
+  </div>
+
+  <noscript><p class="noscript">这个页面需要启用 JavaScript 才能筛选。</p></noscript>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>校园福利雷达</strong> · TRAE AI 全国大学生创造力大赛 · 校园生活赛道</p>
+    <p>所有条目都带官方来源链接，机器判断不出来的条件标「需人工确认」，不做补全推测，也没有占位数据。</p>
+    <p id="footStats"></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>现场抓取验证 · 校园福利雷达 fn</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 20px 48px;
+    font: 15px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    background: #f6f7f9; color: #16181d;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  .sub { color: #5b6472; font-size: 13px; margin: 0 0 20px; }
+  .panel {
+    background: #fff; border: 1px solid #e3e6ea; border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 16px;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 24px; }
+  .stat { min-width: 150px; }
+  .stat .k { font-size: 12px; color: #6b7480; letter-spacing: .02em; }
+  .stat .v { font-size: 19px; font-weight: 650; margin-top: 2px; }
+  .stat .v.mono { font-size: 13px; font-weight: 500; font-family: ui-monospace, Consolas, monospace; }
+  .tag {
+    display: inline-block; padding: 1px 8px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .tag.hit { background: #e6f4ea; color: #1a7f37; }
+  .tag.miss { background: #fdecec; color: #b42318; }
+  .tag.wait { background: #eef0f3; color: #5b6472; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  button {
+    font: inherit; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+    border: 1px solid #c9ced6; background: #fff;
+  }
+  button:hover { border-color: #9aa3ae; }
+  button:disabled { opacity: .55; cursor: progress; }
+  ol.items { margin: 0; padding-left: 20px; }
+  ol.items li { margin-bottom: 12px; }
+  ol.items a { color: #0b5cd5; text-decoration: none; font-weight: 600; }
+  ol.items a:hover { text-decoration: underline; }
+  .meta { font-size: 12.5px; color: #5b6472; margin-top: 2px; }
+  .err { color: #b42318; font-size: 13px; }
+  #log {
+    margin: 0; padding: 10px 12px; background: #0f1115; color: #d6e2f0;
+    border-radius: 8px; font: 12px/1.7 ui-monospace, Consolas, monospace;
+    max-height: 200px; overflow: auto; white-space: pre-wrap;
+  }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>现场抓取验证 · <span style="font-weight:400;color:#5b6472">/api/benefits</span></h1>
+  <p class="sub">
+    页面本身是静态的，列表每一条都由服务端 Node 进程现场请求
+    <code>devpost.com/api/hackathons</code> 得到，缓存在进程内存 45 分钟。
+  </p>
+
+  <div class="panel">
+    <div class="stats">
+      <div class="stat">
+        <div class="k">真实抓到条数</div>
+        <div class="v" id="count">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">服务端抓取时间 (fetched_at)</div>
+        <div class="v mono" id="fetched">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">本次响应时间 (served_at)</div>
+        <div class="v mono" id="served">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">缓存</div>
+        <div class="v" id="cache">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div style="font-size:13px;color:#5b6472">
+        来源：<a href="https://devpost.com/api/hackathons" target="_blank" rel="noreferrer">https://devpost.com/api/hackathons</a>
+      </div>
+      <button id="again">再请求一次（应命中缓存）</button>
+    </div>
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="panel">
+    <div style="font-size:13px;color:#6b7480;margin-bottom:10px">前 5 条（标题与官方链接原文来自上游接口）</div>
+    <ol class="items" id="items"><li class="meta">加载中…</li></ol>
+  </div>
+
+  <div class="panel">
+    <div style="font-size:13px;color:#6b7480;margin-bottom:8px">请求记录（本次页面会话内）</div>
+    <pre id="log">等待第一次请求…</pre>
+  </div>
+</div>
+
+<script>
+  const el = {
+    count: document.getElementById('count'),
+    fetched: document.getElementById('fetched'),
+    served: document.getElementById('served'),
+    cache: document.getElementById('cache'),
+    items: document.getElementById('items'),
+    err: document.getElementById('err'),
+    log: document.getElementById('log'),
+    btn: document.getElementById('again'),
+  };
+  const logs = [];
+
+  function pushLog(line) {
+    logs.push(line);
+    el.log.textContent = logs.join('\n');
+    el.log.scrollTop = el.log.scrollHeight;
+  }
+
+  function fmt(iso) {
+    const d = new Date(iso);
+    return iso + '  (' + d.toLocaleString('zh-CN', { hour12: false }) + ')';
+  }
+
+  function render(payload) {
+    el.count.textContent = payload.count + ' 条' + (payload.total_count ? ' / 上游共 ' + payload.total_count : '');
+    el.fetched.textContent = fmt(payload.fetched_at);
+    el.served.textContent = fmt(payload.served_at);
+    const c = payload.cache || {};
+    el.cache.innerHTML = '<span class="tag ' + (c.hit ? 'hit' : 'miss') + '">' +
+      (c.hit ? 'HIT 命中缓存' : 'MISS 现场抓取') + '</span>' +
+      ' <span style="font-size:12.5px;color:#5b6472">已存 ' + c.age_seconds + 's / TTL ' + c.ttl_seconds + 's</span>';
+    el.btn.classList.toggle('wait');
+
+    el.items.innerHTML = '';
+    (payload.items || []).slice(0, 5).forEach(function (it) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.url; a.target = '_blank'; a.rel = 'noreferrer';
+      a.textContent = it.title;
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = [it.organization, it.location, it.submission_period, it.time_left, it.prize]
+        .filter(Boolean).join(' · ');
+      li.appendChild(a);
+      li.appendChild(meta);
+      el.items.appendChild(li);
+    });
+  }
+
+  async function load() {
+    el.btn.disabled = true;
+    const t0 = performance.now();
+    try {
+      const res = await fetch('/api/benefits', { cache: 'no-store' });
+      const payload = await res.json();
+      const cost = Math.round(performance.now() - t0);
+      if (!payload.ok) throw new Error(payload.error || ('HTTP ' + res.status));
+      el.err.hidden = true;
+      render(payload);
+      pushLog(
+        'served_at=' + payload.served_at +
+        '  fetched_at=' + payload.fetched_at +
+        '  cache.hit=' + payload.cache.hit +
+        '  age=' + payload.cache.age_seconds + 's' +
+        '  count=' + payload.count +
+        '  耗时=' + cost + 'ms'
+      );
+    } catch (e) {
+      el.err.hidden = false;
+      el.err.textContent = '请求失败：' + e.message;
+      pushLog('ERROR ' + e.message);
+    } finally {
+      el.btn.disabled = false;
+    }
+  }
+
+  el.btn.addEventListener('click', load);
+  load();
+</script>
+</body>
+</html>

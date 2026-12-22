@@ -1,0 +1,13 @@
+{
+  "name": "campus-benefits-radar-fn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "校园福利雷达 · Devpost 服务端实时抓取最小验证（FunctionWeb / Node.js 20）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

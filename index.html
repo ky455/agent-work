@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园福利雷达 · 学生福利 / AI 额度 / 校园活动，一表查清</title>
+  <meta name="description" content="把散落在官网和帖子里的学生福利、AI 免费额度、校园活动收进一张可筛选的表，来源、条件、核实状态、截止日期一目了然。" />
+  <meta name="theme-color" content="#f4f7fc" />
+  <meta property="og:title" content="校园福利雷达" />
+  <meta property="og:description" content="学生福利、AI 免费额度、校园活动，一表查清能不能领、什么时候截止、去哪领。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>TRAE AI 全国大学生创造力大赛 · 校园生活赛道</span>
+        <h1>校园福利雷达</h1>
+        <p class="lede">
+          学生福利、AI 免费额度、校园活动散落在各个官网和帖子里，入口难找、条件看不清，还经常过期了才知道。
+          这里把它们收进一张可筛选的表，每条都标注来源、核实状态、适用条件和截止日期——先判断「我能不能领」，再决定「去哪领」。
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <strong data-stat="total">—</strong>
+            <span>收录条数</span>
+          </div>
+          <div class="stat stat--warn">
+            <strong data-stat="urgent">—</strong>
+            <span>本周到期</span>
+          </div>
+          <div class="stat stat--ok">
+            <strong data-stat="verified">—</strong>
+            <span>已核实</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="radar" aria-hidden="true">
+        <div class="radar-face">
+          <span class="radar-ring r1"></span>
+          <span class="radar-ring r2"></span>
+          <span class="radar-ring r3"></span>
+          <span class="radar-cross"></span>
+          <span class="radar-sweep"></span>
+          <span class="radar-blip b1"></span>
+          <span class="radar-blip b2"></span>
+          <span class="radar-blip b3"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar" aria-label="筛选与搜索">
+      <div class="chips" id="chips" role="group" aria-label="按类别筛选">
+        <button class="chip is-active" type="button" data-category="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-category="学生福利" aria-pressed="false">学生福利</button>
+        <button class="chip" type="button" data-category="AI额度" aria-pressed="false">AI 额度</button>
+        <button class="chip" type="button" data-category="校园活动" aria-pressed="false">校园活动</button>
+      </div>
+
+      <div class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜关键词：邮箱、京东卡、开放日…" autocomplete="off" aria-label="搜索福利关键词" />
+        <button class="search-clear" id="clearSearch" type="button" aria-label="清空搜索" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="list-head">
+      <p id="resultMeta" role="status"></p>
+      <p class="hint">7 天内到期的卡片会标记「即将到期」</p>
+    </div>
+
+    <section id="cardGrid" class="grid" aria-label="福利列表"></section>
+
+    <div id="emptyState" class="empty" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55" />
+        <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".35" />
+        <path d="M24 7v34M7 24h34" stroke="currentColor" stroke-width="1.4" opacity=".25" />
+        <circle cx="31" cy="17" r="3" fill="currentColor" />
+      </svg>
+      <strong>没有匹配的福利</strong>
+      <span>试试换个关键词，或者把类别切回「全部」</span>
+      <button id="resetFilter" type="button">清空筛选条件</button>
+    </div>
+
+    <noscript>
+      <p class="noscript">这个页面需要启用 JavaScript 才能筛选福利列表。</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>校园福利雷达</strong> · TRAE AI 全国大学生创造力大赛 · 校园生活赛道</p>
+      <p>当前展示 9 条示例数据，仅用于演示筛选、检索与到期提醒；正式版本会替换为注明来源、逐条核实的真实条目。</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

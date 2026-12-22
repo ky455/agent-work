@@ -1,0 +1,35 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+
+# 密钥与环境配置
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+config.local.json
+
+# 日志（可能含凭据）
+*.log
+logs/
+npm-debug.log*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# TRAE 本地会话与附件（含 MCP schema、会话缓存）
+.trae/
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
