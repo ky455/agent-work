@@ -70,6 +70,9 @@ const SUBCAT_ALIAS = {
   教育价: '数码软件',
   出行票务: '出行住宿',
   比赛: '学习科研',
+  科研开放日: '学习科研',
+  科研训练营: '学习科研',
+  科研研学: '学习科研',
   音乐会员: '文娱会员',
   视频会员: '文娱会员',
 };
@@ -1343,6 +1346,8 @@ function manualToBase(raw, details) {
     related_ids: raw.related_ids || null,
     related_titles: raw.related_titles || null,
     verify_level: raw.verify_level || '',
+    // 数据侧显式二级分类优先（merge 已按 15 值域校验；越界值会被 subcatOf 退回规则/兜底）
+    subcat: raw.subcat || '',
     // 分步教程（需求盘点侧按原文拆分，步骤带 basis 依据）；status=not_splittable 的不编造步骤
     howto_steps: Array.isArray(raw.howto_steps) ? raw.howto_steps : null,
     howto_steps_status: raw.howto_steps_status || '',

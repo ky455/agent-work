@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-22T12:54:18.105Z",
+ "generated_at": "2026-12-22T13:08:51.282Z",
  "dir": "/workspace/agent-work-y8vwslz4/data",
  "dir2": "/home/trae/campus-radar/expansion2",
  "dir3": "/home/trae/campus-radar/expansion3",
- "pool_size": 104,
- "new_accepted": 101,
+ "pool_size": 107,
+ "new_accepted": 104,
  "new_rejected": 0,
  "duplicates_merged": [
   {
@@ -82,6 +82,12 @@
    "accepted": 25,
    "rejected": 0,
    "dup": 2
+  },
+  "activities.json": {
+   "pool": 3,
+   "accepted": 3,
+   "rejected": 0,
+   "dup": 0
   },
   "thin3.json": {
    "pool": 26,

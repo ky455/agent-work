@@ -45,7 +45,7 @@ const CHECK_ONLY = args.includes('--check');
 const CATS = ['比赛', '学生福利', 'AI额度', '校园活动', '新人福利'];
 const ENTRY_TYPES = ['claim', 'apply', 'notice', 'hub', 'faq', 'news'];
 const SUBCATS = ['学习科研','求职实习','奖助资助','国际交流','创业开源','生活消费','出行住宿','健康医疗','金融保险','数码软件','文娱会员','校园服务','运营商','银行','云与算力'];
-const SUBCAT_ALIAS = { 学习资源: '学习科研', 会员影音: '文娱会员', 教育价: '数码软件', 出行票务: '出行住宿', 比赛: '学习科研' };
+const SUBCAT_ALIAS = { 学习资源: '学习科研', 会员影音: '文娱会员', 教育价: '数码软件', 出行票务: '出行住宿', 比赛: '学习科研', 科研开放日: '学习科研', 科研训练营: '学习科研', 科研研学: '学习科研' };
 const REQUIRED = ['id', 'name', 'cat', 'url', 'source', 'conditions'];
 
 /** 同一权益但换了个 id/链接：新条目并入已有条目，并把新证据补到已有条目上 */
@@ -89,7 +89,8 @@ function richness(it) {
 function absorb(winner, loser) {
   for (const [k, v] of Object.entries(loser)) {
     if (v === undefined || v === null || v === '') continue;
-    if (k === 'id' || k === 'evidence') continue;
+    // 生命周期字段不参与合并：旧条被替换/下架的状态不能传染给新条（否则重跑一次就把新条也下架）
+    if (k === 'id' || k === 'evidence' || k === 'shelf' || k === 'shelf_why' || k === 'shelf_state') continue;
     if (winner[k] === undefined || winner[k] === null || winner[k] === '') winner[k] = v;
   }
   if ((!winner.evidence || !winner.evidence.excerpt) && loser.evidence && loser.evidence.page_url) winner.evidence = loser.evidence;
@@ -256,14 +257,13 @@ function adaptNew(it) {
 function main() {
   const itemsFile = path.join(DIR, 'items.json');
   const fixesFile = path.join(DIR, 'evidence-fixes.json');
-  const thinFile = path.join(DIR3, 'thin.json');
   const howtoFile = path.join(DIR3, 'howto-steps.json');
   const hasItems = fs.existsSync(itemsFile);
   const hasFixes = fs.existsSync(fixesFile);
-  const hasThin = fs.existsSync(thinFile);
+  const hasDir3 = fs.existsSync(DIR3);
   const hasHowto = fs.existsSync(howtoFile);
-  console.log(`[merge] 扩源目录：${DIR}${hasThin || hasHowto ? ` / ${DIR3}` : ''}`);
-  if (!hasItems && !hasFixes && !hasThin && !hasHowto) {
+  console.log(`[merge] 扩源目录：${DIR}${hasDir3 ? ` / ${DIR3}` : ''}`);
+  if (!hasItems && !hasFixes && !hasDir3 && !hasHowto) {
     console.log('[merge] 三个目录里都没有 items.json / evidence-fixes.json / thin.json / howto-steps.json —— 本次不合并，退出码 0。');
     return;
   }
@@ -354,7 +354,7 @@ function main() {
   }
 
   /* ---------------- 2. items.json patches：字段修订（url 优先于 evidence 的 claim_url） ---------------- */
-  if (hasItems || hasThin) {
+  if (hasItems || hasDir3) {
     const payload = hasItems ? readJson(itemsFile) : { new_items: [], patches: [] };
     const patches = payload.patches || [];
     if (hasItems) console.log(`[merge] items.json：new_items ${(payload.new_items || []).length} 条 / patches ${patches.length} 条`);
@@ -410,11 +410,16 @@ function main() {
         }
       }
     }
-    if (hasThin) {
-      try {
-        pushSource('thin3.json', arrOf(readJson(thinFile)));
-      } catch (err) {
-        report.rejected.push({ id: 'thin.json', reason: `JSON 解析失败：${err.message}` });
+    // 第 3 批目录下的每个 *.json 都是条目数组（thin.json = 薄弱场景 26 条，activities.json = 校园活动补录）；
+    // howto-steps.json 不走新增池，只做字段补丁（见第 4 步）
+    if (fs.existsSync(DIR3)) {
+      for (const f of fs.readdirSync(DIR3).filter((x) => x.endsWith('.json') && x !== 'howto-steps.json')) {
+        try {
+          // thin.json 沿用上一轮的批次名 thin3.json，便于和已交付的 input-merge 对账
+          pushSource(f === 'thin.json' ? 'thin3.json' : f, arrOf(readJson(path.join(DIR3, f))));
+        } catch (err) {
+          report.rejected.push({ id: f, reason: `JSON 解析失败：${err.message}` });
+        }
       }
     }
     report.replacements = [];
@@ -492,20 +497,24 @@ function main() {
       }
 
       // 跨批 / 与现有：先 id，再同链接，再同名
+      // 「被替换而标下架」的旧记录不再当命中（否则重跑一次就把上一轮的新条压成重复，越跑越少）
+      const usable = (rec) => !rec || rec.it.shelf !== '下架' || !/^被 /.test(rec.it.shelf_why || '');
       const key = `${normName(it.name)}|${normUrl(it.url)}|${it.cat}`;
-      const hitId = byId.get(it.id);
+      const hitId = usable(byId.get(it.id)) ? byId.get(it.id) : null;
       // 同链接只算「疑似」：必须同类目且名称相似，否则是两个不同产品共用落地页（如四川电信两档套餐）
       let hitUrl = null;
       for (const [k, rec] of byNameUrl) {
         if (!k.endsWith(`|${normUrl(it.url)}`)) continue;
+        if (!usable(rec)) continue;
         if (rec.it.cat !== it.cat) continue;
         if (nameSim(rec.it.name, it.name) < 0.5) continue;
         hitUrl = rec;
         break;
       }
       const hit = hitId || hitUrl;
-      if (!hit && byNameUrl.get(key)) {
-        report.duplicates_merged.push({ new_id: it.id, merged_into: byNameUrl.get(key).it.id, source: label, reason: '同名同链接（同类目）', mode: 'absorb' });
+      const sameKey = byNameUrl.get(key);
+      if (!hit && sameKey && usable(sameKey)) {
+        report.duplicates_merged.push({ new_id: it.id, merged_into: sameKey.it.id, source: label, reason: '同名同链接（同类目）', mode: 'absorb' });
       }
       if (hit) {
         const keep = hit.it;
