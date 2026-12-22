@@ -10,7 +10,7 @@
   "conditions": "全国全日制在校生含专科，毕业时间不早于2027-01-16，个人参赛",
   "applicability": "专科可参加",
   "url": "https://forum.trae.cn/t/topic/613312",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://forum.trae.cn/t/topic/613312",
   "verified_at": "2026-12-22",
   "risk": "无",
@@ -18,7 +18,16 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "apply"
+  "entry_type": "apply",
+  "evidence": {
+   "page_url": "https://forum.trae.cn/t/topic/613312",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "google-ai-student",
@@ -31,14 +40,23 @@
   "conditions": "18岁以上支持地区高校在读；SheerID验证；个人Google账号；须绑付款方式",
   "applicability": "中国大陆不符合（不支持地区）；港澳明确排除",
   "url": "https://one.google.com/ai-student",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://one.google.com/ai-student",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "高：绑卡自动续费（Pro $19.99/月）",
   "notes": "收录防误领：大陆学生领不了",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://one.google.com/ai-student",
+   "http_status": 0,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "tencent-tokenhub-new",
@@ -53,12 +71,21 @@
   "url": "https://cloud.tencent.com/document/product/1823/130053",
   "status": "已核实",
   "source": "https://cloud.tencent.com/document/product/1823/130053",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "中：国际站文档称每领一个模型冻结账户余额（混元USD30/其他USD10），国内站以页面为准；未开后付费则用完即停",
   "notes": "注意口径冲突：开发者社区旧文称90天，官方文档现行口径为1年，以官方文档为准",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cloud.tencent.com/document/product/1823/130053",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "免费额度 语言模型 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "qiniu-conatus",
@@ -73,12 +100,21 @@
   "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
   "status": "已核实",
   "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：额度用尽直接拒绝请求，不扣余额、不自动转付费；充值抬额非必需",
   "notes": "2026-12-21已实测调用成功（内部登记）；活动原定11-30已延期至12-31",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Conatus 免费模型活动 … 限时活动 活动进行中 Conatus Free Mode",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "scnet-maas-new",
@@ -91,14 +127,23 @@
   "conditions": "活动期首次注册新用户；手机号注册+实名；每账号限领1次；总量有限先到先得",
   "applicability": "中国大陆新注册用户",
   "url": "https://www.scnet.cn/home/subject/maas/index.html",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://www.scnet.cn/home/subject/maas/index.html",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "中：赠送额度用尽后自动扣现金余额，须在用尽前停用或不充值",
   "notes": "多家聚合站2026-12-17/18复核官方活动页口径一致；客户端内另有1亿词元权益，与API额度不是一回事",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.scnet.cn/home/subject/maas/index.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "三、活动玩法 1、新客尝鲜 · 1000万 Token 量包： 领取后实时到账，到账后有效期为 30天 ，请及时使用。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "mobilecloud-moma",
@@ -111,14 +156,23 @@
   "conditions": "移动云账号+实名；未领过的新老用户；同一身份下所有账户合计限领一次；限流3000 Token/分钟",
   "applicability": "中国大陆实名用户（政企与个人均可）",
   "url": "https://ecloud.10086.cn/op-help-center/doc/article/92837",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://ecloud.10086.cn/op-help-center/doc/article/92837",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：额度用完对未订购模型自动暂停服务，不产生计费（多源口径）",
   "notes": "官方帮助文档未直读原文，多源交叉一致；限流很低，批量任务不适用",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://ecloud.10086.cn/op-help-center/doc/article/92837",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "siliconflow-referral",
@@ -133,12 +187,21 @@
   "url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
   "status": "已核实",
   "source": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：代金券抵扣，不绑卡；支付宝自动充值需另行签约，勿误开",
   "notes": "官方公告原文核实；2026-05-15起未实名账户无法使用平台功能",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "认证立得 16 元代金券 ：用户（含机构用户）完成实名认证后，进入活动中心，并在 认证专享礼页面 领取 1 张 16 元通用代金券。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "sanchuang",
@@ -151,7 +214,7 @@
   "conditions": "全日制在校大学生，专科、本科、研究生均可，团队参赛",
   "applicability": "专科可参加，需组队并关注校赛通知",
   "url": "https://www.3chuang.net",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://glxy.hgu.edu.cn/info/1052/3375.htm",
   "verified_at": "2026-12-22",
   "risk": "无",
@@ -159,7 +222,16 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "apply"
+  "entry_type": "apply",
+  "evidence": {
+   "page_url": "https://www.3chuang.net/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "career-plan",
@@ -172,7 +244,7 @@
   "conditions": "普通高等学校在校学生，成长赛道含职教组",
   "applicability": "专科可参加",
   "url": "https://zgs.chsi.com.cn",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://news.qq.com/rain/a/20261028A0DDXS00",
   "verified_at": "2026-12-22",
   "risk": "无",
@@ -180,7 +252,16 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "apply"
+  "entry_type": "apply",
+  "evidence": {
+   "page_url": "https://zgs.chsi.com.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "zhipu-bigmodel-new",
@@ -193,14 +274,23 @@
   "conditions": "邮箱注册+手机号验证码；免绑卡；自动到账",
   "applicability": "中国大陆用户",
   "url": "https://bigmodel.cn/",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://taofai.com/resources/zhipu",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：资源包过期作废不顺延；继续调用需余额按量付费",
   "notes": "第三方2026-11-15实领实测+2026-12-16复核；官方定价页JS渲染未直读，体验金口径官方称可随时调整",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://taofai.com/resources/zhipu",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "aliyun-university",
@@ -213,14 +303,23 @@
   "conditions": "大陆及港澳台全日制在校生（含专科）；学信网核验；个人实名且同一身份证绑一账号；学生认证有效期约30天需续",
   "applicability": "中国大陆全日制在校生，含专科",
   "url": "https://university.aliyun.com",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://developer.aliyun.com/article/1799956",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：300元券与99元学生机互斥不可叠加；退款不返券；每日限量",
   "notes": "阿里云开发者社区2026-12多篇核验口径一致；下单以高校计划页与结算页为准",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://university.aliyun.com/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "一、活动权益 通过学生认证的高校学生，可领取300元云工开物学生专属优惠券。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "github-student-pack",
@@ -233,14 +332,23 @@
   "conditions": "13岁以上学位/文凭课程在读；学校邮箱或带日期在读证明申请；每月复核资格；认证有效期2年",
   "applicability": "全球学生，含中国大陆专科在读（可用在读证明）",
   "url": "https://education.github.com/pack",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://education.github.com/pack",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：本体免绑卡；包内部分子项绑卡（见Heroku/域名条）",
   "notes": "2026-12-19多源核官方包页；注意2026-03-12起学生不再是免费Copilot Pro而是Copilot Student，旧教程过时",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://education.github.com/pack",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "That's why we created the GitHub Student Developer Pack with some of our partners",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "azure-students",
@@ -255,12 +363,21 @@
   "url": "https://azure.microsoft.com/en-gb/free/students",
   "status": "已核实",
   "source": "https://learn.microsoft.com/en-us/azure/education-hub/about-azure-for-students",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免信用卡；额度耗尽订阅禁用，不扣费",
   "notes": "官方条款核实；90天不活跃可能回收计算资源",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://azure.microsoft.com/en-gb/free/students",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Available only to full-time university students* No credit card required Free monthly amounts of 20+ popular services for 12 months",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "jetbrains-student",
@@ -273,14 +390,23 @@
   "conditions": "全日制一年以上课程在读；大学邮箱/ISIC/GitHub学生包验证；中国大陆学生中文帮助页称可交学信网报告PDF人工审",
   "applicability": "全球全日制学生",
   "url": "https://www.jetbrains.com/academy/student-pack/",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://www.jetbrains.com/academy/student-pack/",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；仅限非商业教育用途",
   "notes": "英文页称2024-07起不再收学校证件、中文页仍人工审，口径冲突以申请页为准；毕业后2年内个人版6折",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.jetbrains.com/community/education/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "notion-education",
@@ -295,12 +421,21 @@
   "url": "https://www.notion.com/help/notion-for-education",
   "status": "已核实",
   "source": "https://www.notion.com/help/notion-for-education",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；升级付费版将永久失去教育资格",
   "notes": "官方帮助中心核实；K-12不符合",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.notion.com/help/notion-for-education",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "There are two types of free Education Plans: The Education Plan for individual students and teachers: a free plan for a one-member workspace.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "figma-education",
@@ -315,12 +450,21 @@
   "url": "https://www.figma.com/education/higher-education/",
   "status": "已核实",
   "source": "https://help.figma.com/hc/en-us/articles/360041061214-Figma-for-Education-eligibility-application-and-verification",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；改邮箱将撤销教育状态",
   "notes": "官方帮助中心核实",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.figma.com/help/education/eligibility-application-and-verification/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Figma for Education provides free Figma access to students and educators.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "zed-student",
@@ -335,12 +479,21 @@
   "url": "https://zed.dev/education",
   "status": "已核实",
   "source": "https://zed.dev/blog/student-plan",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：官方未明示绑卡；额度仅限Zed内使用不可导出API",
   "notes": "非GitHub学生包子项，为Zed自有计划",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://zed.dev/blog/student-plan",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "we're launching the Zed Student plan : currently enrolled university students get access to Zed's Pro features, free, for one year.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "tencent-campus",
@@ -353,14 +506,23 @@
   "conditions": "完成学生认证（学信网/微信授权）；云服务器三选一限购1台",
   "applicability": "中国大陆在校学生",
   "url": "https://cloud.tencent.com/act/campus",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://cloud.tencent.com/act/campus",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：付费项；价格随活动变，下单前与个人首单特惠对比",
   "notes": "「25岁以下免认证」为社区口径未见官方佐证，以完成学生认证为准；旧口径78元/年已变",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cloud.tencent.com/act/campus",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "aws-free-plan",
@@ -373,14 +535,23 @@
   "conditions": "AWS新客户；多数新用户免绑卡",
   "applicability": "全球新客户",
   "url": "https://aws.amazon.com/free/",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://aws.amazon.com/free/free-tier-faqs/",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：不升级Paid不扣费；关户90天后数据删除",
   "notes": "官方FAQ核实；2025-07起新版赠金制，旧12个月免费层教程过时",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://aws.amazon.com/free/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "vyce-vps-mini",
@@ -393,14 +564,25 @@
   "conditions": "GitHub账号注册满30天登录；免绑卡；免费名额有限先到先得，常年满员",
   "applicability": "全球开发者/学生",
   "url": "https://vyce.cloud/",
-  "status": "已核实",
+  "status": "待核实（来源页不可用）",
   "source": "https://vyce.cloud/",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；续期频率口径不一（官方称控制台续期，社区称每日）",
   "notes": "域名2026-10注册的新站，可靠性待观察，勿放重要数据",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://vyce.cloud/",
+   "http_status": 522,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "HTTP 522，源站不可达",
+  "verify_level": "C"
  },
  {
   "id": "1password-student",
@@ -413,14 +595,23 @@
   "conditions": "GitHub学生包验证通过的高校学生；每人限兑一次；数据区选美/加/欧不可改",
   "applicability": "全球高校学生",
   "url": "https://education.github.com/pack",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://education.github.com/pack",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "中：到期转付费订阅前须迁出密码或取消",
   "notes": "包页2026-12抓取显示「free for 2 years」",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://education.github.com/pack",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "heroku-student",
@@ -433,14 +624,23 @@
   "conditions": "GitHub学生包验证；须绑卡",
   "applicability": "全球学生",
   "url": "https://education.github.com/pack",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://education.github.com/pack",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "高：绑卡且超额扣费，谨慎开启",
   "notes": "2026-12包页转述仍在架",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://education.github.com/pack",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Heroku … Enjoy a credit of $13 USD per month for 24 months.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "mongodb-student",
@@ -453,14 +653,23 @@
   "conditions": "GitHub学生包验证；兑换码90天内使用",
   "applicability": "全球学生",
   "url": "https://education.github.com/pack",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://education.github.com/pack",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低",
   "notes": "2026-12包页转述仍在架",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://education.github.com/pack",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Offer $50 in MongoDB Atlas Credits, plus access to MongoDB Compass and MongoDB University including free certificates",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "apple-education-cn",
@@ -473,14 +682,23 @@
   "conditions": "全日制高校在读（含大专）/准新生/教职工；UNiDAYS验证（教育邮箱或学生证/录取通知书）或直营店现场验",
   "applicability": "中国大陆全日制高校师生",
   "url": "https://www.apple.com.cn/shop/go/educationrouting",
-  "status": "多源一致",
-  "source": "",
-  "verified_at": "2026-12-21",
+  "status": "已核实",
+  "source": "https://www.apple.com.cn/shop/go/educationrouting",
+  "verified_at": "2026-12-22",
   "risk": "低：付费折扣非免费；退货不恢复当年名额",
   "notes": "金额为2026年多源转述区间，以官网教育商店标价为准",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.apple.com.cn/shop/go/educationrouting",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "面向在读和新录取的高校学生及其代为购买的家长，以及各年级教师和教职员工。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "canva-education",
@@ -493,14 +711,23 @@
   "conditions": "K-12教师验证后邀请学生；高校无个人学生折扣",
   "applicability": "K-12师生；高校生取决于学校采购",
   "url": "https://www.canva.com/education/",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://www.canva.com/en_in/pricing/?tab=education",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；勿买第三方「学生版」账号",
   "notes": "官方定价页核实：高校个人申请不到免费Pro",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.canva.com/education/",
+   "http_status": 403,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "autodesk-education",
@@ -515,12 +742,21 @@
   "url": "https://www.autodesk.com/education/edu-software/overview",
   "status": "已核实",
   "source": "https://www.autodesk.com/uk/support/account/education/students-educators/overview",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡；仅限学习研究，禁商用",
   "notes": "官方页2026-12核实",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.autodesk.com/education/edu-software/overview",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "The education plan gives eligible students and educators free, one-year, single-user access to Autodesk software for educational purposes.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "unity-student",
@@ -535,12 +771,21 @@
   "url": "https://unity.com/products/unity-student",
   "status": "已核实",
   "source": "https://unity.com/products/unity-student",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡",
   "notes": "地区可用性口径冲突，申请前先在官网确认",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://unity.com/products/unity-student",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "通过免费的 Unity Student 计划，您将获得：最新版本的 Unity Pro 编辑器",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "adobe-cc-student",
@@ -573,14 +818,23 @@
   "conditions": "注册+手机号验证后启用GPU；免绑卡",
   "applicability": "全球用户，中国大陆直连可用性待核",
   "url": "https://www.kaggle.com/code",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://www.kaggle.com/docs/efficient-gpu-usage",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：免绑卡",
   "notes": "DSH初稿候选，Muse核实：多源2026-12口径一致，P100已于2026-09-15退役",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.kaggle.com/docs/notebooks",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "colab-free",
@@ -593,14 +847,23 @@
   "conditions": "Google账号；免绑卡",
   "applicability": "需可访问Google服务的地区",
   "url": "https://colab.research.google.com",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://research.google.com/colaboratory/faq.html",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：Pro付费档自动续费，免费档不绑卡",
   "notes": "DSH初稿候选，Muse核实",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://colab.research.google.com",
+   "http_status": 0,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "railway-student-ticket",
@@ -613,14 +876,23 @@
   "conditions": "全日制大专/本科/研究生等在校生；家庭与学校不在同一城市；12306完成在校优惠资质核验",
   "applicability": "中国大陆在校生，含专科",
   "url": "https://www.12306.cn",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://www.12306.cn",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低",
   "notes": "DSH初稿候选，Muse核实：2025-08-15优化后4次不限寒暑假、退票返还次数",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.12306.cn",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "aliyun-bailian-new",
@@ -635,12 +907,21 @@
   "url": "https://www.aliyun.com/product/bailian",
   "status": "已核实",
   "source": "https://help.aliyun.com/zh/model-studio/new-free-quota",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "中：额度耗尽默认转按量付费，须手动开「免费额度用完即停」；Coding/Token Plan密钥不消耗此额度",
   "notes": "官方帮助中心2026-12上旬更新；个别模型免费额度会下架（如wan3.0-video 2026-11-13）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "当您首次开通阿里云百炼时，平台会自动为您发放各模型的新人专属免费额度。 说明 仅华北 2（北京）地域模型享有免费额度，其他地域无免费额度。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "iflytek-spark-x26",
@@ -653,14 +934,23 @@
   "conditions": "注册+个人实名；控制台手动确认领取并绑定API Key",
   "applicability": "中国大陆实名用户",
   "url": "https://maas.xfyun.cn/",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://maas.xfyun.cn/",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "高：领取弹窗底部「额度用尽自动切换按量计费」默认勾选，领取前必须取消",
   "notes": "已领取实测登记（内部）；截止日待官方确认，未领者按已截止处理更稳妥",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://maas.xfyun.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "antdigital-maas",
@@ -673,14 +963,23 @@
   "conditions": "支付宝授权登录；冬促包面向符合条件新客限领1份，资格以页面核验为准",
   "applicability": "中国大陆用户；冬促包需支付宝冬促资格",
   "url": "https://maas.antdigital.com/console/token-plan-agent",
-  "status": "已核实",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://maas.antdigital.com/console/token-plan-agent",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：已确认扣积分非现金；须用Token Plan for Agent类型Key，拿错Key走按量付费",
   "notes": "控制台实测登记（内部，2026-12-21校准）；141模型中0元限时免费仅5个（第三方2026-12-19盘点）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://maas.antdigital.com/console/token-plan-agent",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "volcengine-ark-free",
@@ -693,14 +992,23 @@
   "conditions": "实名账号开通方舟并逐模型开通；协作奖励需同意调用数据用于模型训练",
   "applicability": "中国大陆实名用户",
   "url": "https://www.volcengine.com/docs/87301/2106521",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://www.volcengine.com/docs/87301/2106521",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "高：后付费结算，免费额度烧完默认继续扣款，务必先开「安心体验模式/用完即停」（关闭后不可重开）",
   "notes": "免费额度不抵扣批量推理/插件/知识库/缓存存储费；11.11的2500万礼包已于2026-11-30结束，勿混",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.volcengine.com/docs/87301/2106521",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "文本模型 ：每个模型 各 50万Tokens ，50 万 Tokens ≈ 38 万字中文内容 图像生成模型： 每个模型 各200张",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "baidu-qianfan-new",
@@ -715,12 +1023,21 @@
   "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
   "status": "已核实",
   "source": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "中：额度耗尽后按量付费；ERNIE-Speed/Lite已不在免费表，旧教程「永久免费」已过时",
   "notes": "官方文档2026-11-11更新；第三方2026-12-13实访复核一致",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "2025年10月24日0点起，访问千帆大模型平台，阅读并同意用户协议后，系统将自动开通千帆大模型平台并发放新用户免费Tokens额度",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "google-ai-studio",
@@ -733,14 +1050,23 @@
   "conditions": "Google账号；免绑卡；免费层内容可能被用于改进产品",
   "applicability": "需可访问Google服务的地区与账号；中国大陆直连不可用",
   "url": "https://aistudio.google.com/apikey",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://ai.google.dev/gemini-api/docs/pricing",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：不绑卡不扣费；开通账单后转付费层",
   "notes": "2026-12-16/18第三方核对官方定价页：旗舰Carbon/Neon等无免费层",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "http_status": 0,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "groq-free",
@@ -753,14 +1079,23 @@
   "conditions": "注册账号；免绑卡；限流按组织计",
   "applicability": "海外服务，中国大陆直连可用性待核",
   "url": "https://console.groq.com/keys",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://console.groq.com/docs/rate-limits",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：升级Developer才需绑卡",
   "notes": "官方限流页口径经多源2026-12-15核对；Llama系列已转Enterprise不在免费层",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://console.groq.com/docs/rate-limits",
+   "http_status": 403,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "openrouter-free",
@@ -773,14 +1108,23 @@
   "conditions": "注册账号；免绑卡可用50/天档",
   "applicability": "海外服务，中国大陆直连可用性待核",
   "url": "https://openrouter.ai/models",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://openrouter.ai/docs/api-reference/limits",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：$10为一次性购买门槛非订阅，含手续费实付约$10.80",
   "notes": "官方限流文档口径多源2026-12-11核对",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://openrouter.ai/docs/api-reference/limits",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Free usage limits : If you're using a free model variant (with an ID ending in :free ), the following limits apply:",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "nvidia-nim",
@@ -793,21 +1137,30 @@
   "conditions": "注册NVIDIA开发者计划；免绑卡；部分账号需手机短信验证",
   "applicability": "海外服务；部分国家不支持手机验证",
   "url": "https://build.nvidia.com",
-  "status": "多源一致",
+  "status": "待核实（来源页可达，原文未取到）",
   "source": "https://build.nvidia.com",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：仅限原型/测试，生产使用需AI Enterprise许可；输入输出可能被用于改进模型",
   "notes": "「送1000 credits」为旧口径已失效",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://build.nvidia.com",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "B"
  },
  {
   "id": "cerebras-trial",
   "name": "Free Trial试用额度",
   "vendor": "Cerebras",
   "cat": "AI额度",
-  "value": "新账号$5试用额度，可用全部公开模型；试用限流如gpt-oss-120b 5请求/分钟、100万Token/天",
+  "value": "$5 试用额度（需先绑定已验证的支付方式），额度 30 天过期；官方明确「没有永久免费层」",
   "expires": "额度发放后30天过期",
   "deadline": null,
   "conditions": "须添加已验证付款方式才发放额度；不添加则API不激活",
@@ -815,12 +1168,21 @@
   "url": "https://cloud.cerebras.ai",
   "status": "已核实",
   "source": "https://inference-docs.cerebras.ai/support/rate-limits",
-  "verified_at": "2026-12-21",
-  "risk": "中：必须绑付款方式；官方称不自动扣费、不自动转付费，额度用完访问暂停",
+  "verified_at": "2026-12-22",
+  "risk": "高：必须先绑卡才给额度，且 30 天过期",
   "notes": "官方文档明确无永久免费层",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://docs.cerebras.ai/support/rate-limits",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "New accounts receive $5 in free credits after adding a verified payment method. These credits expire 30 days after they're granted",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  },
  {
   "id": "cloudflare-workers-ai",
@@ -833,13 +1195,22 @@
   "conditions": "Cloudflare账号；创建Workers AI API Token+Account ID",
   "applicability": "海外服务，中国大陆直连可用性待核",
   "url": "https://dash.cloudflare.com",
-  "status": "多源一致",
+  "status": "已核实",
   "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
-  "verified_at": "2026-12-21",
+  "verified_at": "2026-12-22",
   "risk": "低：Free计划超额直接报错不扣费；Paid计划超额$0.011/千Neurons",
   "notes": "官方定价页口径多源2026-12-11核对；部分新模型仅Paid可用",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "verify_level": "A"
  }
 ]

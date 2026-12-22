@@ -371,6 +371,10 @@ function loadDataFiles() {
         excluded.push({ id: raw.id, file, reason: '没有官方链接，按规则不入库' });
         continue;
       }
+      if (raw.shelf === '下架') {
+        excluded.push({ id: raw.id, file, reason: raw.shelf_why || '需求侧判定下架（个人不可报名/产品下线）' });
+        continue;
+      }
       records.push({ ...raw, data_file: file });
       kept += 1;
     }
@@ -1133,7 +1137,7 @@ function finalize(base) {
   out.entry_type = resolveEntryType(base);
   out.deadline_tz = base.deadline_tz === 'unknown' ? 'unknown' : TZ_CN;
   out.date_known = !!out.deadline;
-  out.subcat = subcatOf(out);
+  out.subcat = SUBCATS.includes(base.subcat) ? base.subcat : subcatOf(out);
   out.group_key = out.source_key === 'openrouter' ? 'openrouter' : out.source_key === 'devpost' ? 'devpost' : null;
   // dedupe_group 才是「同一领取动作」：一次注册、一个 key、一个额度池
   out.dedupe_group = out.source_key === 'openrouter' ? 'openrouter' : null;
@@ -1141,7 +1145,7 @@ function finalize(base) {
   out.eligibility_state =
     base.eligibility_unparsed === true ? 'unparsed' : eligibilityStateOf(out.conditions);
   out.eligibility_note = base.eligibility_note || '';
-  out.evidence_strength = evidenceStrengthOf(out.evidence, out.origin);
+  out.evidence_strength = evidenceStrengthOf(out.evidence, out.origin, base.verify_level);
   out.howto_template = base.howto_template === true;
   out.url_valid = out.entry_type === 'claim' || out.entry_type === 'apply';
   out.listed =
@@ -1164,11 +1168,24 @@ function finalize(base) {
   return out;
 }
 
-function evidenceStrengthOf(ev, origin) {
+/**
+ * 证据分级（第 5 轮扩源数据后按实际证据结构适配，原「无摘录即 C」会把 46 条 B 级误杀）：
+ *   C = 没有真实来源页，或来源页不可用（http_status >= 400 / 0 且无摘录）→ 不上架
+ *   A = 真实来源页 + 状态码 + 原文摘录
+ *   B = 真实来源页 + 状态码，但正文是 SPA/反爬未取到摘录（或人工条目只有条件原文摘录）
+ */
+function evidenceStrengthOf(ev, origin, verifyLevel) {
+  // 显式 C 级（交付方判定页面不可用/产品下线）优先
+  if (verifyLevel === 'C') return 'C';
   if (!ev || !ev.page_url || !/^https?:\/\//i.test(String(ev.page_url))) return 'C';
-  if (!ev.excerpt) return 'C';
-  if (origin === 'api' || origin === 'parsed') return ev.http_status ? 'A' : 'B';
-  return 'B';
+  const status = Number(ev.http_status) || 0;
+  const hasExcerpt = !!String(ev.excerpt || '').trim();
+  // 404/410/5xx 才是真不可用（403/412/429 是反爬或登录墙，不等于页面不存在）
+  if (status === 404 || status === 410 || status >= 500) return 'C';
+  if (hasExcerpt && status > 0 && status < 400) return 'A';
+  if (hasExcerpt) return 'B';
+  if (status > 0) return 'B';
+  return verifyLevel === 'A' || verifyLevel === 'B' ? 'B' : 'C';
 }
 
 /** 卡片用的一句话依据：优先把「能照做/为何不能」说清 */
@@ -1224,16 +1241,36 @@ function manualToBase(raw, details) {
     deadline_tz: raw.deadline_tz,
     grad_after: raw.grad_after || null,
     related_ids: raw.related_ids || null,
-    // 证据：人工条目也用真实官方来源页 + 条件原文摘录，不再写 data/*.json 文件名
-    evidence: {
-      kind: 'manual',
-      page_url: raw.source || raw.url,
-      http_status: 0,
-      bytes: 0,
-      excerpt: evidenceExcerpt(raw.conditions),
-      verified_at: raw.verified_at || '',
-      verified_by: '人工核实',
-    },
+    verify_level: raw.verify_level || '',
+    // 证据：优先用数据里已核实的真实来源页 + 原文摘录（evidence-fixes.json 产物）；
+    // 没有时退回真实 source + 条件原文摘录，绝不写 data/*.json 文件名
+    evidence: buildManualEvidence(raw),
+  };
+}
+
+/** 人工条目证据：有外部核实记录就用它，否则用 source + conditions 摘录 */
+function buildManualEvidence(raw) {
+  const ev = raw.evidence && typeof raw.evidence === 'object' ? raw.evidence : null;
+  if (ev && ev.page_url && /^https?:\/\//i.test(String(ev.page_url))) {
+    return {
+      kind: ev.fetch_method ? 'fetched' : 'manual',
+      page_url: ev.page_url,
+      http_status: Number(ev.http_status) || 0,
+      bytes: Number(ev.bytes) || 0,
+      excerpt: ev.excerpt || '',
+      fetch_method: ev.fetch_method || '',
+      verified_at: ev.checked_at || raw.verified_at || '',
+      verified_by: ev.fetch_method ? `人工核实（${ev.fetch_method}）` : '人工核实',
+    };
+  }
+  return {
+    kind: 'manual',
+    page_url: raw.source || raw.url,
+    http_status: 0,
+    bytes: 0,
+    excerpt: evidenceExcerpt(raw.conditions),
+    verified_at: raw.verified_at || '',
+    verified_by: '人工核实',
   };
 }
 

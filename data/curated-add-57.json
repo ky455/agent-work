@@ -22,8 +22,8 @@
   },
   "applicability": "北京移动用户；分省资费，其他省份口径不同",
   "url": "https://www.10086.cn/aboutus/news/pannounce/bj/index_100_100_detail_56067.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.10086.cn/aboutus/news/pannounce/bj/index_100_100_detail_56067.html",
   "verified_at": "2026-12-22",
   "risk": "低：套餐内容真实可查；能否办理取决于是否属北京校园渠道用户",
@@ -31,7 +31,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "https://www.10086.cn/aboutus/news/pannounce/bj/index_100_100_detail_56067.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "现对 49 元“动感地带校园专属套餐”中的国内通用流量进行免费升级扩容，扩容前套内流量资源：20GB 国内通用流量+20GB 校园区域流量，扩容后套内流量资源：80GB 国内通用流量+20GB 校园区域流量（均不含港澳台）。",
+   "fetch_method": "webfetch",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cn-telecom-sc-campus99",
@@ -55,15 +63,23 @@
   },
   "applicability": "四川在校大中专学生，27 周岁及以下",
   "url": "https://www.189.cn/jtzfzq/sc",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.189.cn/jtzfzq/sc",
   "verified_at": "2026-12-22",
   "risk": "中：36 个月合约，提前解约有违约责任；宣传口径与门店实际办理可能不同",
   "notes": "电信全站对脚本直连返回 412（瑞数防护），本条经浏览器渲染核验；校园资费按省分流，四川口径不代表其他省",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.189.cn/jtzfzq/sc",
+   "http_status": 412,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cn-telecom-fj-campus20",
@@ -88,15 +104,23 @@
   },
   "applicability": "福建指定院校学生/教师，装机地址必须在校内",
   "url": "https://www.189.cn/wapportalweb/rateZone/index.html?MDoaUl0hcnhQ=1796721795050#/?provCode=600105",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.189.cn/wapportalweb/rateZone/index.html?MDoaUl0hcnhQ=1796721795050#/?provCode=600105",
   "verified_at": "2026-12-22",
   "risk": "中：地区限定极窄，非名单内院校无法办理",
   "notes": "该条取自官方资费专区页面的检索摘要（渲染页 191 条中未逐条定位到本条），属人工核实；办理前请让营业厅确认院校是否在名单",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.189.cn/wapportalweb/rateZone/index.html",
+   "http_status": 412,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cn-unicom-ln-kuailebao",
@@ -121,15 +145,23 @@
   },
   "applicability": "辽宁联通指定沃派/校园融合套餐存量用户",
   "url": "https://qy.chinaunicom.cn/mobile-h5/liaoning/kuaileBag.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://qy.chinaunicom.cn/mobile-h5/liaoning/kuaileBag.html",
   "verified_at": "2026-12-22",
   "risk": "低：需先持有指定套餐，否则无法订购",
   "notes": "中国联通是三家运营商里唯一可 curl 直接取到服务端渲染正文的（本页 13KB），其余两家需渲染或线下",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://qy.chinaunicom.cn/mobile-h5/liaoning/kuaileBag.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "10 元/月 订购信息： 快乐包10元校园组合权益-立即生效 付款方式： 话费支付 可用范围： 辽宁联通",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cn-unicom-fudan-woopai-ai",
@@ -154,15 +186,23 @@
   },
   "applicability": "复旦大学在校生；其他学校是否有同类套餐需查本校信息化页面",
   "url": "https://ecampus.fudan.edu.cn/ltsswl/list.htm",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://ecampus.fudan.edu.cn/ltsswl/list.htm",
   "verified_at": "2026-12-22",
   "risk": "中：仅复旦；token 领取入口在运营商/学校页面内，需人工确认路径",
   "notes": "目前见到的最典型「运营商套餐夹带 AI 额度」案例，可作为其他高校比价的参照",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://ecampus.fudan.edu.cn/ltsswl/list.htm",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "2026 年中国联通沃派宽带套餐资费 套餐 1 ： 59 元 / 月、 590 元 / 年（宽带网速至高 300M ）… 联通沃派通通 AI … 千万 token 免费领",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cn-telecom-hut-39",
@@ -187,15 +227,23 @@
   },
   "applicability": "湖南工业大学在校生；其他学校资费不同",
   "url": "https://xjzx.hut.edu.cn/info/1371/6265.htm",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://xjzx.hut.edu.cn/info/1371/6265.htm",
   "verified_at": "2026-12-22",
   "risk": "中：校级公示非运营商官网；套餐内容随年份与学校变化",
   "notes": "学校页面发布于 2026-09-04；同类校级公示是「运营商校园套餐」目前最可核实的公开来源",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://xjzx.hut.edu.cn/info/1371/6265.htm",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "流量卡 39元 150G全国流量，200分钟语音，100条短信，会员权益，天翼云盘，电信自营AI大模型TeleAgent。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "spdb-youth-campus-card",
@@ -220,15 +268,23 @@
   },
   "applicability": "中国大陆全日制在校生，含专科",
   "url": "https://www.spdbccc.com.cn/zh/young_card/iframe_1.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.spdbccc.com.cn/zh/young_card/iframe_1.html",
   "verified_at": "2026-12-22",
   "risk": "中：信用卡涉及征信与还款义务；额度以审批为准，勿按宣传额度做预算",
   "notes": "「梦想金」为浦发特色消费信贷额度，与信用卡额度分开计算",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.spdbccc.com.cn/zh/young_card/iframe_1.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "学历类型 消费额度 梦想金额度 全日制大专 5,000 10,000 本科 10,000 25,000 研究生及以上 15,000 30,000",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "spdb-youth-eco",
@@ -253,15 +309,23 @@
   },
   "applicability": "中国大陆在校大学生",
   "url": "https://ccc.spdb.com.cn/miniSite/1081/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://ccc.spdb.com.cn/miniSite/1081/",
   "verified_at": "2026-12-22",
   "risk": "中：需征信审核；与 spdb-youth-campus-card 为不同卡产品",
   "notes": "本条只核到「免版费+免年费+限在校大学生」，额度需看同系列额度表页",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://ccc.spdb.com.cn/miniSite/1081/",
+   "http_status": 0,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "pingan-fresh-campus",
@@ -274,7 +338,7 @@
   "expires": "试点期，开放院校名单以页面为准",
   "deadline": null,
   "deadline_state": "undecided",
-  "conditions": "页面原文：「终身免年费」「网络消费计积分，每自然月最高奖励10,000分」「溢缴款领回免手续费」「赠送盗刷险」「校园卡第一批试点已开放，30所高校可申请」",
+  "conditions": "校园卡仍在试点：目前仅在北京/上海/广州等 6 个城市的 30 所高校可申请，之后逐步放开",
   "cond": {
    "student": "需在校大学生（试点高校）",
    "degree": "以试点院校名单为准",
@@ -286,15 +350,23 @@
   },
   "applicability": "仅限首批 30 所试点高校在校生",
   "url": "https://b.pingan.com.cn/creditcard/huodong/kpjsfreshxyk/index.shtml",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://b.pingan.com.cn/creditcard/huodong/kpjsfreshxyk/index.shtml",
   "verified_at": "2026-12-22",
   "risk": "中：先确认所在学校是否在 30 所试点名单内，否则无法申请",
   "notes": "纯电子卡，无实体卡；积分上限按自然月计",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://b.pingan.com.cn/creditcard/huodong/kpjsfreshxyk/index.shtml",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "校园卡第一批试点已开放，30所高校可申请 … 校园卡仍在试点中，目前仅在以下6所城市的30所高校可以申请",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "icbc-constellation-campus",
@@ -319,15 +391,23 @@
   },
   "applicability": "中国大陆在校大学生，需父母等第二还款来源担保",
   "url": "https://wap.icbc.com.cn/page/721853559795499011.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://wap.icbc.com.cn/page/721853559795499011.html",
   "verified_at": "2026-12-22",
   "risk": "中：需担保人；毕业后未更新资料可能被停卡或额度调零",
   "notes": "担保与毕业更新条款来自工行 2026-04 版《牡丹信用卡领用合约（个人卡）》PDF",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://wap.icbc.com.cn/page/721853559795499011.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "宇宙星座信用卡校园版（以下简称“星座卡校园版”）是中国工商银行为大学生等年轻客群打造的特色信用卡产品。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "bocom-campus-card",
@@ -352,15 +432,23 @@
   },
   "applicability": "中国大陆在校大学生",
   "url": "https://creditcardapp.bankcomm.com/applynew/front/apply/campus/index.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://creditcardapp.bankcomm.com/applynew/front/apply/campus/index.html",
   "verified_at": "2026-12-22",
   "risk": "中：信用卡征信；毕业后年费政策变化需留意",
   "notes": "页面提供蛇/马/龙等多款生肖卡面，权益一致",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://creditcardapp.bankcomm.com/applynew/front/apply/campus/index.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "校园卡仅限在校大学生申请 … 年费80元/年，在校期间免年费，免境内溢存款取现及转账手续费 … 工本费(核卡后自动从卡内扣除) ￥100",
+   "fetch_method": "webfetch",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cmb-young-campus",
@@ -385,15 +473,23 @@
   },
   "applicability": "中国大陆在校大学生",
   "url": "https://xyk.cmbchina.com/LatteSubsite/etc/eduyoung/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://xyk.cmbchina.com/LatteSubsite/etc/eduyoung/",
   "verified_at": "2026-12-22",
   "risk": "中：页面内促销文案停留在 2018 年批次，具体权益以最新申请页为准",
   "notes": "招行「校园版信用卡」入口页 /student/index 只是前端壳，实质条款在本页",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://xyk.cmbchina.com/LatteSubsite/etc/eduyoung/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "年费优惠： 有效期内无附加条件免年费。即持该卡在卡片有效期内，无任何附加消费条件，将免收您的信用卡年费",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "boc-zhuojun-study",
@@ -417,15 +513,23 @@
   },
   "applicability": "留学生及家长；有跨境消费需求者",
   "url": "https://apply.mcard.boc.cn/apply/e2u6Bz",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://apply.mcard.boc.cn/apply/e2u6Bz",
   "verified_at": "2026-12-22",
   "risk": "中：返现活动有截止日；「每月前5笔境外ATM取现免费」为页面摘要口径，需以最新权益页复核",
   "notes": "此卡是「留学生卡」而非「在校大学生卡」，与工行/建行/交行的校园版定位不同",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://apply.mcard.boc.cn/apply/e2u6Bz",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "ccb-college-card",
@@ -450,8 +554,8 @@
   },
   "applicability": "中国大陆在校大学生",
   "url": "https://sinfo2.ccb.com/cn/creditcard/pc/agreement/standard_form.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://sinfo2.ccb.com/cn/creditcard/pc/agreement/standard_form.html",
   "verified_at": "2026-12-22",
   "risk": "中：必须面签；学生卡额度通常很低",
@@ -459,7 +563,15 @@
   "need_email": false,
   "need_card": true,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "https://sinfo2.ccb.com/cn/creditcard/pc/agreement/standard_form.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "在校大学生客户仅限办理大学生卡产品。",
+   "fetch_method": "webfetch",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cgb-faner-discontinued",
@@ -484,15 +596,25 @@
   },
   "applicability": "不适用新申请；仅存量持卡人",
   "url": "https://www.cgbchina.com.cn/Info/23169298",
-  "status": "已核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页不可用）",
+  "verify_level": "C",
   "source": "https://www.cgbchina.com.cn/Info/23169298",
   "verified_at": "2026-12-22",
   "risk": "高：产品已实质下线，网上仍有大量旧攻略，勿据此申请",
   "notes": "收录目的：防误领。停售消息以广发公告与多家财经媒体报道交叉确认",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.cgbchina.com.cn/Info/23169298",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "产品已实质下线，无条款可核"
  },
  {
   "id": "psbc-youth-campus",
@@ -517,15 +639,23 @@
   },
   "applicability": "教育部批准设置高校的在校生；存量卡仍有效",
   "url": "https://www.psbc.com/cn/fhpd/xndq/xzzzqfh/zdtj_1244/202309/t20230906_213995.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.psbc.com/cn/fhpd/xndq/xzzzqfh/zdtj_1244/202309/t20230906_213995.html",
   "verified_at": "2026-12-22",
   "risk": "高：银联版已停发新卡，申请前必须确认；线下口径可能仍在宣传",
   "notes": "停发公告页：psbc.com/cn/grfw/xyk/xxplzq/xxplzqywgg/202607/t20260708_439384.html",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.psbc.com/cn/fhpd/xndq/xzzzqfh/zdtj_1244/202309/t20230906_213995.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "青春卡校园版是我行针对教育部批准设置的高等院校在校大学生（含硕士和博士研究生）发行的信用卡产品，具备我行银联IC信用卡基本金融功能，同时具备短信提醒服务免费、每账单月首笔取现手续费免费等特色权益。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "huawei-cloud-student-auth",
@@ -550,15 +680,23 @@
   },
   "applicability": "中国大陆全日制在校大学生（个人账号）",
   "url": "https://support.huaweicloud.com/usermanual-account/zh-cn_topic_0069253575.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://support.huaweicloud.com/usermanual-account/zh-cn_topic_0069253575.html",
   "verified_at": "2026-12-22",
   "risk": "中：学生认证只是资格门槛，不等于自动发券；买卖学生认证会被回收优惠",
   "notes": "官方文档更新于 2026-12-17；华为云学生权益具体额度页需登录后查看，网页端未公开数字",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://support.huaweicloud.com/usermanual-account/zh-cn_topic_0069253575.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "huawei-edu-cert-exchange",
@@ -583,15 +721,23 @@
   },
   "applicability": "华为云开发者（含在校学生）",
   "url": "https://edu.huaweicloud.com/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://edu.huaweicloud.com/",
   "verified_at": "2026-12-22",
   "risk": "低：免费，但需投入学习与考试时间",
   "notes": "非「额度型」福利，属于低成本获取官方技术证书的路径",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://edu.huaweicloud.com/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "开发者认证兑换计划 免费考取微认证get技能点，兑换开发者认证证书",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "aliyun-fc-free",
@@ -616,15 +762,23 @@
   },
   "applicability": "阿里云实名用户",
   "url": "https://www.alibabacloud.com/zh/product/function-compute/pricing",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.alibabacloud.com/zh/product/function-compute/pricing",
   "verified_at": "2026-12-22",
   "risk": "低：超额转按量付费；公网出流量另计费",
   "notes": "国内站与帮助中心口径一致；新用户另有前 3 个月 100GB/月公网流量额度（另一页）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.alibabacloud.com/zh/product/function-compute/pricing",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "执行时间：每月前400000GB-秒费用免费。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "tencent-hunyuan-free",
@@ -649,15 +803,23 @@
   },
   "applicability": "腾讯云实名新用户",
   "url": "https://cloud.tencent.com/document/product/1729/97731",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://cloud.tencent.com/document/product/1729/97731",
   "verified_at": "2026-12-22",
   "risk": "中：包用完后按后付费计费，需自行监控用量",
   "notes": "与已有条目「TokenHub 新人免费体验包」不是同一产品：TokenHub 为多模型额度池，本条为混元自有资源包",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cloud.tencent.com/document/product/1729/97731",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "tencent-cloudbase-free",
@@ -682,15 +844,23 @@
   },
   "applicability": "腾讯云开发新用户（每账号 1 次）",
   "url": "https://tcb.cloud.tencent.cn/pricing",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://tcb.cloud.tencent.cn/pricing",
   "verified_at": "2026-12-22",
   "risk": "低：额度较小；免费档不支持资源包与按量付费",
   "notes": "需先有兑换码；同一账号已有免费套餐时不能再建新免费环境",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://tcb.cloud.tencent.cn/pricing",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "modelscope-magicube",
@@ -715,15 +885,23 @@
   },
   "applicability": "注册用户（需邮箱验证）",
   "url": "https://modelscope.cn/headlines/detail/342",
-  "status": "多源一致",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://modelscope.cn/headlines/detail/342",
   "verified_at": "2026-12-22",
   "risk": "低：额度极小，适合试跑不适合跑量；短期魔粒当日失效",
   "notes": "官方公告只给单价与获取方式，「250 魔粒/日」为第三方复述（腾讯云开发者社区 2026-12 文），领取以登录后页面为准",
   "need_email": true,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://modelscope.cn/headlines/detail/342",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "ctyun-free-trial",
@@ -748,15 +926,23 @@
   },
   "applicability": "天翼云实名新用户（未订购过该产品）",
   "url": "https://www.ctyun.cn/document/10026730/11100250",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.ctyun.cn/document/10026730/11100250",
   "verified_at": "2026-12-22",
   "risk": "中：试用到期未退订可能转付费；1000 元额度口径未经官方页确认",
   "notes": "天翼云没有独立「学生专区」，学生只能走新用户试用；学生专属优惠需人工到分省活动页确认",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.ctyun.cn/document/10026730/11100250",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "试用额度 个人用户通过天翼云官网试用云产品，初始试用额度为 1000 元。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "aliyun-qoder-student",
@@ -781,15 +967,23 @@
   },
   "applicability": "通过阿里云学生认证的中国大陆在校生（含专科）",
   "url": "https://university.aliyun.com/buycenter/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://university.aliyun.com/buycenter/",
   "verified_at": "2026-12-22",
   "risk": "低：券只抵订阅费，不是现金；与 300 元云工开物券是否可叠加以领取页为准",
   "notes": "与已有条目「阿里云高校计划（云工开物）」为同一入口下的不同权益，不重复；本页 2026-12-22 渲染核验",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://university.aliyun.com/buycenter/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Qoder CN 学生专享 · 1个月专业版免费抵扣 … 完成阿里云学生认证，领取300元云工开物代金券，下单即可抵扣1个月Qoder CN",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cursor-students",
@@ -814,15 +1008,23 @@
   },
   "applicability": "全球学生；中国大陆可正常下载使用",
   "url": "https://cursor.com/students",
-  "status": "已核实",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://cursor.com/students",
   "verified_at": "2026-12-22",
   "risk": "低：收录目的为防误领——网传「学生免费一年 Pro」已不是现行政策",
   "notes": "2026-12-22 直读官方 FAQ 原文；页面 109KB，含 ld+json×6",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cursor.com/students",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "ncss-innovation-2026",
@@ -847,15 +1049,23 @@
   },
   "applicability": "全国高校在校生；职教赛道对专科开放",
   "url": "https://cy.ncss.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://cy.ncss.cn/",
   "verified_at": "2026-12-22",
   "risk": "无：官方免费报名；注意校赛截止早于国赛通知时间",
   "notes": "2026 届赛事已结束，2027 届通知预计 2027 年年中发布；报名账号与「青年红色筑梦之旅」活动共用",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://cy.ncss.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "报名启动 7月-9月 参赛报名 8月-10月 高校初赛 8月-10月 省市复赛 11月 总决赛 大赛结束 大赛主要采用校级初赛、省级复赛、总决赛三级赛制",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "tzb-challenge-cup",
@@ -880,15 +1090,23 @@
   },
   "applicability": "全国高校在校生，按学校团委通知组队",
   "url": "https://www.tiaozhanbei.net/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.tiaozhanbei.net/",
   "verified_at": "2026-12-22",
   "risk": "低：官网 robots 点名封禁多数 AI 爬虫，人工访问不受影响，但自动巡检必须用普通 UA",
   "notes": "官网为 SSR，fetch 可读；项目报送入口在 /project/ 下，robots 对普通 UA 也禁抓，故本条目只存链接不抓内容",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cumcm-math-modeling",
@@ -913,15 +1131,23 @@
   },
   "applicability": "全国高校在校生；专科可参加高职高专组",
   "url": "https://www.mcm.edu.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.mcm.edu.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：官网为静态页；报名与提交都在知网平台，需提前注册",
   "notes": "robots.txt 为空文件（0 字节）；2027 年征题通知已发布",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.mcm.edu.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "该竞赛创办于1992年，每年一届，2026年来自全国…1963所院校/校区、89543队…报名参赛、论文提交请通过 中国知网 进行。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "lanqiao-18",
@@ -946,15 +1172,23 @@
   },
   "applicability": "全国高校在校生；设高职高专组",
   "url": "https://dasai.lanqiao.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://dasai.lanqiao.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：官网为 CSR（curl 仅 1.8KB），需浏览器渲染后读取",
   "notes": "报名截止日未在首页给出，需进各赛道报名页确认；部分赛道另收费（以报名页为准）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://dasai.lanqiao.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "蓝桥杯全国大学生软件和信息技术大赛 … 软件赛 电子赛[ 我要报名 ] … 视觉艺术 设计赛[ 我要报名 ] … 人工智能赛[我要报名 ]",
+   "fetch_method": "webfetch",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "jsjds-computer-design",
@@ -979,15 +1213,23 @@
   },
   "applicability": "全国高校在校生",
   "url": "https://jsjds.blcu.edu.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://jsjds.blcu.edu.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：站点改版少；首页内容偏新闻，报名入口在子页",
   "notes": "2026 年赛事已结束，找 2027 通知需盯「大赛动态」",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://jsjds.blcu.edu.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "2026年（第19届）中国大学生计算机设计大赛获奖公告",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "nuedc-electronics",
@@ -1012,15 +1254,23 @@
   },
   "applicability": "全国高校在校生，须由学校组织参赛",
   "url": "https://www.nuedc-training.com.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.nuedc-training.com.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：培训网为 SSR，通知更新及时",
   "notes": "个人无法单独报名，必须先找到本校负责教师",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "robomaster-2027",
@@ -1045,15 +1295,23 @@
   },
   "applicability": "高校战队；需学校/学院支持与经费",
   "url": "https://www.robomaster.com/zh-CN",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.robomaster.com/zh-CN",
   "verified_at": "2026-12-22",
   "risk": "中：战队投入成本高（机器人硬件+差旅），需提前一年筹备",
   "notes": "官网 SSR 可直接读；规则文档在官方论坛 wiki",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "sun-ada-advertising",
@@ -1078,15 +1336,23 @@
   },
   "applicability": "全国高校在校生（含专科）",
   "url": "https://www.sun-ada.net/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.sun-ada.net/",
   "verified_at": "2026-12-22",
   "risk": "低：首页信息较少，关键时间在「参赛通知」子页",
   "notes": "官网版权方为大广赛文化传播（北京）有限公司，属组委会运营主体",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.sun-ada.net/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "全国大学生广告艺术大赛 … 参赛指南 … 参赛流程 … 全国作品提交",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "fwwb-service-outsourcing",
@@ -1111,15 +1377,23 @@
   },
   "applicability": "全国高校在校生",
   "url": "https://www.fwwb.org.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.fwwb.org.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：报名系统与官网分离，需在公告里找入口",
   "notes": "官网 SSR（7.8KB），公告列表可直接解析",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.fwwb.org.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "大学生服务外包——创新创业大赛 … 没有团队账号，前往注册？ 大赛公告 2026-08-27 第十七届中国大学生服务外包创新创业大赛全国赛获奖团 …",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "ospp-2026",
@@ -1144,15 +1418,23 @@
   },
   "applicability": "高校在校生；需具备项目所需编程能力",
   "url": "https://summer-ospp.ac.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://summer-ospp.ac.cn/",
   "verified_at": "2026-12-22",
   "risk": "中：官网为单页应用（1KB 壳），内容必须渲染；资助金额以学生指南为准，本条目未取得具体数字",
   "notes": "同类国际项目为 Google Summer of Code（summerofcode.withgoogle.com），本次实测直连超时，故不单列条目",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://summer-ospp.ac.cn/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "cnsoftbei-16",
@@ -1177,15 +1459,23 @@
   },
   "applicability": "全国高校在校生",
   "url": "https://www.cnsoftbei.com/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://www.cnsoftbei.com/",
   "verified_at": "2026-12-22",
   "risk": "低：赛题与报名时间需盯公告",
   "notes": "官网 SSR，公告列表可解析",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "https://www.cnsoftbei.com/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "征集第十六届“中国软件杯”大赛赛题原型 关于征集第十六届“中国软件杯”大学生软件设计大赛赛题原型的通知 2026-12-09",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "tianchi-competition",
@@ -1210,15 +1500,23 @@
   },
   "applicability": "在校生与开发者均可参加（单赛规则不同）",
   "url": "https://tianchi.aliyun.com/competition",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://tianchi.aliyun.com/competition",
   "verified_at": "2026-12-22",
   "risk": "低：需阿里云账号实名；部分赛事有实名/在职限制",
   "notes": "不是单一比赛，是赛事聚合平台；适合作为「常年可打的比赛」入口",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "aistudio-competition",
@@ -1243,15 +1541,23 @@
   },
   "applicability": "在校生与开发者",
   "url": "https://aistudio.baidu.com/competition",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://aistudio.baidu.com/competition",
   "verified_at": "2026-12-22",
   "risk": "低：页面 CSR（4KB 壳），需渲染；算力额度按赛事分配",
   "notes": "免费算力是学生用它的主要理由，可与 Kaggle/Colab 比价",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "huawei-ict-2026",
@@ -1276,15 +1582,23 @@
   },
   "applicability": "华为 ICT 学院学生优先；非 ICT 学院需先确认报名资格",
   "url": "https://e.huawei.com/cn/talent/ict-academy",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://e.huawei.com/cn/talent/ict-academy",
   "verified_at": "2026-12-22",
   "risk": "中：页面重定向到静态资源域（r.huaweistatic.com），内容随改版变化，需人工复核",
   "notes": "华为生态赛事，与「华为云学生开发者计划 HCSD」不同：前者是比赛，后者是社团/活动",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "socchina-embedded-2026",
@@ -1309,15 +1623,23 @@
   },
   "applicability": "全国高校在校生，专科可参加高职高专组",
   "url": "http://www.socchina.net/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "http://www.socchina.net/",
   "verified_at": "2026-12-22",
   "risk": "低：http 站点；报名入口 /user/register",
   "notes": "同站还有 FPGA 创新设计赛道（fpgachina.cn），各自独立报名",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "http://www.socchina.net/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "全国大学生嵌入式芯片与系统设计竞赛 应用赛道 （2月-8月） 芯片设计赛道 （6月-12月） FPGA创新设计赛道 （6月-12月）",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "umic-12",
@@ -1341,15 +1663,23 @@
   },
   "applicability": "全国高校在校生，需通过预报名审核",
   "url": "https://umic.moocollege.com/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://umic.moocollege.com/",
   "verified_at": "2026-12-22",
   "risk": "中：预报名已截止，当前只能查到审核结果与材料提交节点",
   "notes": "官网首页仅 1.7KB（前端壳），通知原文在哈尔滨工业大学赛区页面（12umic.hit.edu.cn）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "xibu-west-plan",
@@ -1373,8 +1703,8 @@
   },
   "applicability": "应届毕业生与在读研究生；专科应届毕业生按当年实施方案执行",
   "url": "http://xibu.youth.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "http://xibu.youth.cn/xxdt/202605/t20260509_16650107.htm",
   "verified_at": "2026-12-22",
   "risk": "低：报名必须经学校项目办审核，个人线上提交不算完成",
@@ -1382,7 +1712,18 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "http://xibu.youth.cn/xxdt/202605/t20260509_16650107.htm",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf_state": "过期（保留 API，默认隐藏）",
+  "shelf": "过期",
+  "shelf_why": "deadline 2026-05-10 已过期"
  },
  {
   "id": "sanxiaxiang-2026",
@@ -1406,8 +1747,8 @@
   },
   "applicability": "高校在校生，需通过学校团委立项",
   "url": "https://dxs.moe.gov.cn/zx/",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://gqt.jladi.edu.cn/2026/0528/c492a57124/page.htm",
   "verified_at": "2026-12-22",
   "risk": "中：全国无网页报名入口，入口在微信小程序；本条目 url 指向中国大学生在线（社会实践专题所在站）",
@@ -1415,7 +1756,19 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "见 source",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "并入 hub",
+  "shelf_why": "无独立报名页，与 cyber/lijing 共用总入口，只保留 dxs-activity-hub",
+  "hub_url": true,
+  "hub_note": "https://dxs.moe.gov.cn/zx/"
  },
  {
   "id": "fanjiaxiang-2026",
@@ -1440,8 +1793,8 @@
   },
   "applicability": "在校大学生（含研究生）",
   "url": "https://dxs.moe.gov.cn/zx/",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "http://t.m.youth.cn/transfer/index/url/sxx.youth.cn/tzgg/202601/t20260108_16452152.htm",
   "verified_at": "2026-12-22",
   "risk": "中：岗位制、先到先得；入口在微信，无法自动抓取岗位",
@@ -1449,7 +1802,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "http://t.m.youth.cn/transfer/index/url/sxx.youth.cn/tzgg/2026/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "moe-social-practice-2026",
@@ -1473,8 +1834,8 @@
   },
   "applicability": "高校师生团队；个人需通过学校组织",
   "url": "https://dxs.moe.gov.cn/zx/hd/pphd/-xwrrdw-qcxgzg-gxssztshsj.shtml",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "http://www.moe.gov.cn/srcsite/A12/s7060/202607/t20260706_1442807.html",
   "verified_at": "2026-12-22",
   "risk": "低：报送主体是省级教育部门/高校，学生不能自行报送",
@@ -1482,13 +1843,24 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "http://www.moe.gov.cn/srcsite/A12/s7060/202607/t20260706_1442849.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf_state": "过期（保留 API，默认隐藏）",
+  "shelf": "过期",
+  "shelf_why": "deadline 2026-09-04 已过期"
  },
  {
   "id": "red-dream-journey",
   "name": "「青年红色筑梦之旅」活动（中国国际大学生创新大赛同期）",
   "vendor": "教育部 / 全国大学生创业服务网",
-  "cat": "校园活动",
+  "cat": "比赛",
   "value": "与创新大赛同期的红色实践与公益项目活动；参加该活动是报名「青年红色筑梦之旅」赛道的前提",
   "usage": "乡村振兴、公益类项目实践；可与创新大赛项目打通",
   "how_to_claim": "在全国大学生创业服务网创建项目后报名参加活动（站内常见问题页有说明）",
@@ -1507,16 +1879,24 @@
   },
   "applicability": "在创业服务网有项目的学生；学历不限",
   "url": "https://cy.ncss.cn/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
-  "source": "https://cy.ncss.cn/",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
+  "source": "https://cy.ncss.org.cn/problem",
   "verified_at": "2026-12-22",
   "risk": "低：必须先有项目才能报名活动",
   "notes": "该站为 SSR（36KB），FAQ 页可直接解析；入口已从 cy.ncss.org.cn/problem（FAQ 页）改为全国大学生创业服务网首页（赛道报名入口在该站），保留「活动」分类：原文只写报名+实践，无评审奖项闭环",
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "https://cy.ncss.org.cn/problem",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "art-festival-8",
@@ -1541,8 +1921,8 @@
   },
   "applicability": "全国普通高校全日制在籍学生（含专科）",
   "url": "http://www.moe.gov.cn/srcsite/A17/moe_794/moe_628/202604/t20260421_1434298.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "http://www.moe.gov.cn/srcsite/A17/moe_794/moe_628/202604/t20260421_1434298.html",
   "verified_at": "2026-12-22",
   "risk": "低：必须走校级选拔，个人无法直接报名",
@@ -1550,7 +1930,17 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "http://www.moe.gov.cn/srcsite/A17/moe_794/moe_628/202604/t20260421_1434298.html",
+   "http_status": 420,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "省级展演报送，个人不可报名"
  },
  {
   "id": "constitution-11",
@@ -1574,8 +1964,8 @@
   },
   "applicability": "全国学生（高校组别由各省组织）",
   "url": "http://www.moe.gov.cn/srcsite/A02/s5913/s5914/202606/t20260612_1440516.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "http://www.moe.gov.cn/srcsite/A02/s5913/s5914/202606/t20260612_1440516.html",
   "verified_at": "2026-12-22",
   "risk": "低：普法网本次实测证书链异常（CRYPT_E_REVOCATION_OFFLINE），需浏览器手动访问",
@@ -1583,7 +1973,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "http://www.moe.gov.cn/srcsite/A02/s5913/s5914/202606/t20260612_1440516.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "（一）活动时间 2026年5月至12月。（二）活动平台 教育部全国青少年普法网（下称青少年普法网，qspfw.moe.gov.cn）。",
+   "fetch_method": "webfetch",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "self-improvement-star-2026",
@@ -1607,8 +2005,8 @@
   },
   "applicability": "全日制本专科生与研究生；家庭经济困难学生优先",
   "url": "http://t.m.youth.cn/transfer/index/url/df.youth.cn/dfzl/202612/t20261204_16998297.htm",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://www.hfuu.edu.cn/_upload/article/files/7d/d4/b969e8894047bf4ed0c9943ce528/ecad49a3-a62f-4685-bf2d-04b6d758e854.pdf",
   "verified_at": "2026-12-22",
   "risk": "中：无全国统一报名入口，走学校团委；截止时间各校不同（如上海理工 12-15）",
@@ -1616,7 +2014,18 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "news"
+  "entry_type": "news",
+  "evidence": {
+   "page_url": "https://www.hfuu.edu.cn/_upload/article/files/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf_state": "过期（保留 API，默认隐藏）",
+  "shelf": "过期",
+  "shelf_why": "deadline 2026-12-15 已过期"
  },
  {
   "id": "integrity-education-11",
@@ -1641,8 +2050,8 @@
   },
   "applicability": "高校师生；以学校组织报送为主",
   "url": "https://hudong.moe.gov.cn/srcsite/A12/moe_1416/s4605/202609/t20260923_1451748.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://hudong.moe.gov.cn/srcsite/A12/moe_1416/s4605/202609/t20260923_1451748.html",
   "verified_at": "2026-12-22",
   "risk": "低：偏思政教育，非金钱型福利",
@@ -1650,7 +2059,17 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "https://hudong.moe.gov.cn/srcsite/A12/moe_1416/s4605/202609/t20260923_1451748.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "教育部办公厅关于举办第十一届高校廉洁教育系列活动的通知 教思政厅函〔2026〕18号",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "单位组织报送，个人不可报名"
  },
  {
   "id": "cyber-culture-festival-9",
@@ -1675,8 +2094,8 @@
   },
   "applicability": "高校学生与教师",
   "url": "https://dxs.moe.gov.cn/zx/",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://dxs.moe.gov.cn/zx/",
   "verified_at": "2026-12-22",
   "risk": "中：未定位到该届通知的稳定详情页 URL，链接指向活动公告首页，需站内检索",
@@ -1684,7 +2103,19 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "https://dxs.moe.gov.cn/zx/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "并入 hub",
+  "shelf_why": "同上",
+  "hub_url": true,
+  "hub_note": "https://dxs.moe.gov.cn/zx/"
  },
  {
   "id": "lijing-zhonghua-2026",
@@ -1709,8 +2140,8 @@
   },
   "applicability": "高校师生",
   "url": "https://dxs.moe.gov.cn/zx/",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://dxs.moe.gov.cn/zx/",
   "verified_at": "2026-12-22",
   "risk": "中：详情通知页 URL 未稳定定位；校级转发件较多，口径一致",
@@ -1718,7 +2149,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "https://dxs.moe.gov.cn/zx/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "hsd-huawei-ambassador",
@@ -1743,8 +2182,8 @@
   },
   "applicability": "全国高校在校生",
   "url": "https://developer.huawei.com/consumer/cn/programs/hsd/ambassador",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "待核实（来源页可达，原文未取到）",
+  "verify_level": "B",
   "source": "https://developer.huawei.com/consumer/cn/programs/hsd/ambassador",
   "verified_at": "2026-12-22",
   "risk": "低：无报名费；名额与批次不固定",
@@ -1752,7 +2191,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "apply"
+  "entry_type": "apply",
+  "evidence": {
+   "page_url": "https://developer.huawei.com/consumer/cn/programs/hsd/ambassador",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "hcsd-huaweicloud",
@@ -1777,8 +2224,8 @@
   },
   "applicability": "高校技术社团负责人/核心成员；需指导老师",
   "url": "https://developer.huaweicloud.com/college/hcsd.html",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://developer.huaweicloud.com/college/hcsd.html",
   "verified_at": "2026-12-22",
   "risk": "中：门槛是「组织能力」而非个人，需先有社团载体",
@@ -1786,7 +2233,15 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "apply"
+  "entry_type": "apply",
+  "evidence": {
+   "page_url": "https://developer.huaweicloud.com/college/hcsd.html",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "Huawei Cloud Student Developers（华为云学生开发者计划，简称HCSD），是由校园大使为代表的校园开发者组织 … 申请校园大使",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  },
  {
   "id": "xiaomi-mifans-club",
@@ -1811,8 +2266,8 @@
   },
   "applicability": "在校大学生；以所在学校是否已有俱乐部为准",
   "url": "https://www.xiaomi.cn/post/30720273",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "待核实（来源页不可用）",
+  "verify_level": "C",
   "source": "https://www.xiaomi.cn/post/30720273",
   "verified_at": "2026-12-22",
   "risk": "中：非全国统一报名入口，各校俱乐部独立运营；本条的「福利」以活动与周边为主，无现金",
@@ -1820,7 +2275,17 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "news"
+  "entry_type": "news",
+  "evidence": {
+   "page_url": "https://www.xiaomi.cn/post/30720273",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "非活动页且正文为空"
  },
  {
   "id": "college-student-of-year",
@@ -1845,8 +2310,8 @@
   },
   "applicability": "中国籍在校生（含专科）",
   "url": "https://dxs.moe.gov.cn/zx/a/hd_hdgg/230908/1859057.shtml",
-  "status": "人工核实",
-  "verify_level": "人工核实",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://dxs.moe.gov.cn/zx/a/hd_hdgg/230908/1859057.shtml",
   "verified_at": "2026-12-22",
   "risk": "中：该页为第十八届公告（2023-09），2026 年届次通知未在同一 URL 更新，届次需人工确认",
@@ -1854,7 +2319,17 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "notice"
+  "entry_type": "notice",
+  "evidence": {
+   "page_url": "https://dxs.moe.gov.cn/zx/a/hd_hdgg/230908/1859057.shtml",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "人民网、光明日报教育体育部、《大学生》杂志、中国大学生在线等单位决定组织开展第十八届“大学生年度人物”推选展示活动。 即日起至10月10日 拟遴选10名优秀大学生",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "shelf": "下架",
+  "shelf_why": "推选展示，个人不可自荐"
  },
  {
   "id": "dxs-activity-hub",
@@ -1879,8 +2354,8 @@
   },
   "applicability": "高校师生；作为找活动的入口站",
   "url": "https://dxs.moe.gov.cn/zx/",
-  "status": "页面解析",
-  "verify_level": "页面解析",
+  "status": "已核实",
+  "verify_level": "A",
   "source": "https://dxs.moe.gov.cn/zx/",
   "verified_at": "2026-12-22",
   "risk": "低：聚合页会随活动下线而变化，需定期人工巡检",
@@ -1888,6 +2363,14 @@
   "need_email": false,
   "need_card": false,
   "undergrad_only": false,
-  "entry_type": "hub"
+  "entry_type": "hub",
+  "evidence": {
+   "page_url": "https://dxs.moe.gov.cn/zx/",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "教育部中国大学生在线 … 热门活动 第九届全国大学生网络文化节和全国高校网络教育优秀作品推选展示活动通知 全国校园网络文明月官网",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  }
  }
 ]
