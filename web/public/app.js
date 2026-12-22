@@ -235,12 +235,14 @@ function renderStatus() {
   // 链接三态：没检测完不显示「失效 0 条」
   // 已检测 = 有结论（ok/受限/失效）；网络错误单列「未判定」，不冒充覆盖率（P1-3）
   const undetermined = lc.undetermined || 0;
-  const linkLine =
-    lc.running && lc.checked < lc.unique_urls
-      ? `链接检测中 ${lc.checked}/${lc.unique_urls}`
-      : lc.checked < lc.unique_urls
-        ? `链接已检测 ${lc.checked}/${lc.unique_urls} · 未判定 ${undetermined} · 失效 —`
-        : `链接已检测 ${lc.checked}/${lc.unique_urls}（GET 复核）· 失联 ${lc.confirmed_dead} · 未判定 ${undetermined} · 覆盖率 ${lc.coverage_pct}%`;
+  const okPct = recon.link && typeof recon.link.ok_pct === 'number' ? recon.link.ok_pct : 0;
+  const covPct = lc.unique_urls ? Math.round((lc.checked / lc.unique_urls) * 100) : 0;
+  // 三个状态分开说：没探过 / 还在探 / 探完（探完也要把「已检测率」和「正常率」都写出来）
+  const linkLine = !lc.checked
+    ? `链接未检测 0/${lc.unique_urls} · 失联 —`
+    : lc.running && lc.checked < lc.unique_urls
+      ? `链接检测中 ${lc.checked}/${lc.unique_urls}（${covPct}%）· 正常 ${lc.ok}（${okPct}%）`
+      : `链接：已检测 ${lc.checked}/${lc.unique_urls}（${covPct}%）· 正常 ${lc.ok}/${lc.unique_urls}（${okPct}%，GET 复核）· 失联 ${lc.confirmed_dead} · 未判定 ${lc.unique_urls - lc.checked}`;
 
   el.dataStamp.innerHTML =
     `数据生成 ${gen.toLocaleString('zh-CN', { hour12: false })}（${ageMin} 分钟前）· ` +
@@ -262,8 +264,11 @@ function renderStatus() {
   const items = f.items;
   const allConclusive = lc.checked >= lc.unique_urls && !(lc.undetermined > 0);
   const deadShown = allConclusive ? lc.confirmed_dead : lc.checked >= lc.unique_urls ? `${lc.confirmed_dead}*` : '—';
-  const manualVerified = items.filter((i) => i.origin === 'manual' && /已核实|多源一致/.test(i.status || '')).length;
-  const apiVerified = items.filter((i) => i.origin === 'api').length;
+  // 核实状态四桶：直接读 recon，避免「部分核实」这类状态被漏数导致相加 ≠ 总数（P1-1）
+  const vb = recon.verify_buckets || {};
+  const manualVerified = vb.manual_verified || 0;
+  const manualPartial = vb.manual_partial || 0;
+  const machineVerified = vb.machine || 0;
 
   document.querySelector('[data-stat="total"]').textContent = String(items.length);
   document.querySelector('[data-stat="independent"]').textContent = `${recon.independent_benefits} 项独立权益`;
@@ -276,17 +281,19 @@ function renderStatus() {
   document.querySelector('[data-stat="dead"]').title = lc.undetermined
     ? `${lc.undetermined} 个链接探测时网络失败/超时（TLS、反爬），不算已检测也不算失效：${lc.error_urls ? lc.error_urls.join(' ') : ''}`
     : 'GET 复核后仍 404/410 才算失效';
-  const pendingVerify = items.filter((i) => i.origin === 'manual' && /待核实/.test(i.status || '')).length;
-  // 三项必须加总等于总数：人工已核实 + 待核实 + 接口/解析（origin=api/parsed 都算「机器可复核」）
-  const machineVerified = items.filter((i) => i.origin !== 'manual').length;
+  const pendingVerify = vb.manual_pending || 0;
+  const verifySum = manualVerified + manualPartial + pendingVerify + machineVerified;
   document.querySelector('[data-stat="verifiedNote"]').textContent =
-    `人工已核实 ${manualVerified} + 待核实 ${pendingVerify} + 接口/页面解析 ${machineVerified} = ${items.length} 条`;
+    `人工已核实 ${manualVerified} + 部分核实 ${manualPartial} + 待核实 ${pendingVerify} + 接口/页面解析 ${machineVerified} = ${verifySum} 条` +
+    (verifySum === items.length ? '' : `（⚠ 与总数 ${items.length} 不一致）`);
 
   el.footStats.textContent =
     `当前 ${items.length} 条 · 独立权益 ${recon.independent_benefits} 项（同组折叠 ${recon.collapsed} 条）· ` +
     `字段完整 ${recon.field_complete}/${recon.total} · 可照做 ${recon.executable} · 资格已解析 ${recon.eligibility_parsed}/${recon.total} · ` +
     `7 天内到期 ${recon.urgent} 条 · 已过期 ${recon.expired} 条 · 时区未标 ${recon.tz_unknown} 条 · ` +
-    `链接失效 ${deadShown} 条（未判定 ${undetermined}）· 入口待补 ${recon.hidden_entry} 条 · 合并去重 ${recon.merged} 条 · ${f.generated_at}`;
+    `链接失效 ${deadShown} 条（未判定 ${undetermined}）· 入口待补 ${recon.hidden_entry} 条 · ` +
+    `合并去重 ${recon.merged} 条（固定 ${recon.merged_intrinsic ?? recon.merged} + 随抓取 ${recon.merged_cross ?? 0}）· ` +
+    `字节已记录 ${(recon.evidence_bytes && recon.evidence_bytes.known) || 0}/${recon.total} · ${f.generated_at}`;
 
   document.querySelectorAll('[data-expired-toggle]').forEach((c) => {
     c.checked = state.showExpired;
@@ -422,13 +429,19 @@ function evidenceHtml(item) {
   const link = isHttp(ev.page_url)
     ? `<a href="${esc(ev.page_url)}" target="_blank" rel="noreferrer noopener">${esc(hostOf(ev.page_url))}</a>`
     : esc(ev.page_url);
+  const level = item.evidence_strength || '—';
+  const meta = [ev.http_status ? `HTTP ${ev.http_status}` : '', Number(ev.bytes) > 0 ? `${ev.bytes}B` : '字节未记录', ev.fetch_method || '']
+    .filter(Boolean)
+    .join(' · ');
   const head =
     ev.kind === 'manual'
-      ? `人工核实于 ${esc(ev.verified_at || item.verified_at || '未记录')} · 来源 ${link}`
-      : `${link}${ev.http_status ? ` · HTTP ${ev.http_status}` : ''}${ev.bytes ? ` · ${ev.bytes}B` : ''}`;
-  return `<p class="evidence">取证（${esc(item.evidence_strength || '—')} 级）：${head}<span>${esc(
-    String(ev.excerpt || '').slice(0, 80)
-  )}</span></p>`;
+      ? `人工核实于 ${esc(ev.verified_at || item.verified_at || '未记录')} · 来源 ${link}${meta ? ` · ${meta}` : ''}`
+      : `${link}${meta ? ` · ${meta}` : ''}`;
+  const excerpt = String(ev.excerpt || '').trim();
+  const body = excerpt
+    ? `<span>${esc(excerpt.slice(0, 80))}</span>`
+    : `<span class="evidence--none">原文未取到（SPA/反爬），仅确认来源页可达${level === 'B' ? '，按 B 级（无摘录）记录' : ''}</span>`;
+  return `<p class="evidence">取证（${esc(level)} 级${level === 'B' && !excerpt ? ' · 无摘录' : ''}）：${head}${body}</p>`;
 }
 
 function cardHtml(item, verdict) {

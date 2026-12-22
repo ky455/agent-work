@@ -152,6 +152,14 @@ function main() {
     const trae = items.find((i) => i.id === 'trae-contest');
     check('参赛主卡有原文摘录', !!(trae && trae.evidence && (trae.evidence.excerpt || '').length > 60), trae ? `excerpt ${(trae.evidence.excerpt || '').length} 字 / ${trae.status}` : 'missing');
 
+    // 26-28：核实四桶加总 / 合并拆分 / 覆盖率双口径
+    const vb = recon.verify_buckets || {};
+    const vbSum = (vb.manual_verified || 0) + (vb.manual_partial || 0) + (vb.manual_pending || 0) + (vb.machine || 0);
+    check('核实四桶相加 = 总数', vbSum === items.length, `${vb.manual_verified}+${vb.manual_partial}+${vb.manual_pending}+${vb.machine} = ${vbSum}`);
+    check('合并数拆分相加 = merged', (recon.merged_intrinsic || 0) + (recon.merged_cross || 0) === recon.merged, `${recon.merged_intrinsic} 固定 + ${recon.merged_cross} 随抓取 = ${recon.merged}`);
+    const okPct = lc.unique_urls ? Math.round((lc.ok / lc.unique_urls) * 1000) / 10 : 0;
+    check('ok_pct = 正常数/唯一链接', recon.link.ok_pct === okPct, `${recon.link.ok_pct}% vs ${okPct}%（正常 ${lc.ok}/${lc.unique_urls}）`);
+
     const failed = checks.filter((c) => !c.ok);
     console.log('\n===== 对账自查 =====');
     for (const c of checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name}  —— ${c.detail}`);

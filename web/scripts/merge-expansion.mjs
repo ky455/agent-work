@@ -390,6 +390,9 @@ function main() {
     }
     report.pool_size = pool.length;
     report.pool_sources = [...new Set(pool.map((x) => x.label))];
+    report.by_batch = {};
+    const batch = (label) => (report.by_batch[label] = report.by_batch[label] || { pool: 0, accepted: 0, rejected: 0, dup: 0 });
+    for (const { label } of pool) batch(label).pool += 1;
 
     const acceptedItems = [];
     for (const { label, it } of pool) {
@@ -404,11 +407,13 @@ function main() {
       if (!hasUsage) fails.push('usage/use_case');
       if (fails.length) {
         report.new_rejected += 1;
+        batch(label).rejected += 1;
         report.rejected.push({ id: it.id, source: label, reason: `缺字段 ${fails.join('/')}` });
         continue;
       }
       if (!isHttp(it.url) || !isHttp(it.source)) {
         report.new_rejected += 1;
+        batch(label).rejected += 1;
         report.rejected.push({ id: it.id, source: label, reason: `url/source 不是官方 http(s)：${it.url}` });
         continue;
       }
@@ -429,6 +434,7 @@ function main() {
         const target = byId.get(crossAlias).it;
         absorb(target, it);
         report.duplicates_merged.push({ new_id: it.id, merged_into: crossAlias, source: label, reason: '跨批同一权益（显式别名），合并字段与证据' });
+        batch(label).dup += 1;
         continue;
       }
 
@@ -438,6 +444,7 @@ function main() {
         const target = byId.get(alias).it;
         absorb(target, it);
         report.duplicates_merged.push({ new_id: it.id, merged_into: alias, source: label, reason: '同一权益（不同 id/链接），保留已有条目并补新证据' });
+        batch(label).dup += 1;
         continue;
       }
 
@@ -478,6 +485,7 @@ function main() {
       }
 
       const adapted = adaptNew(it);
+      batch(label).accepted += 1;
       byId.set(adapted.id, { it: adapted, file: 'curated-expansion.json' });
       byNameUrl.set(`${normName(adapted.name)}|${normUrl(adapted.url)}|${adapted.cat}`, { it: adapted, file: 'curated-expansion.json' });
       acceptedItems.push(adapted);
@@ -507,6 +515,15 @@ function main() {
   }
   if (report.shelf_changes.length) console.log(`下架/并入标记 ${report.shelf_changes.length} 条`);
 
+  if (!CHECK_ONLY) {
+    const snapDir = path.join(ROOT, 'snapshot');
+    fs.mkdirSync(snapDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(snapDir, 'input-merge.json'),
+      `${JSON.stringify({ generated_at: report.generated_at, dir: report.dir, dir2: DIR2, pool_size: report.pool_size, new_accepted: report.new_accepted, new_rejected: report.new_rejected, duplicates_merged: report.duplicates_merged, by_batch: report.by_batch, rejected: report.rejected }, null, 1)}\n`
+    );
+    console.log('[merge] 输入合并摘要：snapshot/input-merge.json');
+  }
   if (REPORT && !CHECK_ONLY) {
     fs.mkdirSync(path.dirname(REPORT), { recursive: true });
     fs.writeFileSync(REPORT, `${JSON.stringify(report, null, 1)}\n`);

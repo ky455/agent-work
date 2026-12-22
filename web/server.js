@@ -1270,7 +1270,13 @@ function buildWhy(item) {
   if (item.entry_type === 'hub') parts.push('这是活动总入口，具体活动在页内');
   if (!item.date_known) parts.push('官网未公布具体日期，不进「7 天内截止」');
   if (item.deadline_tz === 'unknown' && item.deadline) parts.push('官方未标时区，截止日以赛事页为准');
-  if (item.evidence_strength === 'B') parts.push('人工核实：来源页 + 条件原文摘录');
+  if (item.evidence_strength === 'B') {
+    parts.push(
+      item.evidence && String(item.evidence.excerpt || '').trim()
+        ? 'B 级证据：来源页可达 + 原文摘录'
+        : 'B 级证据：仅确认来源页可达，正文未取到（SPA/反爬），不是逐字原文'
+    );
+  }
   return parts.join('；');
 }
 
@@ -1408,6 +1414,24 @@ function loadSnapshot() {
     }
   }
   snapshotCache = null;
+  return null;
+}
+
+let inputMergeCache;
+/** 输入侧合并摘要（由 merge-expansion.mjs 写进 snapshot/），用于回答「27 条怎么变成 21 条」 */
+function loadInputMerge() {
+  if (inputMergeCache !== undefined) return inputMergeCache;
+  for (const dir of SNAPSHOT_DIRS) {
+    const f = path.join(dir, 'input-merge.json');
+    if (!fs.existsSync(f)) continue;
+    try {
+      inputMergeCache = JSON.parse(fs.readFileSync(f, 'utf8'));
+      return inputMergeCache;
+    } catch (err) {
+      console.log(`[merge-input] ${f} 解析失败：${err.message}`);
+    }
+  }
+  inputMergeCache = null;
   return null;
 }
 
@@ -2008,14 +2032,53 @@ function serialize(feedData, cacheHit) {
   const byEntryType = {};
   for (const it of items) byEntryType[it.entry_type] = (byEntryType[it.entry_type] || 0) + 1;
 
+  // 核实状态四桶：手动三条按 status 原文分桶 + 机器一条，四者相加必须等于总数
+  const verifyBuckets = { manual_verified: 0, manual_partial: 0, manual_pending: 0, machine: 0 };
+  for (const i of items) {
+    if (i.origin !== 'manual') {
+      verifyBuckets.machine += 1;
+      continue;
+    }
+    if (/部分核实/.test(i.status || '')) verifyBuckets.manual_partial += 1;
+    else if (/已核实|多源一致/.test(i.status || '')) verifyBuckets.manual_verified += 1;
+    else verifyBuckets.manual_pending += 1;
+  }
+  const verifySum = verifyBuckets.manual_verified + verifyBuckets.manual_partial + verifyBuckets.manual_pending + verifyBuckets.machine;
+
+  const mergedAll = feedData.mergeReport.merged || [];
+  const mergedCross = mergedAll.filter((m) => m.origin === 'auto').length;
+  const mergedIntrinsic = mergedAll.length - mergedCross;
+  const bytesKnown = items.filter((i) => i.evidence && Number(i.evidence.bytes) > 0).length;
+  const excerptMissing = items.filter((i) => !(i.evidence && String(i.evidence.excerpt || '').trim())).length;
+
   const recon = {
     generated_at: new Date(feedData.builtAtMs).toISOString(),
     total: items.length,
     listed: listed.length,
     hidden_entry: items.length - listed.length,
     raw_total: feedData.mergeReport.raw_total,
-    merged: (feedData.mergeReport.merged || []).length,
+    merged: mergedAll.length,
     identity: feedData.mergeReport.identity,
+    merged_intrinsic: mergedIntrinsic,
+    merged_cross: mergedCross,
+    merged_note: `固定合并 ${mergedIntrinsic} 条（数据级：同链接/同权益/聚合入口/证据闸）+ 随抓取合并 ${mergedCross} 条（自动源并入人工核实版，源抓不到时为 0，故合并数会在 ${mergedIntrinsic}~${mergedIntrinsic + mergedCross} 之间变化）`,
+    merge_input: (() => {
+      const im = loadInputMerge();
+      if (!im) return null;
+      return {
+        generated_at: im.generated_at,
+        pool_size: im.pool_size,
+        accepted: im.new_accepted,
+        rejected: im.new_rejected,
+        duplicates: (im.duplicates_merged || []).length,
+        by_batch: im.by_batch || {},
+        note: '输入侧：池 − 同批/同权益去重 = 入库候选；入库候选再经证据闸（C 级）与卡片硬门槛后才进入总数',
+      };
+    })(),
+    verify_buckets: verifyBuckets,
+    verify_sum: verifySum,
+    evidence_bytes: { known: bytesKnown, total: items.length, note: 'bytes = 抓取时响应体字节数，仅自动抓取/人工补抓记录；0 表示未记录，不代表页面为空' },
+    evidence_excerpt_missing: excerptMissing,
     independent_benefits: independentBenefits,
     group_dup: groupDup,
     collapsed,
@@ -2041,6 +2104,9 @@ function serialize(feedData, cacheHit) {
       blocked: link.blocked,
       ok: link.ok,
       coverage_pct: link.coverage_pct,
+      // 两个口径分开：coverage = 已检测/唯一；ok_pct = 正常/唯一
+      ok_pct: link.unique ? Math.round((link.ok / link.unique) * 1000) / 10 : 0,
+      coverage_note: `已检测 ${link.checked}/${link.unique}（${link.coverage_pct}%）· 正常 ${link.ok}/${link.unique}（${link.unique ? Math.round((link.ok / link.unique) * 1000) / 10 : 0}%）· 未判定 ${link.unique - link.checked}`,
       running: link.running,
       fresh_at: link.fresh_at,
     },
@@ -2049,7 +2115,9 @@ function serialize(feedData, cacheHit) {
       field_complete: 'gain/usage/howto 三个字段非空（原「三要素齐全」，改名「字段完整」）',
       executable: 'howto 非模板 + 入口类型为 claim/apply + 资格已解析 + 证据 A/B 级',
       eligibility_parsed: 'conditions 不含占位句且未被标为资格未解析',
-      evidence_evaluable: 'evidence_strength ∈ {A,B}：A=来源页+状态码+摘录，B=来源页+摘录（人工核实）',
+      evidence_evaluable: 'evidence_strength ∈ {A,B}：A=来源页可达+状态码+原文摘录；B=来源页可达+状态码，但正文未取到摘录（SPA/反爬）或仅有条件原文摘录',
+      evidence_bytes: 'bytes 记录的是抓取时的响应体字节数；只有自动抓取或人工补抓过的条目才有，0 = 未记录（不代表页面为空）',
+      link_coverage: 'coverage_pct = 已检测/唯一 URL；ok_pct = 链接正常/唯一 URL；error 计入「未判定」而不是「失效」',
       link_dead: 'dead 只统计 GET 复核后仍 404/410 的链接',
     },
   };

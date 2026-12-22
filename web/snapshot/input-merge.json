@@ -1,0 +1,49 @@
+{
+ "generated_at": "2026-12-22T12:14:40.330Z",
+ "dir": "/workspace/agent-work-y8vwslz4/data",
+ "dir2": "/home/trae/campus-radar/expansion2",
+ "pool_size": 78,
+ "new_accepted": 75,
+ "new_rejected": 0,
+ "duplicates_merged": [
+  {
+   "new_id": "cf-workers-ai-free",
+   "merged_into": "cloudflare-workers-ai",
+   "source": "items.json",
+   "reason": "同一权益（不同 id/链接），保留已有条目并补新证据"
+  },
+  {
+   "new_id": "fin-cdb-syd-loan",
+   "merged_into": "cdb-syd-student-loan",
+   "source": "life.json",
+   "reason": "跨批同一权益（显式别名），合并字段与证据"
+  },
+  {
+   "new_id": "campus-ncss",
+   "merged_into": "ncss-24365",
+   "source": "life.json",
+   "reason": "跨批同一权益（显式别名），合并字段与证据"
+  }
+ ],
+ "by_batch": {
+  "items.json": {
+   "pool": 31,
+   "accepted": 30,
+   "rejected": 0,
+   "dup": 1
+  },
+  "academic.json": {
+   "pool": 20,
+   "accepted": 20,
+   "rejected": 0,
+   "dup": 0
+  },
+  "life.json": {
+   "pool": 27,
+   "accepted": 25,
+   "rejected": 0,
+   "dup": 2
+  }
+ },
+ "rejected": []
+}

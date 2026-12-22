@@ -502,6 +502,8 @@ body.drawer-open { overflow: hidden; }
 .badge-recheck { padding: 2px 8px; border-radius: 999px; background: #fff7e6; color: #a15c00; font-size: 11.5px; font-weight: 700; }
 .badge-blocked { padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #3f3fb0; font-size: 11.5px; font-weight: 700; }
 .badge-stale { padding: 2px 8px; border-radius: 999px; background: #f1f5fb; color: #5b6b85; font-size: 11.5px; font-weight: 700; }
+.evidence--none { color: #8a5a00; background: #fff8ec; padding: 0 4px; border-radius: 4px; }
+.evidence { overflow-wrap: anywhere; }
 .card--unknown { border-color: #e6e2fb; background: linear-gradient(180deg, #fbfaff 0%, #fff 40%); }
 .card--stale { box-shadow: none; }
 .blockers--unknown { background: #f7f5ff; border-color: #e3ddfb; color: #4b3fa8; }
