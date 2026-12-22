@@ -3,7 +3,7 @@
   "id": "trae-contest",
   "name": "TRAE AI 全国大学生创造力大赛",
   "vendor": "字节跳动 TRAE",
-  "cat": "校园活动",
+  "cat": "比赛",
   "value": "现金奖合计13.9万元，优秀奖300名各200元京东卡",
   "expires": "报名及作品提交至2026-12-25（官方未公布截止时刻）",
   "deadline": "2026-12-25",
@@ -17,7 +17,8 @@
   "notes": "扫码入官方飞书群即报名成功，社区发帖提交作品",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "apply"
  },
  {
   "id": "google-ai-student",
@@ -143,7 +144,7 @@
   "id": "sanchuang",
   "name": "第十七届全国大学生电子商务“三创赛”",
   "vendor": "全国大学生电子商务挑战赛组委会",
-  "cat": "校园活动",
+  "cat": "比赛",
   "value": "校赛—省赛—全国赛晋级，学科竞赛获奖",
   "expires": "全国大赛报名截止2027-01-20（校赛时间以本校通知为准）",
   "deadline": "2027-01-20",
@@ -157,13 +158,14 @@
   "notes": "先看本校校赛通知再报名",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "apply"
  },
  {
   "id": "career-plan",
   "name": "第四届全国大学生职业规划大赛",
   "vendor": "教育部",
-  "cat": "校园活动",
+  "cat": "比赛",
   "value": "成长/就业赛道，校赛省赛晋级全国总决赛",
   "expires": "报名2026-10至2027-01，截止不晚于2027-01-31（以本校安排为准）",
   "deadline": "2027-01-31",
@@ -177,7 +179,8 @@
   "notes": "报名截止由各高校决定，先问辅导员/就业中心",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "apply"
  },
  {
   "id": "zhipu-bigmodel-new",

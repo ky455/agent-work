@@ -19,11 +19,12 @@
         你可以只按标签自己挑，也可以填一次画像让雷达替你筛——不符合的不会消失，会告诉你卡在哪一条。
       </p>
       <div class="stats">
-        <div class="stat"><strong data-stat="total">—</strong><span>收录条数</span></div>
+        <div class="stat"><strong data-stat="total">—</strong><span data-stat="independent">—</span></div>
         <div class="stat stat--warn"><strong data-stat="urgent">—</strong><span>7 天内截止</span></div>
-        <div class="stat stat--ok"><strong data-stat="verified">—</strong><span>有来源核实</span></div>
+        <div class="stat stat--ok"><strong data-stat="eligibility">—</strong><span>资格已解析</span></div>
         <div class="stat stat--bad"><strong data-stat="dead">—</strong><span>链接失效</span></div>
       </div>
+      <p class="stats-note" data-stat="verifiedNote">—</p>
     </div>
     <div class="radar" aria-hidden="true">
       <div class="radar-face">
@@ -119,8 +120,23 @@
     </div>
   </section>
 
-  <section class="filters" aria-label="筛选">
+  <div class="filter-bar">
+    <button class="filter-open" id="openFilters" type="button" aria-expanded="false" aria-controls="filtersPanel">
+      筛选<span id="filterCount"></span>
+    </button>
+    <label class="switch switch--bar"><input type="checkbox" id="showExpiredTop" data-expired-toggle /><span>显示已过期</span></label>
+  </div>
+
+  <section class="filters" id="filtersPanel" aria-label="筛选">
+    <div class="drawer-head">
+      <strong>筛选条件</strong>
+      <button class="linkbtn" id="closeFilters" type="button">完成</button>
+    </div>
     <div class="chips" id="catChips" role="group" aria-label="按类别筛选"></div>
+    <div class="chips subcat-row" id="subcatRow" hidden aria-label="按二级分类筛选">
+      <span class="subcat-label">学生福利二级</span>
+      <div class="chips" id="subcatChips"></div>
+    </div>
     <div class="tag-filters" id="tagFilters" aria-label="按条件标签筛选"></div>
     <div class="filters-foot">
       <div class="search" role="search">
@@ -134,11 +150,13 @@
         </button>
       </div>
       <div class="filters-toggles">
-        <label class="switch"><input type="checkbox" id="showExpired" /><span>显示已过期</span></label>
+        <label class="switch switch--panel"><input type="checkbox" id="showExpired" data-expired-toggle /><span>显示已过期</span></label>
+        <label class="switch"><input type="checkbox" id="showHidden" /><span>显示入口待补</span></label>
         <button class="linkbtn" id="clearFilters" type="button">清空筛选</button>
       </div>
     </div>
   </section>
+  <div class="drawer-mask" id="drawerMask" hidden></div>
 
   <div class="list-head">
     <p id="resultMeta" role="status"></p>

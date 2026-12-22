@@ -467,6 +467,51 @@ h1 {
 }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------------- 筛选条 / 抽屉 ---------------- */
+
+.filter-bar { display: none; }
+
+.drawer-head { display: none; }
+.drawer-mask {
+  position: fixed; inset: 0; z-index: 55;
+  background: rgba(16, 24, 40, .38);
+  backdrop-filter: blur(2px);
+}
+body.drawer-open { overflow: hidden; }
+
+/* ---------------- 二级分类 / 更多标签 ---------------- */
+
+.subcat-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.subcat-label { flex: 0 0 auto; color: #8a97ad; font-size: 11.5px; font-weight: 700; }
+.chip--sub { padding: 5px 11px; font-size: 12px; background: #eef2ff; color: #3f3fb0; }
+.chip--sub.is-active { background: linear-gradient(135deg, #6366f1, #38bdf8); color: #fff; }
+
+.tag-list--clipped {
+  position: relative;
+}
+.tag-list--clipped::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 26px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95));
+  pointer-events: none;
+}
+.tagbtn--more { border-style: dashed; color: #4755a8; background: #fff; }
+
+/* ---------------- 卡片补充状态 ---------------- */
+
+.stats-note { margin: 6px 2px 0; color: #6b7a93; font-size: 12px; }
+.badge-recheck { padding: 2px 8px; border-radius: 999px; background: #fff7e6; color: #a15c00; font-size: 11.5px; font-weight: 700; }
+.badge-blocked { padding: 2px 8px; border-radius: 999px; background: #eef2ff; color: #3f3fb0; font-size: 11.5px; font-weight: 700; }
+.badge-stale { padding: 2px 8px; border-radius: 999px; background: #f1f5fb; color: #5b6b85; font-size: 11.5px; font-weight: 700; }
+.card--unknown { border-color: #e6e2fb; background: linear-gradient(180deg, #fbfaff 0%, #fff 40%); }
+.card--stale { box-shadow: none; }
+.blockers--unknown { background: #f7f5ff; border-color: #e3ddfb; color: #4b3fa8; }
+.grade-note { margin: 0; color: #6b7a93; font-size: 12px; }
+.elig-note { margin: 0; padding: 8px 10px; border: 1px dashed #e3ddfb; border-radius: 10px; background: #faf9ff; color: #4b3fa8; font-size: 12px; }
+.elig-note b { margin-right: 6px; }
+.hub-note { margin: 0; padding: 8px 10px; border: 1px dashed #ffe0b8; border-radius: 10px; background: #fffaf2; color: #8a5a00; font-size: 12px; }
+
+.group-card { border-style: dashed; background: linear-gradient(180deg, #f8fbff 0%, #fff 50%); }
+
 /* ---------------- 响应式 ---------------- */
 
 @media (max-width: 900px) {
@@ -476,7 +521,38 @@ h1 {
 }
 
 @media (max-width: 760px) {
-  .filters { top: 6px; padding: 10px; }
+  /* 375px：筛选不再常驻吃首屏，改成底部抽屉 + 44px 顶条 */
+  .filter-bar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 10px; padding: 6px 10px; height: 44px;
+    border: 1px solid rgba(219, 227, 241, .92); border-radius: 12px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 8px 22px -18px rgba(37, 58, 110, .55);
+    backdrop-filter: saturate(160%) blur(10px);
+  }
+  .filter-open {
+    padding: 7px 14px; border: 1px solid #dbe4f5; border-radius: 10px;
+    background: #f5f8ff; color: #1e2a78; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .filter-open.is-active { background: #eef2ff; border-color: #b9c6f5; color: #322fd0; }
+  .switch--bar { font-size: 12.5px; }
+
+  .filters {
+    position: fixed; inset: auto 0 0 0; z-index: 60;
+    max-height: 84vh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 14px 14px 20px; border-radius: 18px 18px 0 0;
+    border: 0; box-shadow: 0 -18px 44px -24px rgba(20, 34, 71, .5);
+    background: #fff;
+    transform: translateY(101%); transition: transform .26s cubic-bezier(.2, .8, .2, 1);
+  }
+  .filters.is-open { transform: translateY(0); }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #e9eef7;
+    color: #46536b; font-size: 13px;
+  }
+  .switch--panel { display: none; }
   .search { flex: 1 1 100%; max-width: none; }
   .tag-group { flex-direction: column; gap: 3px; }
   .tag-group-name { width: auto; padding-top: 0; }
@@ -485,6 +561,7 @@ h1 {
   .tagbtn { flex: 0 0 auto; }
   .viewtabs { flex-direction: column; }
   .statusbar { align-items: flex-start; }
+  .stats-note { font-size: 11.5px; }
 }
 
 @media (max-width: 640px) {

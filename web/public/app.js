@@ -15,9 +15,14 @@ const state = {
   feed: null,
   view: 'tag',
   cats: new Set(),
+  subcats: new Set(),
   tags: new Set(),
   q: '',
   showExpired: false,
+  showHidden: false,
+  expanded: new Set(),
+  moreGroups: new Set(),
+  drawerOpen: false,
   profile: { degree: '', grade: '', email: '', card: '', region: '', cats: [] },
   dim: true,
   hide: false,
@@ -33,11 +38,19 @@ const el = {
   pCats: document.getElementById('pCats'),
   profileSummary: document.getElementById('profileSummary'),
   catChips: document.getElementById('catChips'),
+  subcatRow: document.getElementById('subcatRow'),
+  subcatChips: document.getElementById('subcatChips'),
   tagFilters: document.getElementById('tagFilters'),
   searchInput: document.getElementById('searchInput'),
   clearSearch: document.getElementById('clearSearch'),
   showExpired: document.getElementById('showExpired'),
+  showHidden: document.getElementById('showHidden'),
   clearFilters: document.getElementById('clearFilters'),
+  openFilters: document.getElementById('openFilters'),
+  closeFilters: document.getElementById('closeFilters'),
+  filterCount: document.getElementById('filterCount'),
+  filtersPanel: document.getElementById('filtersPanel'),
+  drawerMask: document.getElementById('drawerMask'),
   resultMeta: document.getElementById('resultMeta'),
   grid: document.getElementById('cardGrid'),
   empty: document.getElementById('emptyState'),
@@ -64,6 +77,10 @@ function hostOf(url) {
   }
 }
 
+function isHttp(url) {
+  return /^https?:\/\//i.test(String(url || ''));
+}
+
 let toastTimer = null;
 function toast(msg) {
   el.toast.textContent = msg;
@@ -72,18 +89,61 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.toast.classList.remove('is-show'), 2600);
 }
 
-/** 截止时间按本地时钟实时计算：<0 过期；<=7 即将到期 */
+/**
+ * 截止时间：日历年差（不是毫秒除法）。
+ * 0 = 今天截止；-1 = 昨天已过期。原实现在截止后 24 小时内会算出 -0，
+ * 而 -0 < 0 为 false → 既不过期又显示「今天截止」，这里彻底改掉。
+ */
+function dayDiffCN(deadline) {
+  const m = String(deadline || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  const a = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const b = Date.UTC(get('year'), get('month') - 1, get('day'));
+  const d = Math.round((a - b) / 86400000);
+  return d === 0 ? 0 : d;
+}
+
 function deadlineInfo(item) {
   if (!item.deadline) {
-    return { days: null, kind: item.deadline_state === 'undecided' ? 'undecided' : 'standing', label: item.deadline_state === 'undecided' ? '时间未定' : '常设' };
+    return {
+      days: null,
+      kind: item.deadline_state === 'undecided' ? 'undecided' : 'standing',
+      label: item.deadline_state === 'undecided' ? '时间未定' : '常设',
+    };
   }
-  const end = Date.parse(`${item.deadline}T23:59:59+08:00`);
-  if (Number.isNaN(end)) return { days: null, kind: 'undecided', label: '时间未定' };
-  const days = Math.ceil((end - Date.now()) / 86400000);
+  if (item.deadline_tz === 'unknown') {
+    return { days: null, kind: 'tz_unknown', label: '时区未标' };
+  }
+  const days = dayDiffCN(item.deadline);
+  if (days === null) return { days: null, kind: 'undecided', label: '时间未定' };
   if (days < 0) return { days, kind: 'expired', label: `已过期 ${Math.abs(days)} 天` };
   if (days === 0) return { days, kind: 'urgent', label: '今天截止' };
   if (days <= 7) return { days, kind: 'urgent', label: `剩 ${days} 天` };
   return { days, kind: 'active', label: `剩 ${days} 天` };
+}
+
+/** 链接三态：未检测 → —；快照里的 dead → 复核中；GET 复核后才是「失效」 */
+function linkInfo(item) {
+  const ls = item.link_status || {};
+  if (!ls.checked_at) return { kind: 'unchecked', label: '—', title: '尚未检测' };
+  if (ls.state === 'dead' && (ls.needs_reverify || ls.from_snapshot))
+    return { kind: 'recheck', label: '复核中', title: '上次检测疑为失效，正在用 GET 复核，未确认前不算失效' };
+  if (ls.state === 'dead')
+    return {
+      kind: 'dead',
+      label: `链接失效 ${ls.http_status || ''}`.trim(),
+      title: `GET 复核 ${ls.checked_at} 返回 ${ls.http_status}`,
+    };
+  if (ls.state === 'blocked') return { kind: 'blocked', label: '访问受限', title: `返回 ${ls.http_status}（403/429 等，不等于失效）` };
+  if (ls.state === 'error') return { kind: 'error', label: '检测失败', title: '网络错误，未判死' };
+  return { kind: 'ok', label: '链接正常', title: `${ls.method || 'GET'} ${ls.http_status} · ${ls.checked_at}` };
 }
 
 function tagLabels(item, groups) {
@@ -96,22 +156,47 @@ function hasTag(item, key) {
 
 /* ------------------------------------------------------------ 画像匹配 */
 
-function blockersFor(item, p) {
-  const out = [];
+/**
+ * 三态判定：符合 / 不符合 / 未能判定。
+ * 「原文没写」不等于「符合」——未解析一律进未知桶，不给用户假承诺。
+ */
+function profileVerdict(item, p) {
+  const blocks = [];
+  const unknowns = [];
   const notInSchool = p.degree === '非在校' || p.grade === '已毕业';
 
-  if (p.degree === '专科' && item.undergrad_only === true) out.push('该条目标注仅本科及以上可报，你是专科');
-  if (notInSchool && item.need_student === true) out.push('该条目需要在校学生身份');
-  if (p.email === '无' && item.need_email === true) out.push('需要学校邮箱，你目前没有');
-  if (p.card === '无' && item.need_card === true) out.push('需要信用卡／外币卡，你目前没有');
-  if (p.region === '中国大陆' && hasTag(item, 'region-not-cn')) out.push('该条目在中国大陆不适用');
-  if (p.cats.length && !p.cats.includes(item.cat)) out.push(`类别不在你勾选的「${p.cats.join(' / ')}」内`);
+  if (notInSchool && item.need_student === true) blocks.push('该条目需要在校学生身份');
+  if (p.degree === '专科' && hasTag(item, 'bachelor-plus')) blocks.push('原文注明仅本科及以上');
+  if (p.degree === '专科' && hasTag(item, 'degree-partial'))
+    unknowns.push('原文只列本科/硕士/博士，未提专科，需自行确认');
+  if (p.email === '无' && item.need_email === true) blocks.push('需要学校邮箱，你目前没有');
+  if (p.card === '无' && item.need_card === true) blocks.push('需要信用卡／外币卡，你目前没有');
 
-  return out;
+  // 地区矩阵：region-cn 只给大陆；region-hmt/overseas 大陆不适用；global 不拦
+  const scope = item.region_scope || 'unknown';
+  if (p.region === '中国大陆' && (scope === 'hmt' || scope === 'overseas' || scope === 'not-cn'))
+    blocks.push(scope === 'hmt' ? '该条目仅港澳台适用' : '该条目在中国大陆不适用');
+  if (p.region === '港澳台' && scope === 'cn') blocks.push('该条目标注中国大陆专用');
+  if (p.region === '港澳台' && scope === 'overseas') blocks.push('该条目仅海外（非港澳台）适用');
+  if (p.region === '海外' && scope === 'cn') blocks.push('该条目标注中国大陆专用');
+  if (p.region === '海外' && scope === 'hmt') blocks.push('该条目仅港澳台适用');
+
+  if (p.cats.length && !p.cats.includes(item.cat)) blocks.push(`类别不在你勾选的「${p.cats.join(' / ')}」内`);
+
+  if (!blocks.length && item.eligibility_state === 'unparsed')
+    unknowns.push('官方原文未给出可判定资格（机器未解析），需到官方页确认');
+
+  return { blocks, unknowns, verdict: blocks.length ? 'no' : unknowns.length ? 'unknown' : 'yes' };
 }
 
 function profileIsEmpty(p) {
   return !p.degree && !p.grade && !p.email && !p.card && !p.region && p.cats.length === 0;
+}
+
+function gradeNote(item, p) {
+  if (!p.grade) return '';
+  if (item.grad_after) return `毕业时间限制：不早于 ${item.grad_after}（原文）`;
+  return '该条未限年级（数据里没有年级字段，不做推断）';
 }
 
 /* ------------------------------------------------------------ 渲染：状态 */
@@ -119,54 +204,73 @@ function profileIsEmpty(p) {
 function renderStatus() {
   const f = state.feed;
   if (!f) return;
+  const recon = f.recon || {};
+  const lc = f.link_check || {};
 
   el.sourceChips.innerHTML = f.sources
     .map((s) => {
-      const cls = s.status === 'failed' ? 'source-chip is-failed' : 'source-chip';
+      const cls =
+        s.status === 'failed' ? 'source-chip is-failed' : s.status === 'stale' ? 'source-chip is-stale' : 'source-chip';
       const title = s.status === 'failed' ? `抓取失败：${esc(s.error)}` : esc(s.note || '');
-      const txt = s.status === 'failed' ? '抓取失败' : `${s.count} 条`;
+      const txt = s.status === 'failed' ? '抓取失败' : s.status === 'stale' ? `${s.count} 条（未更新）` : `${s.count} 条`;
       return `<span class="${cls}" title="${title}"><i></i>${esc(s.name)}<small>${txt}</small></span>`;
     })
     .join('');
 
   const okSources = f.sources.filter((s) => s.status === 'ok').length;
+  const staleSources = f.sources.filter((s) => s.status === 'stale');
   const gen = new Date(f.generated_at);
   const ageMin = Math.max(0, Math.round((Date.now() - gen.getTime()) / 60000));
-  const mr = f.merge_report || {};
-  const lc = f.link_check || {};
   const auditIssues = (f.audit && f.audit.issues) || [];
-  const sharedTip = (lc.shared_detail || [])
-    .map((s) => `${s.ids.length} 条共用：${s.url}`)
-    .join('\n');
+  const sharedTip = (lc.shared_detail || []).map((s) => `${s.ids.length} 条共用：${s.url}`).join('\n');
+
+  // 链接三态：没检测完不显示「失效 0 条」
+  const linkLine =
+    lc.running && lc.checked < lc.unique_urls
+      ? `链接检测中 ${lc.checked}/${lc.unique_urls}`
+      : lc.checked < lc.unique_urls
+        ? `链接未检测 ${lc.checked}/${lc.unique_urls} · 失效 —`
+        : `链接已检测 ${lc.checked}/${lc.unique_urls}（GET 复核）· 失联 ${lc.confirmed_dead} · 复核中 ${lc.pending_reverify}`;
+
   el.dataStamp.innerHTML =
     `数据生成 ${gen.toLocaleString('zh-CN', { hour12: false })}（${ageMin} 分钟前）· ` +
-    `${okSources}/${f.sources.length} 个来源正常 · 缓存 TTL ${Math.round(f.cache.ttl_seconds / 60)} 分钟` +
-    `<br /><span class="recon" title="${esc(sharedTip || '没有共用链接')}">对账：${esc(mr.identity || '—')}；链接检查覆盖 ${lc.checked}/${lc.unique_urls} 个唯一链接` +
-    `（${lc.shared_items} 条与其他条目共用同一领取页）${lc.unverified ? `，${lc.unverified} 个待查` : ''}` +
-    `${auditIssues.length ? ` · <span class="recon-warn">标签回扫发现 ${auditIssues.length} 处矛盾</span>` : ' · 标签回扫 0 处矛盾'}</span>`;
+    `${okSources}/${f.sources.length} 个来源正常${staleSources.length ? ` · ${staleSources.length} 个用快照` : ''} · 缓存 TTL ${Math.round(f.cache.ttl_seconds / 60)} 分钟` +
+    (f.from_snapshot ? ' · <span class="recon-warn">首屏来自打包快照，正在刷新</span>' : '') +
+    `<br /><span class="recon" title="${esc(sharedTip || '没有共用链接')}">对账：${esc(recon.identity || '—')}；` +
+    `独立权益 ${recon.independent_benefits} 项（同组折叠 ${recon.collapsed} 条，其中同领取动作扣 ${recon.group_dup} 条）；${linkLine}` +
+    `${auditIssues.length ? ` · <span class="recon-warn">标签回扫 ${auditIssues.length} 处矛盾</span>` : ' · 标签回扫 0 处矛盾'}</span>`;
 
+  el.staleBanner.hidden = !(f.stale || staleSources.length);
   if (f.stale) {
-    el.staleBanner.hidden = false;
     el.staleBanner.textContent = `⚠ 数据可能未更新：${f.stale_reason}`;
-  } else {
-    el.staleBanner.hidden = true;
+  } else if (staleSources.length) {
+    el.staleBanner.textContent = `⚠ 部分来源抓取失败，已回落上次成功快照并标注「未更新」：${staleSources
+      .map((s) => s.name)
+      .join('、')}`;
   }
 
   const items = f.items;
-  const urgent = items.filter((i) => deadlineInfo(i).kind === 'urgent').length;
-  const dead = items.filter((i) => i.link_status && i.link_status.state === 'dead').length;
-  const verified = items.filter(
-    (i) => i.origin === 'api' || (i.origin === 'manual' && /已核实|多源一致/.test(i.status || ''))
-  ).length;
+  const deadShown = lc.checked >= lc.unique_urls ? lc.confirmed_dead : '—';
+  const manualVerified = items.filter((i) => i.origin === 'manual' && /已核实|多源一致/.test(i.status || '')).length;
+  const apiVerified = items.filter((i) => i.origin === 'api').length;
+
   document.querySelector('[data-stat="total"]').textContent = String(items.length);
-  document.querySelector('[data-stat="urgent"]').textContent = String(urgent);
-  document.querySelector('[data-stat="verified"]').textContent = String(verified);
-  document.querySelector('[data-stat="dead"]').textContent = String(dead);
+  document.querySelector('[data-stat="independent"]').textContent = `${recon.independent_benefits} 项独立权益`;
+  document.querySelector('[data-stat="urgent"]').textContent = String(recon.urgent);
+  document.querySelector('[data-stat="eligibility"]').textContent = String(recon.eligibility_parsed);
+  document.querySelector('[data-stat="dead"]').textContent = String(deadShown);
+  document.querySelector('[data-stat="verifiedNote"]').textContent = `人工核实 ${manualVerified} · 官方接口 ${apiVerified}`;
 
   el.footStats.textContent =
-    `当前 ${items.length} 条 · 三要素齐全 ${items.length - (f.stats.missing_detail || 0)}/${items.length} · ` +
-    `7 天内到期 ${f.stats.urgent} 条 · 已过期 ${f.stats.expired} 条 · 链接失效 ${f.stats.dead_links} 条 · ` +
-    `合并去重 ${(mr.merged || []).length} 条 · 最近抓取 ${f.generated_at}`;
+    `当前 ${items.length} 条 · 独立权益 ${recon.independent_benefits} 项（同组折叠 ${recon.collapsed} 条）· ` +
+    `字段完整 ${recon.field_complete}/${recon.total} · 可照做 ${recon.executable} · 资格已解析 ${recon.eligibility_parsed}/${recon.total} · ` +
+    `7 天内到期 ${recon.urgent} 条 · 已过期 ${recon.expired} 条 · 时区未标 ${recon.tz_unknown} 条 · ` +
+    `链接失效 ${deadShown} 条 · 入口待补 ${recon.hidden_entry} 条 · 合并去重 ${recon.merged} 条 · ${f.generated_at}`;
+
+  document.querySelectorAll('[data-expired-toggle]').forEach((c) => {
+    c.checked = state.showExpired;
+  });
+  updateFilterBadge();
 }
 
 /* ------------------------------------------------------------ 渲染：筛选 */
@@ -185,21 +289,57 @@ function renderCatChips() {
       .join('');
 }
 
+function renderSubcatChips() {
+  const bySubcat = state.feed.stats.by_subcat || {};
+  const keys = Object.keys(bySubcat);
+  const show = keys.length > 0 && state.cats.size > 0 && state.cats.has('学生福利');
+  el.subcatRow.hidden = !show;
+  if (!show) return;
+  el.subcatChips.innerHTML =
+    `<button class="chip chip--sub${state.subcats.size === 0 ? ' is-active' : ''}" type="button" data-subcat="">全部二级<b>${keys.reduce((s, k) => s + bySubcat[k], 0)}</b></button>` +
+    keys
+      .sort((a, b) => bySubcat[b] - bySubcat[a])
+      .map(
+        (k) =>
+          `<button class="chip chip--sub${state.subcats.has(k) ? ' is-active' : ''}" type="button" data-subcat="${esc(k)}">${esc(k)}<b>${bySubcat[k]}</b></button>`
+      )
+      .join('');
+}
+
 function renderTagFilters() {
   el.tagFilters.innerHTML = state.feed.tag_catalog
     .filter((g) => COND_GROUPS.includes(g.group))
-    .map(
-      (g) =>
-        `<div class="tag-group"><span class="tag-group-name">${esc(g.group)}</span><div class="tag-list">` +
-        g.tags
+    .map((g) => {
+      const expand = state.moreGroups.has(g.group);
+      const sorted = g.tags.slice().sort((a, b) => b.count - a.count);
+      const visible = expand
+        ? sorted
+        : sorted.filter((t, i) => i < 6 || t.count > 1 || state.tags.has(t.key));
+      const hiddenCount = sorted.length - visible.length;
+      return (
+        `<div class="tag-group"><span class="tag-group-name">${esc(g.group)}</span>` +
+        `<div class="tag-list${visible.length < sorted.length ? ' tag-list--clipped' : ''}">` +
+        visible
           .map(
             (t) =>
-              `<button class="tagbtn${state.tags.has(t.key) ? ' is-active' : ''}" type="button" data-tag="${esc(t.key)}" title="${t.kind === 'text' ? '机器从条件文案抽取，可能不准' : '来自结构化字段'}">${esc(t.label)}<i>${t.count}</i></button>`
+              `<button class="tagbtn${state.tags.has(t.key) ? ' is-active' : ''}" type="button" data-tag="${esc(t.key)}" title="${esc(t.why || (t.kind === 'text' ? '机器从条件文案抽取，可能不准' : '来自结构化字段'))}">${esc(t.label)}<i>${t.count}</i></button>`
           )
           .join('') +
+        (hiddenCount > 0
+          ? `<button class="tagbtn tagbtn--more" type="button" data-more="${esc(g.group)}">更多(${hiddenCount})</button>`
+          : expand && sorted.length > 6
+            ? `<button class="tagbtn tagbtn--more" type="button" data-more="${esc(g.group)}">收起</button>`
+            : '') +
         '</div></div>'
-    )
+      );
+    })
     .join('');
+}
+
+function updateFilterBadge() {
+  const n = state.cats.size + state.subcats.size + state.tags.size + (state.q ? 1 : 0) + (state.showExpired ? 1 : 0) + (state.showHidden ? 1 : 0);
+  if (el.filterCount) el.filterCount.textContent = n ? ` · 已选 ${n}` : '';
+  if (el.openFilters) el.openFilters.classList.toggle('is-active', n > 0);
 }
 
 function renderProfileForm() {
@@ -220,7 +360,7 @@ function renderProfileForm() {
     .join('');
 
   if (profileIsEmpty(state.profile)) {
-    el.profileSummary.textContent = '还没填画像：填任意一项就会开始匹配'; 
+    el.profileSummary.textContent = '还没填画像：填任意一项就会开始匹配';
   } else {
     const parts = [
       state.profile.degree || '学校类型未填',
@@ -237,27 +377,46 @@ function renderProfileForm() {
 /* ------------------------------------------------------------ 渲染：卡片 */
 
 function verifyBadge(item) {
+  const strength = item.evidence_strength || '';
   if (item.origin === 'api') {
-    return '<span class="verify verify--api" title="服务端现场调用官方接口得到，非人工录入">官方接口抓取</span>';
+    return `<span class="verify verify--api" title="服务端现场调用官方接口得到（证据 ${strength} 级）">官方接口抓取</span>`;
   }
   if (item.origin === 'parsed') {
-    return '<span class="verify verify--parsed" title="服务端现场解析官方页面正文得到">页面解析</span>';
+    return `<span class="verify verify--parsed" title="服务端现场解析官方页面正文得到（证据 ${strength} 级）">页面解析</span>`;
   }
   if (/待核实/.test(item.status)) {
     return `<span class="verify verify--pending" title="人工录入但尚未核实">人工录入 · ${esc(item.status)}</span>`;
   }
-  return `<span class="verify verify--ok" title="人工录入并已核实，核验日期 ${esc(item.verified_at)}">人工核实 · ${esc(item.status)}</span>`;
+  return `<span class="verify verify--ok" title="人工核实于 ${esc(item.verified_at)}，证据 ${esc(strength)} 级（来源页 + 原文摘录）">人工核实 · ${esc(item.status)}</span>`;
 }
 
-function cardHtml(item, blockers) {
+function evidenceHtml(item) {
+  const ev = item.evidence;
+  if (!ev) return '';
+  const link = isHttp(ev.page_url)
+    ? `<a href="${esc(ev.page_url)}" target="_blank" rel="noreferrer noopener">${esc(hostOf(ev.page_url))}</a>`
+    : esc(ev.page_url);
+  const head =
+    ev.kind === 'manual'
+      ? `人工核实于 ${esc(ev.verified_at || item.verified_at || '未记录')} · 来源 ${link}`
+      : `${link}${ev.http_status ? ` · HTTP ${ev.http_status}` : ''}${ev.bytes ? ` · ${ev.bytes}B` : ''}`;
+  return `<p class="evidence">取证（${esc(item.evidence_strength || '—')} 级）：${head}<span>${esc(
+    String(ev.excerpt || '').slice(0, 80)
+  )}</span></p>`;
+}
+
+function cardHtml(item, verdict) {
   const dl = deadlineInfo(item);
-  const dead = item.link_status && item.link_status.state === 'dead';
+  const li = linkInfo(item);
+  const dead = li.kind === 'dead';
   const cls = [
     'card',
     dl.kind === 'urgent' ? 'card--urgent' : '',
     dl.kind === 'expired' ? 'card--expired' : '',
-    blockers && blockers.length ? 'card--mismatch' : '',
+    verdict && verdict.verdict === 'no' ? 'card--mismatch' : '',
+    verdict && verdict.verdict === 'unknown' ? 'card--unknown' : '',
     dead ? 'card--dead' : '',
+    item.stale ? 'card--stale' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -271,43 +430,72 @@ function cardHtml(item, blockers) {
 
   const deadlineLine = item.deadline
     ? `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-       <span class="deadline-date">截止 ${esc(item.deadline)}</span>`
+       <span class="deadline-date">截止 ${esc(item.deadline)}${item.deadline_tz === 'unknown' ? '（时区未标，以官方页为准）' : ''}</span>`
     : `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.4 8h5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-       <span class="deadline-date">${esc(item.deadline_note || '无固定截止')}</span>`;
+       <span class="deadline-date">${esc(item.deadline_note || '官网未公布具体日期')}</span>`;
 
   const countCls =
-    dl.kind === 'urgent' ? 'countdown countdown--urgent' : dl.kind === 'expired' ? 'countdown countdown--expired' : dl.kind === 'active' ? 'countdown countdown--normal' : 'countdown countdown--none';
+    dl.kind === 'urgent'
+      ? 'countdown countdown--urgent'
+      : dl.kind === 'expired'
+        ? 'countdown countdown--expired'
+        : dl.kind === 'active'
+          ? 'countdown countdown--normal'
+          : 'countdown countdown--none';
 
-  const riskRow = item.risk
-    ? `<p class="risk-row"><b>风险</b><span>${esc(item.risk)}</span></p>`
-    : '';
+  const riskRow = item.risk ? `<p class="risk-row"><b>风险</b><span>${esc(item.risk)}</span></p>` : '';
 
-  const blockerRow =
-    blockers && blockers.length
-      ? `<p class="blockers"><b>不符合你的画像：</b>${blockers.map((b) => esc(b)).join('；')}</p>`
+  const verdictRow =
+    verdict && verdict.blocks.length
+      ? `<p class="blockers"><b>不符合你的画像：</b>${verdict.blocks.map((b) => esc(b)).join('；')}</p>`
+      : verdict && verdict.unknowns.length
+        ? `<p class="blockers blockers--unknown"><b>未能判定：</b>${verdict.unknowns.map((b) => esc(b)).join('；')}</p>`
+        : '';
+
+  const gradeRow =
+    state.view === 'profile' && !profileIsEmpty(state.profile) && gradeNote(item, state.profile)
+      ? `<p class="grade-note">${esc(gradeNote(item, state.profile))}</p>`
       : '';
 
-  const evidence = item.evidence
-    ? `<p class="evidence">取证：${esc(item.evidence.page_url)}${item.evidence.http_status ? ' · HTTP ' + item.evidence.http_status : ''}${item.evidence.bytes ? ' · ' + item.evidence.bytes + 'B' : ''} <span>${esc(String(item.evidence.excerpt || '').slice(0, 70))}</span></p>`
-    : '';
-
-  const deadBadge = dead
-    ? `<span class="badge-dead" title="链接健康检查返回 HTTP ${esc(item.link_status.http_status)}">链接失效 ${esc(item.link_status.http_status || '')}</span>`
-    : '';
+  const deadBadge =
+    li.kind === 'dead'
+      ? `<span class="badge-dead" title="${esc(li.title)}">链接失效 ${esc(item.link_status.http_status || '')}</span>`
+      : li.kind === 'recheck'
+        ? `<span class="badge-recheck" title="${esc(li.title)}">链接复核中</span>`
+        : li.kind === 'blocked'
+          ? `<span class="badge-blocked" title="${esc(li.title)}">访问受限</span>`
+          : '';
 
   const autoBadge =
     item.auto_check && item.auto_check.length
       ? `<span class="verify verify--auto" title="自动抓取复核于 ${esc(item.auto_check.map((a) => a.checked_at).join(' / '))}：${esc(item.auto_check.map((a) => a.excerpt).join(' | ').slice(0, 120))}">自动复核通过</span>`
       : '';
 
-  const ctaLabel = dead ? '链接可能失效' : '去领取';
+  const staleBadge = item.stale
+    ? `<span class="badge-stale" title="${esc(item.stale_reason || '该来源本次抓取失败，展示上次成功数据')}">未更新（快照）</span>`
+    : '';
+
+  const ctaLabel = dead ? '链接可能失效' : item.entry_type === 'hub' ? '打开总入口' : item.cat === '比赛' ? '去报名' : '去领取';
   const ctaCls = dead ? 'btn btn--ghost' : 'btn';
+
+  const hubNote =
+    item.entry_type === 'hub'
+      ? `<p class="hub-note"><b>这是活动总入口</b>，具体活动在页内${
+          item.related_ids && item.related_ids.length ? `；另 ${item.related_ids.length} 条同入口活动已并入本条` : ''
+        }</p>`
+      : '';
+
+  const eligibilityNote =
+    item.eligibility_state === 'unparsed' && item.eligibility_note
+      ? `<p class="elig-note"><b>资格未解析</b>${esc(item.eligibility_note)}</p>`
+      : '';
 
   return `<article class="${cls}">
     <div class="card-top">
-      <span class="tag ${CAT_CLASS[item.cat] || 'tag--welfare'}">${esc(item.cat)}</span>
+      <span class="tag ${CAT_CLASS[item.cat] || 'tag--welfare'}">${esc(item.cat)}${item.subcat ? ` · ${esc(item.subcat)}` : ''}</span>
       ${verifyBadge(item)}
       ${autoBadge}
+      ${staleBadge}
       ${deadBadge}
     </div>
     <h3 class="card-title"><a href="${esc(item.url)}" target="_blank" rel="noreferrer noopener">${esc(item.name)}</a></h3>
@@ -319,10 +507,13 @@ function cardHtml(item, blockers) {
     </div>
     <div class="card-deadline">${deadlineLine}<span class="${countCls}">${esc(dl.label)}</span></div>
     <ul class="card-tags">${ctags}</ul>
-    ${blockerRow}
+    ${verdictRow}
+    ${gradeRow}
+    ${hubNote}
     ${item.conditions ? `<p class="conds-block"><b>条件原文</b><br />${esc(item.conditions)}</p>` : ''}
+    ${eligibilityNote}
     ${riskRow}
-    ${evidence}
+    ${evidenceHtml(item)}
     <div class="card-foot">
       <span class="source" title="${esc(item.source)}">来源：${esc(hostOf(item.source))}</span>
       <a class="${ctaCls}" href="${esc(item.url)}" target="_blank" rel="noreferrer noopener">${ctaLabel}
@@ -332,7 +523,33 @@ function cardHtml(item, blockers) {
   </article>`;
 }
 
+function groupCardHtml(group, rows) {
+  const expanded = state.expanded.has(group.key);
+  const first = rows[0].item;
+  return `<article class="card group-card">
+    <div class="card-top">
+      <span class="tag ${CAT_CLASS[first.cat] || 'tag--welfare'}">同组折叠</span>
+      <span class="verify verify--api" title="同一来源、同一领取动作的一组条目，未删数据">${rows.length} 条</span>
+    </div>
+    <h3 class="card-title">${esc(group.label)} ${rows.length} 个</h3>
+    <p class="card-vendor">同一来源，各自独立报名/独立额度，逐条看才有意义（未合并、未删数据）</p>
+    <div class="card-foot">
+      <span class="source">收起时只占 1 张卡位</span>
+      <button class="btn" type="button" data-expand="${esc(group.key)}">${expanded ? '收起' : `展开 ${rows.length} 条`}</button>
+    </div>
+  </article>`;
+}
+
 /* ------------------------------------------------------------ 渲染：列表 */
+
+function rowBucket(item, dl) {
+  if (dl.kind === 'expired') return 9;
+  const urgent = dl.kind === 'urgent';
+  if (item.executable && urgent) return 0;
+  if (item.executable) return 1;
+  if (urgent && item.eligibility_state === 'unparsed') return 2;
+  return 3;
+}
 
 function visibleItems() {
   const f = state.feed;
@@ -345,12 +562,18 @@ function visibleItems() {
   for (const item of f.items) {
     const dl = deadlineInfo(item);
 
+    if (!item.listed && !state.showHidden) continue;
     if (!state.showExpired && dl.kind === 'expired') continue;
     if (state.cats.size && !state.cats.has(item.cat)) continue;
+    if (state.subcats.size && !state.subcats.has(item.subcat)) continue;
     if (state.tags.size) {
       const keys = new Set(item.tags.map((t) => t.key));
       let ok = true;
-      for (const t of state.tags) if (!keys.has(t)) { ok = false; break; }
+      for (const t of state.tags)
+        if (!keys.has(t)) {
+          ok = false;
+          break;
+        }
       if (!ok) continue;
     }
     if (q) {
@@ -358,24 +581,21 @@ function visibleItems() {
       if (!hay.includes(q)) continue;
     }
 
-    const blockers = useProfile ? blockersFor(item, p) : [];
-    if (useProfile && state.hide && blockers.length) continue;
+    const verdict = useProfile ? profileVerdict(item, p) : null;
+    if (useProfile && state.hide && verdict.blocks.length) continue;
 
-    rows.push({ item, dl, blockers });
+    rows.push({ item, dl, verdict });
   }
 
   rows.sort((a, b) => {
-    const am = a.blockers.length ? 1 : 0;
-    const bm = b.blockers.length ? 1 : 0;
-    if (am !== bm) return am - bm;
-    const ae = a.dl.kind === 'expired' ? 1 : 0;
-    const be = b.dl.kind === 'expired' ? 1 : 0;
-    if (ae !== be) return ae - be;
-    const au = a.dl.kind === 'urgent' ? 0 : 1;
-    const bu = b.dl.kind === 'urgent' ? 0 : 1;
-    if (au !== bu) return au - bu;
-    const ad = a.item.days_left == null ? 1e9 : a.item.days_left;
-    const bd = b.item.days_left == null ? 1e9 : b.item.days_left;
+    const ab = a.verdict && a.verdict.verdict === 'no' ? 1 : 0;
+    const bb = b.verdict && b.verdict.verdict === 'no' ? 1 : 0;
+    if (ab !== bb) return ab - bb;
+    const ak = rowBucket(a.item, a.dl);
+    const bk = rowBucket(b.item, b.dl);
+    if (ak !== bk) return ak - bk;
+    const ad = a.dl.days == null ? 1e9 : a.dl.days;
+    const bd = b.dl.days == null ? 1e9 : b.dl.days;
     return ad - bd;
   });
 
@@ -384,26 +604,69 @@ function visibleItems() {
 
 function renderList() {
   const rows = visibleItems();
-  el.grid.innerHTML = rows.map((r) => cardHtml(r.item, r.blockers)).join('');
+  const groupsMeta = new Map((state.feed.stats && state.feed.stats.groups ? state.feed.stats.groups : []).map((g) => [g.key, g]));
+
+  // 同组折叠：Devpost 27 / OpenRouter 18 默认合成 1 张组卡
+  const order = [];
+  const buckets = new Map();
+  for (const r of rows) {
+    const key = r.item.group_key;
+    if (key) {
+      if (!buckets.has(key)) {
+        buckets.set(key, []);
+        order.push({ key });
+      }
+      buckets.get(key).push(r);
+    } else {
+      order.push({ row: r });
+    }
+  }
+
+  const html = [];
+  for (const o of order) {
+    if (o.row) {
+      html.push(cardHtml(o.row.item, o.row.verdict));
+      continue;
+    }
+    const groupRows = buckets.get(o.key);
+    const meta = groupsMeta.get(o.key) || {
+      key: o.key,
+      label: o.key === 'openrouter' ? 'OpenRouter 免费模型' : o.key === 'devpost' ? 'Devpost 开放赛事' : o.key,
+    };
+    if (groupRows.length < 2) {
+      html.push(cardHtml(groupRows[0].item, groupRows[0].verdict));
+      continue;
+    }
+    html.push(groupCardHtml(meta, groupRows));
+    if (state.expanded.has(o.key)) html.push(...groupRows.map((r) => cardHtml(r.item, r.verdict)));
+  }
+
+  el.grid.innerHTML = html.join('');
   el.empty.hidden = rows.length > 0;
 
   const total = state.feed.items.length;
+  const listed = state.feed.items.filter((i) => i.listed).length;
   const filtered = rows.length;
-  const parts = [`显示 <b>${filtered}</b> / ${total} 条`];
+  const parts = [`显示 <b>${filtered}</b> / ${total} 条（可上架 ${listed}）`];
   if (state.cats.size) parts.push(`类别：${[...state.cats].join('/')}`);
+  if (state.subcats.size) parts.push(`二级：${[...state.subcats].join('/')}`);
   if (state.tags.size) parts.push(`标签：${[...state.tags].join(' + ')}`);
   if (state.q) parts.push(`关键词「${esc(state.q)}」`);
   if (state.view === 'profile' && !profileIsEmpty(state.profile)) {
-    const mism = rows.filter((r) => r.blockers.length).length;
-    parts.push(`画像匹配：符合 ${filtered - mism} 条，不符合 ${mism} 条`);
+    const yes = rows.filter((r) => r.verdict && r.verdict.verdict === 'yes').length;
+    const no = rows.filter((r) => r.verdict && r.verdict.verdict === 'no').length;
+    const unknown = rows.filter((r) => r.verdict && r.verdict.verdict === 'unknown').length;
+    parts.push(`画像三桶：符合 ${yes} · 不符合 ${no} · 未能判定 ${unknown}`);
   }
   if (!state.showExpired) parts.push('已隐藏过期条目');
+  if (!state.showHidden) parts.push('已隐藏入口待补条目');
   el.resultMeta.innerHTML = parts.join(' · ');
 }
 
 function renderAll() {
   renderStatus();
   renderCatChips();
+  renderSubcatChips();
   renderTagFilters();
   renderProfileForm();
   renderList();
@@ -452,8 +715,24 @@ el.catChips.addEventListener('click', (e) => {
   if (!cat) state.cats.clear();
   else if (state.cats.has(cat)) state.cats.delete(cat);
   else state.cats.add(cat);
+  // 二级分类只在「学生福利」下有值域，换类别要清掉，避免出现 0 条
+  if (!state.cats.has('学生福利')) state.subcats.clear();
   renderCatChips();
+  renderSubcatChips();
   renderList();
+  updateFilterBadge();
+});
+
+el.subcatChips.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-subcat]');
+  if (!btn) return;
+  const s = btn.dataset.subcat;
+  if (!s) state.subcats.clear();
+  else if (state.subcats.has(s)) state.subcats.delete(s);
+  else state.subcats.add(s);
+  renderSubcatChips();
+  renderList();
+  updateFilterBadge();
 });
 
 function tagGroupOf(key) {
@@ -478,14 +757,31 @@ function toggleTag(key) {
   }
   renderTagFilters();
   renderList();
+  updateFilterBadge();
 }
 
 el.tagFilters.addEventListener('click', (e) => {
+  const more = e.target.closest('[data-more]');
+  if (more) {
+    const g = more.dataset.more;
+    if (state.moreGroups.has(g)) state.moreGroups.delete(g);
+    else state.moreGroups.add(g);
+    renderTagFilters();
+    return;
+  }
   const btn = e.target.closest('[data-tag]');
   if (btn) toggleTag(btn.dataset.tag);
 });
 
 el.grid.addEventListener('click', (e) => {
+  const exp = e.target.closest('[data-expand]');
+  if (exp) {
+    const k = exp.dataset.expand;
+    if (state.expanded.has(k)) state.expanded.delete(k);
+    else state.expanded.add(k);
+    renderList();
+    return;
+  }
   const btn = e.target.closest('[data-tag]');
   if (btn) {
     e.preventDefault();
@@ -498,6 +794,7 @@ el.searchInput.addEventListener('input', () => {
   state.q = el.searchInput.value;
   el.clearSearch.hidden = !state.q;
   renderList();
+  updateFilterBadge();
 });
 
 el.clearSearch.addEventListener('click', () => {
@@ -505,26 +802,45 @@ el.clearSearch.addEventListener('click', () => {
   state.q = '';
   el.clearSearch.hidden = true;
   renderList();
+  updateFilterBadge();
 });
 
-el.showExpired.addEventListener('change', () => {
-  state.showExpired = el.showExpired.checked;
+function bindExpiredToggle() {
+  document.querySelectorAll('[data-expired-toggle]').forEach((c) => {
+    c.addEventListener('change', () => {
+      state.showExpired = c.checked;
+      document.querySelectorAll('[data-expired-toggle]').forEach((x) => {
+        x.checked = c.checked;
+      });
+      renderList();
+      updateFilterBadge();
+    });
+  });
+}
+
+el.showHidden.addEventListener('change', () => {
+  state.showHidden = el.showHidden.checked;
   renderList();
+  updateFilterBadge();
 });
 
 el.clearFilters.addEventListener('click', () => {
   state.cats.clear();
+  state.subcats.clear();
   state.tags.clear();
   state.q = '';
   el.searchInput.value = '';
   el.clearSearch.hidden = true;
   renderCatChips();
+  renderSubcatChips();
   renderTagFilters();
   renderList();
+  updateFilterBadge();
 });
 
 el.resetFilter.addEventListener('click', () => {
   state.cats.clear();
+  state.subcats.clear();
   state.tags.clear();
   state.q = '';
   el.searchInput.value = '';
@@ -532,8 +848,10 @@ el.resetFilter.addEventListener('click', () => {
   state.showExpired = true;
   el.showExpired.checked = true;
   renderCatChips();
+  renderSubcatChips();
   renderTagFilters();
   renderList();
+  updateFilterBadge();
 });
 
 el.profilePanel.addEventListener('change', (e) => {
@@ -560,6 +878,21 @@ el.pCats.addEventListener('click', (e) => {
   renderList();
 });
 
+/* 移动端筛选抽屉 */
+function setDrawer(open) {
+  state.drawerOpen = open;
+  el.filtersPanel.classList.toggle('is-open', open);
+  el.drawerMask.hidden = !open;
+  document.body.classList.toggle('drawer-open', open);
+}
+
+el.openFilters.addEventListener('click', () => setDrawer(true));
+el.closeFilters.addEventListener('click', () => setDrawer(false));
+el.drawerMask.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && state.drawerOpen) setDrawer(false);
+});
+
 el.reloadBtn.addEventListener('click', async () => {
   el.reloadBtn.disabled = true;
   try {
@@ -583,6 +916,7 @@ async function loadFeed(force) {
 }
 
 restoreProfile();
+bindExpiredToggle();
 el.profilePanel.hidden = state.view !== 'profile';
 loadFeed(false).catch((err) => {
   el.grid.innerHTML = '';

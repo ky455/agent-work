@@ -42,6 +42,29 @@ for (const [, [file]] of Object.entries(STATIC)) {
 
 const DATA_DIRS = [path.join(__dirname, 'data'), path.join(__dirname, '..', 'data')];
 const DETAILS_FILENAME = 'card-details.json';
+const SNAPSHOT_NAME = 'feed-snapshot.json';
+const SNAPSHOT_DIRS = [
+  path.join(__dirname, 'snapshot'),
+  path.join(__dirname, '..', 'snapshot'),
+  path.join(__dirname, 'dist', 'snapshot'),
+];
+
+/* 标签词表（地区收敛为白名单，不再把原文截 8 个字当键） */
+const PROVINCES = [
+  '北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江', '上海', '江苏', '浙江',
+  '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西', '海南', '重庆',
+  '四川', '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆',
+];
+const REGION_HMT = /港澳台|香港|澳门|台湾|香港特别行政区|澳门特别行政区/;
+const REGION_OVERSEAS = /海外|境外|国外|仅限美国|美国高校|美区|欧洲|新加坡|日本|韩国/;
+
+/* 二级分类值域固定 7 个，只作用于「学生福利」 */
+const SUBCATS = ['运营商', '银行', '云与算力', '教育价', '会员影音', '出行票务', '学习资源'];
+
+/* 入口类型：只有 claim/apply 能直接当报名/领取入口 */
+const ENTRY_TYPES = ['claim', 'apply', 'notice', 'hub', 'faq', 'news'];
+const DEFAULT_ENTRY_BY_CAT = { 比赛: 'apply', 学生福利: 'claim', AI额度: 'claim', 校园活动: 'notice' };
+const PLACEHOLDER_RE = /需人工确认|机器未解析|资格未解析|未解析|待人工|占位|机器未能/;
 
 /* ---------------------------------------------------------------- 工具 */
 
@@ -242,16 +265,9 @@ function deriveTags(item) {
   else if (item.need_card === false) tags.push(tag('no-card', '免绑卡', '绑卡', 'field', '原文未写，依据人工核验字段'));
   else tags.push(tag('card-unknown', '绑卡要求未写明', '绑卡', 'text', '条件原文与人工字段都没提绑卡'));
 
-  // 地区
+  // 地区：白名单收敛（原文碎片进 why，不再当标签键）
   const cRegion = c && typeof c.region === 'string' ? c.region : '';
-  if (cRegion) tags.push(tag(`region-${normName(cRegion).slice(0, 8) || 'specific'}`, `地区：${cRegion}`, '地区', 'field', `结构化条件：${cRegion}`));
-  else if (RE_NOT_CN.test(cond)) tags.push(tag('region-not-cn', '中国大陆不适用', '地区', 'text'));
-  else if (RE_VAGUE.test(cond) && !RE_CN.test(cond)) tags.push(tag('region-unknown', '地区可用性需确认', '地区', 'text', '原文用了待核/以页面为准等模糊表述'));
-  else if (RE_CN.test(cond)) tags.push(tag('region-cn', '中国大陆', '地区', 'text'));
-  else if (RE_OVERSEAS.test(cond)) tags.push(tag('region-overseas', '仅海外可用', '地区', 'text'));
-  else if (RE_GLOBAL.test(cond)) tags.push(tag('region-global', '全球可用', '地区', 'text'));
-  else if (RE_VAGUE.test(cond)) tags.push(tag('region-unknown', '地区可用性需确认', '地区', 'text', '原文表述模糊'));
-  else tags.push(tag('region-unknown', '地区未写明', '地区', 'text', '条件原文没提适用地区'));
+  tags.push(regionTag(cRegion, cond, all));
 
   // 参与方式
   const cMode = c && typeof c.mode === 'string' ? c.mode : '';
@@ -299,6 +315,13 @@ function auditItems(items) {
     if (has('need-email') && RE_EMAIL_NO.test(cond)) issues.push({ id: it.id, kind: '需邮箱 vs 原文免邮箱' });
     if (has('no-email') && RE_EMAIL_YES.test(emailYesText) && !RE_EMAIL_ALT.test(cond))
       issues.push({ id: it.id, kind: '免邮箱 vs 原文需学校邮箱' });
+    if (/大赛|竞赛|挑战赛|杯$/.test(it.name) && it.cat !== '比赛')
+      issues.push({ id: it.id, kind: '名称像比赛但不在「比赛」类，建议复核', level: 'warn' });
+    if (it.cat === '比赛' && !/评审|奖项|奖金|评奖|作品|提交|赛道/.test(cond))
+      issues.push({ id: it.id, kind: '标为比赛但原文无评审/奖项/作品关键词，建议复核', level: 'warn' });
+    if (it.listed && it.evidence_strength === 'C') issues.push({ id: it.id, kind: 'C 级证据仍在架' });
+    if (it.listed && it.entry_type !== 'claim' && it.entry_type !== 'apply' && it.entry_type !== 'hub')
+      issues.push({ id: it.id, kind: `入口类型 ${it.entry_type} 不应上架` });
   }
   return issues;
 }
@@ -379,10 +402,151 @@ function normUrl(u) {
     .toLowerCase();
 }
 
+function hostOf(u) {
+  try {
+    return new URL(String(u)).host.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
 function normName(s) {
   return String(s || '')
     .toLowerCase()
     .replace(/[\s·・（）()【】\[\]、，,。.:：/|-]+/g, '');
+}
+
+/* ------------------------------------------- 地区白名单 / 二级分类 / 入口 */
+
+function provinceOf(text) {
+  for (const p of PROVINCES) if (String(text).includes(p)) return p;
+  return '';
+}
+
+/**
+ * 地区标签收敛：只允许 7 个键
+ * region-cn / region-hmt / region-overseas / region-prov / region-school / region-online / region-unknown
+ * 原文碎片一律进 why，不再当键（原来直接把原文截 8 字当键，产生 26 个一次性碎片）
+ */
+function regionTag(cRegion, cond, all) {
+  const src = String(cRegion || '').trim();
+  if (src) {
+    if (REGION_HMT.test(src))
+      return tag('region-hmt', '港澳台', '地区', 'field', `结构化条件：${src}`);
+    if (REGION_OVERSEAS.test(src) && !RE_CN.test(src))
+      return tag('region-overseas', '仅海外可用', '地区', 'field', `结构化条件：${src}`);
+    const prov = provinceOf(src);
+    if (prov) return tag('region-prov', `分省：${prov}`, '地区', 'field', `结构化条件：${src}`);
+    if (/校内|本校|学校内/.test(src))
+      return tag('region-school', '仅本校/校内', '地区', 'field', `结构化条件：${src}`);
+    if (/线上|全国|不限/.test(src))
+      return tag('region-online', '线上/全国不限', '地区', 'field', `结构化条件：${src}`);
+    if (RE_CN.test(src)) return tag('region-cn', '中国大陆', '地区', 'field', `结构化条件：${src}`);
+    return tag('region-unknown', '地区未写明', '地区', 'text', `原文地区表述：${src}`);
+  }
+  if (RE_NOT_CN.test(cond)) return tag('region-not-cn', '中国大陆不适用', '地区', 'text');
+  if (REGION_HMT.test(cond)) return tag('region-hmt', '港澳台', '地区', 'text', '条件原文提到港澳台');
+  if (RE_VAGUE.test(cond) && !RE_CN.test(cond))
+    return tag('region-unknown', '地区可用性需确认', '地区', 'text', '原文用了待核/以页面为准等模糊表述');
+  if (RE_CN.test(cond)) return tag('region-cn', '中国大陆', '地区', 'text');
+  if (RE_OVERSEAS.test(cond)) return tag('region-overseas', '仅海外可用', '地区', 'text');
+  if (REGION_OVERSEAS.test(cond)) return tag('region-overseas', '仅海外可用', '地区', 'text');
+  if (RE_GLOBAL.test(cond)) return tag('region-online', '全球可用', '地区', 'text');
+  if (provinceOf(cond)) return tag('region-prov', `分省：${provinceOf(cond)}`, '地区', 'text', '条件原文提到具体省份');
+  if (/线上|全网/.test(all)) return tag('region-online', '线上/全国不限', '地区', 'text');
+  return tag('region-unknown', '地区未写明', '地区', 'text', '条件原文没提适用地区');
+}
+
+/** 地区结构化值：给画像矩阵用，不依赖标签文案 */
+function regionScopeOf(tags) {
+  const has = (k) => tags.some((t) => t.key === k);
+  if (has('region-not-cn')) return 'not-cn';
+  if (has('region-hmt')) return 'hmt';
+  if (has('region-overseas')) return 'overseas';
+  if (has('region-prov')) return 'prov';
+  if (has('region-school')) return 'school';
+  if (has('region-online')) return 'global';
+  if (has('region-cn')) return 'cn';
+  return 'unknown';
+}
+
+const SUBCAT_RULES = [
+  { name: '运营商', re: /中国联通|中国移动|中国电信|中国广电|沃派|天翼|动感地带|联通|移动通信|电信/ },
+  { name: '银行', re: /银行|农商行|信用社|银联|Visa|Mastercard|万事达|信用卡|借记卡|工商银行|建设银行|招商银行|邮储|浦发|中信/ },
+  { name: '云与算力', re: /阿里云|腾讯云|华为云|微软云|Azure|AWS|Amazon Web Services|Google Cloud|甲骨文|云计算|云服务器|算力|GPU|Kaggle|Colab|Cerebras|超算|服务器|VPS|虚拟主机/ },
+  { name: '教育价', re: /教育商店|教育价|教育优惠|学生价|校园价|UNiDAYS|iPad|MacBook|Mac |Surface|戴尔|联想|学生认证价|学术版/ },
+  { name: '会员影音', re: /会员|影音|视频|音乐|Spotify|Netflix|Apple Music|哔哩哔哩|B站|网易云|QQ音乐|爱奇艺|腾讯视频|优酷|iCloud|网盘|AI Pro|AI Plus|Gemini|ChatGPT|Claude|Copilot|订阅/ },
+  { name: '出行票务', re: /铁路|12306|航空|机票|火车|高铁|地铁|公交|打车|滴滴|酒店|民宿|旅行|学生票/ },
+  // 学习资源兼作「软件/开发/创作工具类学生权益」的兜底桶（值域固定 7 个，不再新增）
+  { name: '学习资源', re: /课程|学习|题库|论文|文献|知网|Coursera|edX|MOOC|图书馆|JetBrains|Figma|Notion|WPS|Office|Adobe|GitHub|设计工具|编程|电子书|软件|工具|开发|设计|创作|数据库|密码管理|云盘|IDE|编辑器|Canva|Autodesk|Unity|Zed|Cursor|1Password|MongoDB|Heroku|Gemini/ },
+];
+
+/** 二级分类：只给「学生福利」派生，命中不了返回 null（不硬塞） */
+function subcatOf(item) {
+  if (item.cat !== '学生福利') return null;
+  const vendor = String(item.vendor || '');
+  const name = String(item.name || '');
+  const vHit = SUBCAT_RULES.find((r) => r.re.test(vendor));
+  if (vHit) return vHit.name;
+  const nHit = SUBCAT_RULES.find((r) => r.re.test(name));
+  return nHit ? nHit.name : null;
+}
+
+function resolveEntryType(base) {
+  const t = String(base.entry_type || '').toLowerCase();
+  if (ENTRY_TYPES.includes(t)) return t;
+  return DEFAULT_ENTRY_BY_CAT[base.cat] || 'notice';
+}
+
+function eligibilityStateOf(conditions) {
+  const s = String(conditions || '').trim();
+  if (!s) return 'unparsed';
+  if (PLACEHOLDER_RE.test(s)) return 'unparsed';
+  return 'parsed';
+}
+
+/* --------------------------------------------------- 时区与日历日算法 */
+
+const TZ_CN = 'Asia/Shanghai';
+
+function ymdInTz(tz, nowMs) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz === 'unknown' || !tz ? TZ_CN : tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date(nowMs));
+  const get = (t) => Number(parts.find((p) => p.type === t).value);
+  return { y: get('year'), m: get('month'), d: get('day') };
+}
+
+/**
+ * 日历日差（不是毫秒除法）：
+ *   0 = 今天截止，1 = 明天，-1 = 昨天已过期。
+ * 原实现用 Math.ceil((end-now)/86400000)，截止后 24 小时内会得到 -0，
+ * 而 -0 < 0 为 false → 既不判过期又显示"今天截止"。这里改纯整数日历差，不可能出 -0。
+ */
+function dayDiff(deadline, tz, nowMs) {
+  if (!deadline) return null;
+  const m = String(deadline).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  if (tz === 'unknown') return null;
+  const dl = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const t = ymdInTz(tz || TZ_CN, nowMs);
+  const today = Date.UTC(t.y, t.m - 1, t.d);
+  const diff = Math.round((dl - today) / 86400000);
+  return diff === 0 ? 0 : diff;
+}
+
+function deadlineStateOf(item, nowMs) {
+  const tz = item.deadline_tz || TZ_CN;
+  if (!item.deadline) return item.deadline_note && /不定|未公布|以公告|以官方/.test(item.deadline_note) ? 'undecided' : 'standing';
+  if (tz === 'unknown') return 'tz_unknown';
+  const d = dayDiff(item.deadline, tz, nowMs);
+  if (d === null) return 'undecided';
+  if (d < 0) return 'expired';
+  if (d <= 7) return 'urgent';
+  return 'active';
 }
 
 /* ------------------------------------------------------------- 自动源 */
@@ -429,6 +593,14 @@ async function sourceDevpost() {
         .join('、');
       const online = h.displayed_location && h.displayed_location.location === 'Online';
       const submit = h.start_a_submission_url || '';
+      // 已知条件（接口能确定的）+ 未解析项分开写：未解析项只进 eligibility_note，不假装是资格结论
+      const knownConditions = [
+        invite ? '邀请制（invite_only）' : '公开报名（open）',
+        online ? '线上赛事' : '线下/混合赛事',
+        themes.length ? `主题：${themes.join(' / ')}` : '',
+      ]
+        .filter(Boolean)
+        .join('；');
 
       items.push({
         id: `devpost-${h.id}`,
@@ -442,16 +614,25 @@ async function sourceDevpost() {
         usage: themes.length
           ? `按主题「${themes.join(' / ')}」做作品并提交参赛`
           : '做作品提交参赛（接口未给主题，需看赛事页）',
-        howto: `① 打开赛事页报名${submit ? '（赛事内有提交入口）' : ''}；② 在 ${rawPeriod || '截止时间见赛事页'} 前提交作品`,
+        // 去模板：把接口真实字段（报名方式/截止区间/主题/提交入口）拼进步骤，而不是所有赛事共用一句
+        howto: [
+          invite ? '① 收到主办方邀请后在赛事页接受邀请' : '① 在赛事页点 Register 报名（公开报名）',
+          `② 在 ${rawPeriod || '赛事页标注的截止时间'} 前提交作品`,
+          themes.length ? `③ 作品需贴合主题：${themes.join(' / ')}` : '',
+          submit ? '④ 赛事页内有独立的提交入口（start_a_submission_url）' : '',
+        ]
+          .filter(Boolean)
+          .join('；'),
         expires: rawPeriod,
         deadline,
-        deadline_note: deadline ? '' : '接口只给区间文案，机器未能确定截止日 → 需人工确认',
-        conditions: [
-          invite ? '邀请制（invite_only）' : '公开报名（open）',
-          '参赛资格（是否限学生/地区/年龄）在赛事详情页正文，机器未解析 → 需人工确认',
-        ].join('；'),
+        deadline_tz: 'unknown',
+        deadline_note: deadline ? '官方未标时区（Devpost 多为美东），截止日以赛事页为准' : '接口只给区间文案，机器未能确定截止日 → 需人工确认',
+        conditions: knownConditions,
+        eligibility_unparsed: true,
+        eligibility_note: '参赛资格（是否限学生/年龄/地区/队伍人数）在赛事详情页正文，接口未提供 → 机器未解析',
         applicability: online ? '线上赛事' : '线下/混合赛事',
         url: h.url,
+        entry_type: 'apply',
         source: 'https://devpost.com/api/hackathons',
         source_key: 'devpost',
         origin: 'api',
@@ -502,13 +683,14 @@ async function sourceOpenRouter() {
       value: `prompt / completion 单价均为 $0；上下文 ${m.context_length || '未给出'} tokens`,
       gain: `该模型输入输出按 $0 计价（免费）；上下文 ${m.context_length || '未给出'} tokens${maxOut ? `，单次最长输出 ${maxOut}` : ''}${m.is_open_weight ? '；开放权重' : ''}`,
       usage: `用 OpenAI 兼容接口调用它做${arch.modality ? ` ${arch.modality} ` : '推理'}任务${params.length ? `，支持 ${params.slice(0, 6).join(' / ')} 等参数` : ''}`,
-      howto: `① 注册 OpenRouter；② 建 API Key；③ baseURL 用 https://openrouter.ai/api/v1 调 ${m.id}`,
+      howto: `① 注册 OpenRouter 账号（邮箱即可）；② 在 Keys 页创建 API Key；③ baseURL 用 https://openrouter.ai/api/v1、模型名填 ${m.id}；④ 免费档有每日请求上限，充值 $10 可提高（官方 Rate Limits 文档，接口不返回该字段）`,
       expires: '长期（模型可能随时下架）',
       deadline: null,
       deadline_note: '无固定截止（模型可能随时下架，接口实时反映）',
-      conditions: '需注册 OpenRouter 账号并自建 API Key；接口不返回限流字段，免费档限流口径需查官方文档',
+      conditions: '需注册 OpenRouter 账号并自建 API Key；接口不返回限流字段，免费档限流口径见官方 Rate Limits 文档',
       applicability: '海外服务；中国大陆直连可用性需人工确认',
       url: `https://openrouter.ai/${m.id}`,
+      entry_type: 'claim',
       source: 'https://openrouter.ai/api/v1/models',
       source_key: 'openrouter',
       origin: 'api',
@@ -625,6 +807,7 @@ async function sourceApple() {
     conditions: '全日制高校在读学生/准新生/教职工；需通过 UNiDAYS 或证件验证（细则以官网为准）',
     applicability: '中国大陆教育商店',
     url: c.edu_url,
+    entry_type: 'claim',
     source: `https://www.apple.com.cn/shop/buy-${c.label.toLowerCase().replace(/\s+/g, '')}`,
     source_key: 'apple',
     origin: 'parsed',
@@ -686,6 +869,7 @@ async function sourceAliyun() {
         conditions: `${rule || '需通过阿里云学生认证；领取频次原文未解析到'}；原文另注明「禁止买卖/外借优惠券与账号」`,
         applicability: '中国高校在校学生（含专科、本科、硕士、博士、在职研究生）',
         url,
+        entry_type: 'claim',
         source: url,
         source_key: 'aliyun',
         origin: 'parsed',
@@ -734,6 +918,7 @@ async function sourceTencent() {
         conditions: quotaIdx >= 0 ? cleanText(sliceAround(flat, quotaIdx, 0, 70), 70) : '需完成学生认证；限购条款未解析到',
         applicability: '需完成腾讯云学生认证的中国大陆在校学生',
         url,
+        entry_type: 'claim',
         source: url,
         source_key: 'tencent',
         origin: 'parsed',
@@ -781,6 +966,7 @@ async function sourceAzure() {
         conditions: `页面原文：${cleanText(sliceAround(text, emailIdx, 24, 40), 60)}${noCard ? '；页面明示「无需信用卡」' : ''}`,
         applicability: '全日制大学生；需学校电子邮件（页面原文）',
         url,
+        entry_type: 'claim',
         source: url,
         source_key: 'azure',
         origin: 'parsed',
@@ -850,6 +1036,7 @@ async function sourceUnicom() {
           .join('；'),
         applicability: '中国大陆校园渠道（分省可能不同）',
         url,
+        entry_type: 'claim',
         source: url,
         source_key: 'unicom',
         origin: 'parsed',
@@ -926,6 +1113,13 @@ function finalize(base) {
     auto_check: base.auto_check || null,
     apple_prices: base.apple_prices || null,
     evidence: base.evidence || null,
+    entry_type: base.entry_type,
+    hub_url: base.hub_url === true,
+    deadline_tz: base.deadline_tz,
+    grad_after: base.grad_after || null,
+    related_ids: base.related_ids || null,
+    stale: base.stale === true,
+    stale_reason: base.stale_reason || '',
   };
   out.tags = deriveTags(out);
   // 画像筛选用「标签结论」而不是原始字段，避免出现「卡片写免绑卡、画像却说需要信用卡」
@@ -934,7 +1128,59 @@ function finalize(base) {
   out.need_email = has('need-email') ? true : has('no-email') ? false : null; // 邮箱或替代证明的不构成硬拦截
   out.need_card = has('need-card') ? true : has('no-card') ? false : null;
   out.undergrad_only = has('bachelor-plus') ? true : has('junior-ok') ? false : null;
+
+  /* ---------- 本轮新增的派生字段：入口类型 / 时区 / 资格解析 / 证据强度 ---------- */
+  out.entry_type = resolveEntryType(base);
+  out.deadline_tz = base.deadline_tz === 'unknown' ? 'unknown' : TZ_CN;
+  out.date_known = !!out.deadline;
+  out.subcat = subcatOf(out);
+  out.group_key = out.source_key === 'openrouter' ? 'openrouter' : out.source_key === 'devpost' ? 'devpost' : null;
+  // dedupe_group 才是「同一领取动作」：一次注册、一个 key、一个额度池
+  out.dedupe_group = out.source_key === 'openrouter' ? 'openrouter' : null;
+  out.region_scope = regionScopeOf(out.tags);
+  out.eligibility_state =
+    base.eligibility_unparsed === true ? 'unparsed' : eligibilityStateOf(out.conditions);
+  out.eligibility_note = base.eligibility_note || '';
+  out.evidence_strength = evidenceStrengthOf(out.evidence, out.origin);
+  out.howto_template = base.howto_template === true;
+  out.url_valid = out.entry_type === 'claim' || out.entry_type === 'apply';
+  out.listed =
+    base.listed !== false &&
+    out.evidence_strength !== 'C' &&
+    (out.url_valid || (out.entry_type === 'hub' && out.hub_url === true));
+  out.hidden_reason = out.listed
+    ? ''
+    : base.hidden_reason ||
+      (out.evidence_strength === 'C'
+        ? 'C 级证据（无来源页或无原文摘录），不上架'
+        : `入口类型 ${out.entry_type} 不是报名/领取页，需补正文入口`);
+  out.executable =
+    out.listed &&
+    out.url_valid &&
+    !out.howto_template &&
+    String(out.howto || '').length >= 8 &&
+    out.eligibility_state === 'parsed';
+  out.why = buildWhy(out);
   return out;
+}
+
+function evidenceStrengthOf(ev, origin) {
+  if (!ev || !ev.page_url || !/^https?:\/\//i.test(String(ev.page_url))) return 'C';
+  if (!ev.excerpt) return 'C';
+  if (origin === 'api' || origin === 'parsed') return ev.http_status ? 'A' : 'B';
+  return 'B';
+}
+
+/** 卡片用的一句话依据：优先把「能照做/为何不能」说清 */
+function buildWhy(item) {
+  const parts = [];
+  if (!item.listed) parts.push(item.hidden_reason);
+  if (item.eligibility_state === 'unparsed') parts.push('资格条件原文未给出可判定信息（需人工确认），不判「符合」');
+  if (item.entry_type === 'hub') parts.push('这是活动总入口，具体活动在页内');
+  if (!item.date_known) parts.push('官网未公布具体日期，不进「7 天内截止」');
+  if (item.deadline_tz === 'unknown' && item.deadline) parts.push('官方未标时区，截止日以赛事页为准');
+  if (item.evidence_strength === 'B') parts.push('人工核实：来源页 + 条件原文摘录');
+  return parts.join('；');
 }
 
 function manualToBase(raw, details) {
@@ -974,13 +1220,28 @@ function manualToBase(raw, details) {
     need_student: raw.need_student,
     undergrad_only: raw.undergrad_only,
     merged_duplicates: raw.merged_duplicates || null,
+    entry_type: raw.entry_type,
+    deadline_tz: raw.deadline_tz,
+    grad_after: raw.grad_after || null,
+    related_ids: raw.related_ids || null,
+    // 证据：人工条目也用真实官方来源页 + 条件原文摘录，不再写 data/*.json 文件名
     evidence: {
-      page_url: `data/${raw.data_file} · 核验日期 ${raw.verified_at || '未记录'}`,
+      kind: 'manual',
+      page_url: raw.source || raw.url,
       http_status: 0,
       bytes: 0,
-      excerpt: `人工录入条目 #${raw.id}`,
+      excerpt: evidenceExcerpt(raw.conditions),
+      verified_at: raw.verified_at || '',
+      verified_by: '人工核实',
     },
   };
+}
+
+/** 摘录只取条件原文，不改写；带「原文」前缀的优先 */
+function evidenceExcerpt(conditions) {
+  const s = String(conditions || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  return s.length > 80 ? `${s.slice(0, 80)}…` : s;
 }
 
 /* ------------------------------------------------------------ 聚合缓存 */
@@ -1009,6 +1270,77 @@ function appleDetailFromPrices(prices) {
   };
 }
 
+/* ------------------------------------------------- 快照（跨实例唯一有效载体） */
+
+/**
+ * 两层兜底，都在内存/产物里，不写 TMPDIR：
+ *  1) 进程内 per-source last_good：同实例续命，单源失败不静默丢条目；
+ *  2) 打包进产物的 snapshot：跨实例、跨重启生效，冷启动先出内容。
+ * 快照只存原始观测（state/http_status/method/checked_at），不存"现在是否失效"的判断。
+ */
+const lastGood = new Map();
+let snapshotCache;
+
+function loadSnapshot() {
+  if (snapshotCache !== undefined) return snapshotCache;
+  for (const dir of SNAPSHOT_DIRS) {
+    const full = path.join(dir, SNAPSHOT_NAME);
+    if (!fs.existsSync(full)) continue;
+    try {
+      const json = JSON.parse(fs.readFileSync(full, 'utf8'));
+      snapshotCache = json;
+      console.log(`[snapshot] 载入打包快照 ${full}（generated_at ${json.generated_at || '未知'}）`);
+      return snapshotCache;
+    } catch (err) {
+      console.log(`[snapshot] ${full} 解析失败：${err.message}`);
+    }
+  }
+  snapshotCache = null;
+  return null;
+}
+
+function snapshotSource(key) {
+  const snap = loadSnapshot();
+  const s = snap && snap.sources && snap.sources[key];
+  if (!s || !Array.isArray(s.items)) return null;
+  return { items: s.items, fetched_at: s.fetched_at || snap.generated_at || '' };
+}
+
+/** 冷启动：用快照先喂出内容，避免首屏空白；随后后台重建覆盖 */
+function bootFromSnapshot() {
+  const snap = loadSnapshot();
+  if (!snap || !Array.isArray(snap.items) || !snap.items.length) return null;
+  seedLinkState(snap.link_state);
+  return {
+    builtAtMs: snap.built_at_ms || Date.parse(snap.generated_at) || Date.now(),
+    items: snap.items,
+    sources: snap.sources_list || [],
+    mergeReport: snap.merge_report || { identity: '快照', merged: [], excluded: [], by_source: [] },
+    audit: snap.audit || [],
+    stale: false,
+    fromSnapshot: true,
+  };
+}
+
+function seedLinkState(linkStateJson) {
+  if (!linkStateJson || typeof linkStateJson !== 'object') return;
+  for (const [url, st] of Object.entries(linkStateJson)) {
+    if (!st) continue;
+    linkState.set(url, {
+      state: st.state,
+      http_status: st.http_status || 0,
+      method: st.method || 'GET',
+      head_status: st.head_status || 0,
+      checked_at_ms: Date.parse(st.checked_at) || 0,
+      from_snapshot: true,
+      // 快照里的 dead 一律不算数：冷实例必须先 GET 复核，复核期间只显示「复核中」
+      needs_reverify: st.state === 'dead',
+    });
+  }
+}
+
+/* ---------------------------------------------------------------- 构建 */
+
 async function buildFeed() {
   const startedAt = Date.now();
 
@@ -1016,17 +1348,34 @@ async function buildFeed() {
     SOURCES.map(async (s) => {
       try {
         const r = await s.run();
+        lastGood.set(s.key, { items: r.items, fetched_at: nowISO(), note: r.note || '' });
         return {
           key: s.key, name: s.name, kind: s.kind, status: 'ok',
           count: r.items.length, note: r.note || '', page_url: r.page_url || '',
-          error: '', fetched_at: nowISO(), items: r.items,
+          error: '', fetched_at: nowISO(), items: r.items, stale: false,
         };
       } catch (err) {
-        console.log(`[feed] 来源失败 ${s.key}: ${err.message}`);
+        const msg = String((err && err.message) || err);
+        console.log(`[feed] 来源失败 ${s.key}: ${msg}`);
+        // 先取进程内 last_good，再取打包快照：两者都没有才算真失败
+        const mem = lastGood.get(s.key);
+        const snap = snapshotSource(s.key);
+        const fallback = mem && mem.items.length ? mem : snap && snap.items.length ? snap : null;
+        if (fallback) {
+          const why = `${s.name} 抓取失败（${msg}），展示${mem ? '进程内上次成功结果' : '打包快照'}（${fallback.fetched_at || '时间未知'}）`;
+          console.log(`[feed] ${s.key} 回落快照 ${fallback.items.length} 条`);
+          return {
+            key: s.key, name: s.name, kind: s.kind, status: 'stale',
+            count: fallback.items.length, note: why, page_url: '',
+            error: msg, fetched_at: fallback.fetched_at || '',
+            items: fallback.items.map((it) => ({ ...it, stale: true, stale_reason: why })),
+            stale: true,
+          };
+        }
         return {
           key: s.key, name: s.name, kind: s.kind, status: 'failed',
-          count: 0, note: '', page_url: '', error: String((err && err.message) || err),
-          fetched_at: null, items: [],
+          count: 0, note: '', page_url: '', error: msg,
+          fetched_at: null, items: [], stale: true,
         };
       }
     })
@@ -1067,6 +1416,7 @@ async function buildFeed() {
           dropped_id: d.id,
           dropped_name: d.name,
           kept_id: keep.id,
+          origin: 'manual',
           reason: '同名同链接重复（data 文件之间），保留核验时间更新/字段更全的一条',
           file: d.data_file,
           dup_status: d.status,
@@ -1100,16 +1450,18 @@ async function buildFeed() {
       });
       if (a.apple_price) target.apple_prices = (target.apple_prices || []).concat(a.apple_price);
       crossMerged.push({
-        dropped_id: a.id,
+        // 同 id 时加 @auto 后缀，否则对账里会出现「自己并到自己」，无法逐条复核
+        dropped_id: a.id === target.id ? `${a.id}@auto` : a.id,
         dropped_name: a.name,
         kept_id: target.id,
+        origin: 'auto',
         reason: alias ? '同一权益（不同链接）：保留人工核实版，自动抓取只更新复核状态' : '同链接：保留人工核实版，自动抓取只更新复核状态',
       });
       continue;
     }
     const u = normUrl(a.url);
     if (autoUrls.has(u)) {
-      crossMerged.push({ dropped_id: a.id, dropped_name: a.name, kept_id: '', reason: '同链接重复（自动源之间）' });
+      crossMerged.push({ dropped_id: a.id, dropped_name: a.name, kept_id: '', origin: 'auto', reason: '同链接重复（自动源之间）' });
       continue;
     }
     autoUrls.add(u);
@@ -1133,26 +1485,82 @@ async function buildFeed() {
     }
   }
 
-  const items = autoKept.concat(manualBase).map(finalize);
+  let items = autoKept.concat(manualBase).map(finalize);
+  const policyDropped = [];
+
+  // 硬闸 1：C 级证据（没有真实来源页或没有原文摘录）不上架，但不删数据，记入 merged 保持对账
+  for (const it of items.filter((x) => x.evidence_strength === 'C')) {
+    policyDropped.push({
+      dropped_id: it.id,
+      dropped_name: it.name,
+      kept_id: '',
+      origin: it.origin,
+      reason: `C 级证据（无来源页或无原文摘录）：${it.hidden_reason || '不上架'}`,
+    });
+  }
+  items = items.filter((x) => x.evidence_strength !== 'C');
+
+  // 硬闸 2：聚合入口同 host 只留 1 条，其余并入 related_ids（不单独占条）
+  // 保留哪条：优先名字/id 明确是「总入口/聚合/专区」的，其次优先无截止日期的（不会被过期隐藏）
+  const hubByHost = new Map();
+  for (const it of items) {
+    if (it.entry_type !== 'hub') continue;
+    const host = hostOf(it.url);
+    if (!host) continue;
+    if (!hubByHost.has(host)) hubByHost.set(host, []);
+    hubByHost.get(host).push(it);
+  }
+  const hubMerged = [];
+  for (const [, list] of hubByHost) {
+    const score = (x) => (/hub|总入口|聚合|专区/.test(`${x.id} ${x.name}`) ? 2 : 0) + (x.deadline ? 0 : 1);
+    const sorted = list.slice().sort((a, b) => score(b) - score(a));
+    const keeper = sorted[0];
+    keeper.hub_url = true;
+    keeper.listed = true;
+    keeper.hidden_reason = '';
+    keeper.executable = false;
+    for (const it of sorted.slice(1)) {
+      keeper.related_ids = [...(keeper.related_ids || []), it.id];
+      hubMerged.push({
+        dropped_id: it.id,
+        dropped_name: it.name,
+        kept_id: keeper.id,
+        origin: it.origin,
+        reason: `聚合入口同 host 只留 1 条：并入 ${keeper.id} 的 related_ids`,
+      });
+    }
+    keeper.why = buildWhy(keeper);
+  }
+  if (hubMerged.length) {
+    const dropped = new Set(hubMerged.map((m) => m.dropped_id));
+    items = items.filter((x) => !dropped.has(x.id));
+  }
+
   const manualExcluded = data.excluded.map((e) => ({ id: e.id, reason: e.reason, file: e.file }));
 
-  const bySource = results.map((r) => ({ key: r.key, name: r.name, kind: r.kind, status: r.status, count: r.count, error: r.error, note: r.note }));
+  const bySource = results.map((r) => ({
+    key: r.key, name: r.name, kind: r.kind, status: r.status,
+    count: r.count, error: r.error, note: r.note, fetched_at: r.fetched_at,
+  }));
   bySource.push({
     key: 'curated', name: `人工数据文件（${data.files.length} 个）`, kind: 'manual', status: 'ok',
     count: manualBase.length, note: `入库 ${manualBase.length} 条，排除 ${manualExcluded.length} 条`, error: '',
   });
 
   const rawTotal = bySource.reduce((s, x) => s + x.count, 0);
-  const mergedCount = manualDropped.length + crossMerged.length;
+  const allMerged = manualDropped.concat(crossMerged, policyDropped, hubMerged);
+  const mergedCount = allMerged.length;
   const mergeReport = {
     by_source: bySource,
     raw_total: rawTotal,
-    merged: manualDropped.concat(crossMerged),
+    merged: allMerged,
     excluded: manualExcluded,
     files: data.files,
     detail_overlay: details.size,
+    manual_raw: manualBase.length,
+    manual_merged: allMerged.filter((m) => m.origin === 'manual').length,
     final_total: items.length,
-    identity: `${rawTotal}（各来源原始）− ${mergedCount}（合并/去重）= ${items.length}（收录）`,
+    identity: `${rawTotal}（各来源原始）− ${mergedCount}（合并/去重/硬闸）= ${items.length}（收录）`,
   };
   if (rawTotal - mergedCount !== items.length) {
     console.warn(`[feed] 对账不一致：${mergeReport.identity}`);
@@ -1163,20 +1571,25 @@ async function buildFeed() {
 
   const remote = results.filter((r) => r.kind !== 'manual');
   const remoteFailed = remote.filter((r) => r.status === 'failed').length;
+  const remoteStale = remote.filter((r) => r.status === 'stale').length;
   const stale = remoteFailed === remote.length;
 
   const builtAtMs = Date.now();
-  console.log(`[feed] 构建完成 ${items.length} 条（${mergeReport.identity}），耗时 ${builtAtMs - startedAt}ms，远端失败 ${remoteFailed}/${remote.length}，标签矛盾 ${audit.length}`);
+  console.log(
+    `[feed] 构建完成 ${items.length} 条（${mergeReport.identity}），耗时 ${builtAtMs - startedAt}ms，远端失败 ${remoteFailed}/${remote.length}，回落快照 ${remoteStale}，标签矛盾 ${audit.length}`
+  );
 
   return {
     builtAtMs, items,
-    sources: bySource.map(({ key, name, kind, status, count, note, error }) => ({ key, name, kind, status, count, note, error })),
-    mergeReport, audit, stale,
+    sources: bySource.map(({ key, name, kind, status, count, note, error, fetched_at }) => ({ key, name, kind, status, count, note, error, fetched_at })),
+    mergeReport, audit, stale, staleSources: remote.filter((r) => r.status === 'stale').map((r) => r.key),
   };
 }
 
+
 async function getFeed(force) {
-  const fresh = feed && !force && Date.now() - feed.builtAtMs < TTL_MS;
+  // 快照不算新鲜数据：命中快照也要触发一次真实重建
+  const fresh = feed && !force && !feed.fromSnapshot && Date.now() - feed.builtAtMs < TTL_MS;
   if (fresh) {
     hits += 1;
     return { feed, cacheHit: true };
@@ -1192,6 +1605,10 @@ async function getFeed(force) {
       .finally(() => {
         feedBuilding = null;
       });
+    // 已有快照可出内容：先返回快照，不把首屏阻塞在 7 个源的实时抓取上
+    if (feed && feed.fromSnapshot && !force) return { feed, cacheHit: true, snapshot: true };
+  } else if (feed && feed.fromSnapshot && !force) {
+    return { feed, cacheHit: true, snapshot: true };
   }
   await feedBuilding;
   return { feed, cacheHit: false };
@@ -1202,23 +1619,54 @@ async function getFeed(force) {
 const linkState = new Map();
 let linkRunning = false;
 
-async function probeLink(url) {
+async function timedFetch(url, opts, timeout) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), LINK_TIMEOUT_MS);
+  const timer = setTimeout(() => ctrl.abort(), timeout || LINK_TIMEOUT_MS);
   try {
-    let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctrl.signal, headers: { 'user-agent': UA } });
-    if ([400, 403, 405, 501].includes(res.status)) {
-      res = await fetch(url, { redirect: 'follow', signal: ctrl.signal, headers: { 'user-agent': UA } });
-    }
-    const s = res.status;
-    if (s === 404 || s === 410) return { state: 'dead', http_status: s };
-    if (s >= 200 && s < 400) return { state: 'ok', http_status: s };
-    if (s === 401 || s === 403 || s === 429) return { state: 'blocked', http_status: s };
-    return { state: 'error', http_status: s };
-  } catch (err) {
-    return { state: 'error', http_status: 0, error: String((err && err.message) || err) };
+    return await fetch(url, { ...opts, signal: ctrl.signal, redirect: 'follow' });
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/**
+ * 链接判定：HEAD 快路 + GET 复核。
+ * - HEAD 2xx/3xx 直接采信（verify_method: HEAD）
+ * - HEAD 404/410/405/501/403/400/5xx 或网络错误，一律回落 GET 复核
+ * - 只有 GET 也 404/410 才判 dead（CDN 对 HEAD 返 404、对 GET 返 200 是常见行为）
+ * - 结果带 verify_method / head_status / checked_at，供审计
+ */
+async function probeLink(url, opts = {}) {
+  const headers = { 'user-agent': UA };
+  const forceGet = opts.forceGet === true;
+  let headStatus = 0;
+  try {
+    if (!forceGet) {
+      try {
+        const head = await timedFetch(url, { method: 'HEAD', headers }, LINK_TIMEOUT_MS);
+        headStatus = head.status;
+      } catch (err) {
+        headStatus = 0;
+      }
+      if (headStatus >= 200 && headStatus < 400) {
+        return { state: 'ok', http_status: headStatus, method: 'HEAD', head_status: headStatus };
+      }
+    }
+    const res = await timedFetch(url, { headers }, LINK_TIMEOUT_MS);
+    const s = res.status;
+    const base = { method: 'GET', head_status: headStatus };
+    if (s === 404 || s === 410) return { state: 'dead', http_status: s, ...base };
+    if (s >= 200 && s < 400) return { state: 'ok', http_status: s, ...base };
+    if (s === 401 || s === 403 || s === 429) return { state: 'blocked', http_status: s, ...base };
+    return { state: 'error', http_status: s, ...base };
+  } catch (err) {
+    return {
+      state: 'error',
+      http_status: 0,
+      method: forceGet ? 'GET' : 'HEAD',
+      head_status: headStatus,
+      error: String((err && err.message) || err),
+    };
   }
 }
 
@@ -1232,20 +1680,30 @@ async function runLinkCheck() {
     if (!it.url || seen.has(it.url)) continue;
     seen.add(it.url);
     const st = linkState.get(it.url);
-    if (st && now - st.checked_at_ms < LINK_TTL_MS) continue;
+    // 快照里的 dead / 超过 TTL 的，都要重新探
+    if (st && !st.needs_reverify && now - st.checked_at_ms < LINK_TTL_MS) continue;
     todo.push(it.url);
   }
-  console.log(`[link] 开始检查 ${todo.length} 个唯一链接`);
+  // 快照里被判 dead 的子集优先复核（避免把上次的误判当结论）
+  todo.sort((a, b) => {
+    const sa = linkState.get(a);
+    const sb = linkState.get(b);
+    return (sb && sb.needs_reverify ? 1 : 0) - (sa && sa.needs_reverify ? 1 : 0);
+  });
+  console.log(`[link] 开始检查 ${todo.length} 个唯一链接（其中待复核 ${todo.filter((u) => (linkState.get(u) || {}).needs_reverify).length}）`);
   let cursor = 0;
   async function worker() {
     while (cursor < todo.length) {
       const url = todo[cursor];
       cursor += 1;
-      linkState.set(url, { ...(await probeLink(url)), checked_at_ms: Date.now() });
+      const prev = linkState.get(url);
+      const r = await probeLink(url, { forceGet: !!(prev && prev.needs_reverify) });
+      linkState.set(url, { ...r, checked_at_ms: Date.now(), from_snapshot: false, needs_reverify: false });
     }
   }
-  await Promise.all(Array.from({ length: Math.min(4, todo.length) }, worker));
-  console.log(`[link] 检查完成，失效 ${[...linkState.values()].filter((v) => v.state === 'dead').length} 条`);
+  await Promise.all(Array.from({ length: Math.min(8, todo.length) }, worker));
+  const dead = [...linkState.values()].filter((v) => v.state === 'dead' && !v.needs_reverify).length;
+  console.log(`[link] 检查完成，GET 复核后确认失效 ${dead} 条`);
   linkRunning = false;
 }
 
@@ -1253,27 +1711,104 @@ function scheduleLinkCheck() {
   setTimeout(() => runLinkCheck().catch((e) => console.log('[link] 失败', e.message)), 3000);
 }
 
-/* --------------------------------------------------------------- 序列化 */
-
-function daysLeft(deadline, nowMs) {
-  if (!deadline) return null;
-  const end = Date.parse(`${deadline}T23:59:59+08:00`);
-  if (Number.isNaN(end)) return null;
-  return Math.ceil((end - nowMs) / 86400000);
+/**
+ * 唯一出口：页头/页脚/对账行/stats/link_check 全部读这一个函数的结果。
+ * dead 只统计「GET 复核确认」的；快照里未复核的算 dead_pending（页面显示「复核中」）。
+ * 没检测时 checked < unique，页面必须显示「—」或「检测中 N/M」，不允许显示「失效 0 条」。
+ */
+function linkSummary(items) {
+  const byUrl = new Map();
+  for (const it of items) {
+    if (!it.url) continue;
+    const rec = byUrl.get(it.url) || { ids: [] };
+    rec.ids.push(it.id);
+    byUrl.set(it.url, rec);
+  }
+  const now = Date.now();
+  let checked = 0;
+  let ok = 0;
+  let blocked = 0;
+  let error = 0;
+  let deadConfirmed = 0;
+  let deadPending = 0;
+  let staleCheck = 0;
+  const methods = { HEAD: 0, GET: 0 };
+  const dead = [];
+  const blockedList = [];
+  for (const [url, rec] of byUrl) {
+    const st = linkState.get(url);
+    if (!st || !st.checked_at_ms) continue;
+    checked += 1;
+    methods[st.method === 'HEAD' ? 'HEAD' : 'GET'] += 1;
+    if (now - st.checked_at_ms > 24 * 3600 * 1000) staleCheck += 1;
+    if (st.state === 'ok') ok += 1;
+    else if (st.state === 'blocked') {
+      blocked += 1;
+      blockedList.push({ url, http_status: st.http_status, checked_at: new Date(st.checked_at_ms).toISOString(), ids: rec.ids });
+    } else if (st.state === 'dead') {
+      if (st.needs_reverify || st.from_snapshot) deadPending += 1;
+      else {
+        deadConfirmed += 1;
+        dead.push({
+          url,
+          http_status: st.http_status,
+          head_status: st.head_status || 0,
+          method: st.method || 'GET',
+          checked_at: new Date(st.checked_at_ms).toISOString(),
+          ids: rec.ids,
+        });
+      }
+    } else error += 1;
+  }
+  const fresh = checked
+    ? Math.min(...[...byUrl.keys()].map((u) => (linkState.get(u) || {}).checked_at_ms || now))
+    : 0;
+  return {
+    unique: byUrl.size,
+    total_items: items.length,
+    shared_items: items.length - byUrl.size,
+    checked,
+    unverified: byUrl.size - checked,
+    ok,
+    blocked,
+    blocked_list: blockedList,
+    error,
+    dead_confirmed: deadConfirmed,
+    dead_pending: deadPending,
+    dead,
+    methods,
+    stale_check: staleCheck,
+    running: linkRunning,
+    fresh_at: fresh ? new Date(fresh).toISOString() : null,
+    coverage_pct: byUrl.size ? Math.round((checked / byUrl.size) * 100) : 0,
+    note: 'dead 只统计 GET 复核确认的；HEAD 成功才算 HEAD，其余一律 GET 复核',
+  };
 }
+
+/* --------------------------------------------------------------- 序列化 */
 
 function serialize(feedData, cacheHit) {
   const now = Date.now();
   const items = feedData.items.map((it) => {
-    const dl = daysLeft(it.deadline, now);
+    const tz = it.deadline_tz || TZ_CN;
+    const dl = dayDiff(it.deadline, tz, now);
+    const state = deadlineStateOf(it, now);
     const link = it.url ? linkState.get(it.url) : null;
     return {
       ...it,
       days_left: dl,
-      deadline_state: dl === null ? (it.deadline_note ? 'undecided' : 'standing') : dl < 0 ? 'expired' : dl <= 7 ? 'urgent' : 'active',
+      deadline_state: state,
       link_status: link
-        ? { state: link.state, http_status: link.http_status, checked_at: new Date(link.checked_at_ms).toISOString() }
-        : { state: 'unknown', http_status: 0, checked_at: null },
+        ? {
+            state: link.state,
+            http_status: link.http_status,
+            method: link.method || 'GET',
+            head_status: link.head_status || 0,
+            checked_at: link.checked_at_ms ? new Date(link.checked_at_ms).toISOString() : null,
+            needs_reverify: !!link.needs_reverify,
+            from_snapshot: !!link.from_snapshot,
+          }
+        : { state: 'unknown', http_status: 0, method: '', checked_at: null, needs_reverify: false, from_snapshot: false },
     };
   });
 
@@ -1292,16 +1827,7 @@ function serialize(feedData, cacheHit) {
     if (tags.length) groups.push({ group: g, tags });
   }
 
-  const uniqueUrls = new Set(items.map((i) => i.url));
-  const checked = [...uniqueUrls].filter((u) => {
-    const s = linkState.get(u);
-    return s && Date.now() - s.checked_at_ms < LINK_TTL_MS;
-  }).length;
-  const dead = [...uniqueUrls].filter((u) => {
-    const s = linkState.get(u);
-    return s && s.state === 'dead';
-  });
-
+  const link = linkSummary(items);
   const unknownLabels = items.reduce((acc, it) => {
     for (const t of it.tags) if (/-unknown$/.test(t.key)) acc += 1;
     return acc;
@@ -1317,9 +1843,94 @@ function serialize(feedData, cacheHit) {
     .filter(([, ids]) => ids.length > 1)
     .map(([url, ids]) => ({ url, ids }));
 
+  /* ------------------------------ 对账（recon）只有一个定义源 ------------------------------ */
+  const listed = items.filter((i) => i.listed);
+  const fieldComplete = items.filter((i) => i.gain && i.usage && i.howto).length;
+  const executable = items.filter((i) => i.executable).length;
+  const eligibilityParsed = items.filter((i) => i.eligibility_state === 'parsed').length;
+  const evidenceEvaluable = items.filter((i) => i.evidence_strength === 'A' || i.evidence_strength === 'B').length;
+
+  // 独立权益数 = total − Σ(同一「领取动作」重复数)
+  //   OpenRouter 18 个免费模型：一个账号/一个 key/一个额度池 → 扣 17
+  //   Devpost 27 场：27 个报名页、27 份奖金、分别报名 → 不扣
+  const groupCounts = new Map();
+  for (const it of items) {
+    if (!it.group_key) continue;
+    groupCounts.set(it.group_key, (groupCounts.get(it.group_key) || 0) + 1);
+  }
+  let groupDup = 0;
+  let collapsed = 0;
+  const groupList = [];
+  for (const [key, count] of groupCounts) {
+    const sample = items.find((i) => i.group_key === key);
+    const isSameAction = items.some((i) => i.group_key === key && i.dedupe_group === key);
+    const dup = isSameAction ? count - 1 : 0;
+    groupDup += dup;
+    collapsed += count - 1;
+    groupList.push({
+      key,
+      label: key === 'openrouter' ? 'OpenRouter 免费模型' : key === 'devpost' ? 'Devpost 开放赛事' : key,
+      count,
+      dup,
+      dedupe: isSameAction,
+      note: sample ? sample.name : '',
+    });
+  }
+  const independentBenefits = items.length - groupDup;
+
+  const bySubcat = {};
+  for (const it of items) if (it.subcat) bySubcat[it.subcat] = (bySubcat[it.subcat] || 0) + 1;
+  const byEntryType = {};
+  for (const it of items) byEntryType[it.entry_type] = (byEntryType[it.entry_type] || 0) + 1;
+
+  const recon = {
+    generated_at: new Date(feedData.builtAtMs).toISOString(),
+    total: items.length,
+    listed: listed.length,
+    hidden_entry: items.length - listed.length,
+    raw_total: feedData.mergeReport.raw_total,
+    merged: (feedData.mergeReport.merged || []).length,
+    identity: feedData.mergeReport.identity,
+    independent_benefits: independentBenefits,
+    group_dup: groupDup,
+    collapsed,
+    groups: groupList,
+    field_complete: fieldComplete,
+    missing_detail: items.length - fieldComplete,
+    executable,
+    eligibility_parsed: eligibilityParsed,
+    eligibility_unparsed: items.length - eligibilityParsed,
+    evidence_evaluable: evidenceEvaluable,
+    evidence_c: items.filter((i) => i.evidence_strength === 'C').length,
+    urgent: items.filter((i) => i.deadline_state === 'urgent').length,
+    expired: items.filter((i) => i.deadline_state === 'expired').length,
+    tz_unknown: items.filter((i) => i.deadline_state === 'tz_unknown').length,
+    date_unknown: items.filter((i) => !i.date_known).length,
+    link: {
+      unique: link.unique,
+      checked: link.checked,
+      dead: link.dead_confirmed,
+      dead_pending: link.dead_pending,
+      blocked: link.blocked,
+      ok: link.ok,
+      coverage_pct: link.coverage_pct,
+      running: link.running,
+      fresh_at: link.fresh_at,
+    },
+    definitions: {
+      independent_benefits: '按「领取动作」去重：同一账号/同一入口/同一动作算 1 项（OpenRouter 18 个免费模型 = 1 项，Devpost 27 场各自报名 = 27 项）',
+      field_complete: 'gain/usage/howto 三个字段非空（原「三要素齐全」，改名「字段完整」）',
+      executable: 'howto 非模板 + 入口类型为 claim/apply + 资格已解析 + 证据 A/B 级',
+      eligibility_parsed: 'conditions 不含占位句且未被标为资格未解析',
+      evidence_evaluable: 'evidence_strength ∈ {A,B}：A=来源页+状态码+摘录，B=来源页+摘录（人工核实）',
+      link_dead: 'dead 只统计 GET 复核后仍 404/410 的链接',
+    },
+  };
+
   return {
     generated_at: new Date(feedData.builtAtMs).toISOString(),
     served_at: new Date(now).toISOString(),
+    from_snapshot: !!feedData.fromSnapshot,
     cache: {
       hit: cacheHit,
       age_seconds: Math.round((now - feedData.builtAtMs) / 1000),
@@ -1329,30 +1940,62 @@ function serialize(feedData, cacheHit) {
     },
     stale: feedData.stale,
     stale_reason: feedData.stale ? '所有远端来源抓取失败，当前只展示 data/ 里的人工条目快照，数据可能未更新' : '',
+    stale_sources: feedData.staleSources || [],
+    recon,
     merge_report: feedData.mergeReport,
-    audit: { checked: items.length, issues: feedData.audit },
+    audit: {
+      checked: items.length,
+      issues: (feedData.audit || []).filter((a) => a.level !== 'warn'),
+      warnings: (feedData.audit || []).filter((a) => a.level === 'warn'),
+    },
     link_check: {
-      running: linkRunning,
+      running: link.running,
       total_items: items.length,
-      unique_urls: uniqueUrls.size,
-      shared_items: items.length - uniqueUrls.size,
-      checked,
-      unverified: uniqueUrls.size - checked,
-      dead,
+      unique_urls: link.unique,
+      shared_items: link.shared_items,
+      checked: link.checked,
+      unverified: link.unverified,
+      confirmed_dead: link.dead_confirmed,
+      pending_reverify: link.dead_pending,
+      ok: link.ok,
+      blocked: link.blocked,
+      blocked_list: link.blocked_list,
+      dead: link.dead,
+      methods: link.methods,
+      stale_check: link.stale_check,
+      coverage_pct: link.coverage_pct,
+      fresh_at: link.fresh_at,
       shared_detail: sharedDetail,
+      note: link.note,
     },
     sources: feedData.sources,
     stats: {
       total: items.length,
-      urgent: items.filter((i) => i.deadline_state === 'urgent').length,
-      expired: items.filter((i) => i.deadline_state === 'expired').length,
-      dead_links: items.filter((i) => i.link_status.state === 'dead').length,
+      listed: listed.length,
+      hidden_entry: items.length - listed.length,
+      urgent: recon.urgent,
+      expired: recon.expired,
+      tz_unknown: recon.tz_unknown,
+      // 与 link_check.confirmed_dead / recon.link.dead 同源，三处必须相等
+      dead_links: link.dead_confirmed,
       unknown_tags: unknownLabels,
-      missing_detail: items.filter((i) => !i.gain || !i.usage || !i.howto).length,
+      missing_detail: recon.missing_detail,
+      field_complete: fieldComplete,
+      executable,
+      eligibility_parsed: eligibilityParsed,
+      evidence_evaluable: evidenceEvaluable,
+      independent_benefits: independentBenefits,
       by_cat: items.reduce((acc, i) => {
         acc[i.cat] = (acc[i.cat] || 0) + 1;
         return acc;
       }, {}),
+      by_subcat: bySubcat,
+      by_entry_type: byEntryType,
+      by_group: groups.reduce((acc, g) => {
+        acc[g.group] = g.tags.length;
+        return acc;
+      }, {}),
+      by_region: groups.find((g) => g.group === '地区') ? groups.find((g) => g.group === '地区').tags.map((t) => ({ key: t.key, label: t.label, count: t.count })) : [],
     },
     tag_catalog: groups,
     items,
@@ -1409,15 +2052,52 @@ const server = http.createServer(async (req, res) => {
   sendJson(res, 404, { ok: false, error: 'not found', path: url.pathname });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`[server] listening on http://${HOST}:${PORT} (feed ttl ${TTL_MS / 60000}min)`);
-  getFeed(false)
-    .then(() => console.log('[server] 首次数据构建完成'))
-    .catch((e) => console.log('[server] 首次构建失败', e.message));
-  setInterval(() => runLinkCheck().catch((e) => console.log('[link] 失败', e.message)), LINK_TTL_MS).unref();
-});
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`[server] listening on http://${HOST}:${PORT} (feed ttl ${TTL_MS / 60000}min)`);
+    // 冷启动：先拿打包快照顶上（首屏不空白），后台再重新构建覆盖
+    const snap = bootFromSnapshot();
+    if (snap) {
+      feed = snap;
+      console.log(`[server] 已载入打包快照 ${snap.items.length} 条（generated_at ${new Date(snap.builtAtMs).toISOString()}），后台重新构建中`);
+      scheduleLinkCheck();
+    }
+    getFeed(false)
+      .then(() => console.log('[server] 首次数据构建完成'))
+      .catch((e) => console.log('[server] 首次构建失败', e.message));
+    setInterval(() => runLinkCheck().catch((e) => console.log('[link] 失败', e.message)), LINK_TTL_MS).unref();
+  });
 
-process.on('SIGTERM', () => {
-  console.log('[server] SIGTERM');
-  server.close(() => process.exit(0));
-});
+  process.on('SIGTERM', () => {
+    console.log('[server] SIGTERM');
+    server.close(() => process.exit(0));
+  });
+}
+
+module.exports = {
+  buildFeed,
+  serialize,
+  getFeed,
+  probeLink,
+  linkSummary,
+  loadDataFiles,
+  loadDetails,
+  finalize,
+  deriveTags,
+  auditItems,
+  subcatOf,
+  resolveEntryType,
+  evidenceStrengthOf,
+  dayDiff,
+  deadlineStateOf,
+  regionTag,
+  regionScopeOf,
+  SUBCATS,
+  ENTRY_TYPES,
+  SOURCES,
+  linkState,
+  seedLinkState,
+  loadSnapshot,
+  hostOf,
+};
+

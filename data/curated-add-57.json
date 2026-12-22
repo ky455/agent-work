@@ -30,7 +30,8 @@
   "notes": "中国移动无全国校园专区网页（首页导航无校园/学生入口），本条用分省公告取证；公告页为 CSR，curl 只得到 3KB 空壳，需渲染核验",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "cn-telecom-sc-campus99",
@@ -457,7 +458,8 @@
   "notes": "学生版领用协议另有专页（creditcard/pc/agreement/college_agreement.pdf）",
   "need_email": false,
   "need_card": true,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "cgb-faner-discontinued",
@@ -1379,7 +1381,8 @@
   "notes": "2026 年度已截止，2027 年度按同一节奏（3—5 月）准备；政策问答页为 SSR，可直接读",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "sanxiaxiang-2026",
@@ -1411,7 +1414,8 @@
   "notes": "微信生态无公开检索接口，无法自动枚举；只能人工维护",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "fanjiaxiang-2026",
@@ -1444,7 +1448,8 @@
   "notes": "与「三下乡」共用一个小程序入口；各校团委通常另有校内通知",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "moe-social-practice-2026",
@@ -1476,7 +1481,8 @@
   "notes": "2026 年度已结束；专题页为活动官方聚合页，可看各校成果",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "red-dream-journey",
@@ -1500,16 +1506,17 @@
    "deadline": "随大赛周期"
   },
   "applicability": "在创业服务网有项目的学生；学历不限",
-  "url": "https://cy.ncss.org.cn/problem",
+  "url": "https://cy.ncss.cn/",
   "status": "页面解析",
   "verify_level": "页面解析",
-  "source": "https://cy.ncss.org.cn/problem",
+  "source": "https://cy.ncss.cn/",
   "verified_at": "2026-12-22",
   "risk": "低：必须先有项目才能报名活动",
-  "notes": "该站为 SSR（36KB），FAQ 页可直接解析",
+  "notes": "该站为 SSR（36KB），FAQ 页可直接解析；入口已从 cy.ncss.org.cn/problem（FAQ 页）改为全国大学生创业服务网首页（赛道报名入口在该站），保留「活动」分类：原文只写报名+实践，无评审奖项闭环",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "art-festival-8",
@@ -1542,7 +1549,8 @@
   "notes": "教育部原文页为 SSR（26.8KB），可直接解析要求与参加人员",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "constitution-11",
@@ -1574,7 +1582,8 @@
   "notes": "以思政教育为主，不是「给钱型」福利，但对综测/评优有效",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "self-improvement-star-2026",
@@ -1606,7 +1615,8 @@
   "notes": "资助金额与名额来自 2026 年活动通知与省级/校级转发件；申报入口为各校团委",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "news"
  },
  {
   "id": "integrity-education-11",
@@ -1639,7 +1649,8 @@
   "notes": "教育部互动站（hudong.moe.gov.cn）为通知正式发布域",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "cyber-culture-festival-9",
@@ -1672,7 +1683,8 @@
   "notes": "中国大学生在线为教育部主办，公告页 SSR 可读",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "lijing-zhonghua-2026",
@@ -1705,7 +1717,8 @@
   "notes": "国学知识竞答为其中面向学生的低门槛参与项",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  },
  {
   "id": "hsd-huawei-ambassador",
@@ -1738,7 +1751,8 @@
   "notes": "与「华为云 HCSD」是两套体系：HSD 属终端/鸿蒙生态，HCSD 属华为云",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "apply"
  },
  {
   "id": "hcsd-huaweicloud",
@@ -1771,7 +1785,8 @@
   "notes": "专科院校同样可申请（原文写「大学、大专」）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "apply"
  },
  {
   "id": "xiaomi-mifans-club",
@@ -1804,7 +1819,8 @@
   "notes": "内容取自小米社区官方帖（某校纳新公告），非小米官网活动页",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "news"
  },
  {
   "id": "college-student-of-year",
@@ -1837,7 +1853,8 @@
   "notes": "「每校限推荐 1 人」来自省级转发件，属历年通行做法；以当年通知为准",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "notice"
  },
  {
   "id": "dxs-activity-hub",
@@ -1870,6 +1887,7 @@
   "notes": "本站是「校园活动」类目最稳定的公开入口，建议作为人工巡检首页（robots.txt 404，无禁止）",
   "need_email": false,
   "need_card": false,
-  "undergrad_only": false
+  "undergrad_only": false,
+  "entry_type": "hub"
  }
 ]
