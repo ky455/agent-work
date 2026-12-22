@@ -1143,6 +1143,10 @@ function finalize(base) {
     gain: base.gain || base.value || '',
     usage: base.usage || '',
     howto: base.howto || '',
+    howto_steps: normalizeSteps(base.howto_steps),
+    howto_steps_status: base.howto_steps_status || '',
+    howto_basis: base.howto_basis || '',
+    scene: base.scene || '',
     detail_source: base.detail_source || 'derived',
     expires: base.expires || '',
     deadline: base.deadline || null,
@@ -1243,6 +1247,22 @@ function finalize(base) {
 }
 
 /**
+ * 分步教程归一：只保留有正文的步骤，序号按数组顺序重排（外部交付的 step 序号作为参考，
+ * 不信任其连续性），每步保留环节 + 正文 + 原文依据。
+ */
+function normalizeSteps(steps) {
+  if (!Array.isArray(steps)) return null;
+  const out = [];
+  for (const s of steps) {
+    if (!s) continue;
+    const text = String(s.text || '').trim();
+    if (!text) continue;
+    out.push({ step: out.length + 1, stage: String(s.stage || '').trim(), text, basis: String(s.basis || '').trim() });
+  }
+  return out.length ? out : null;
+}
+
+/**
  * 证据分级（第 5 轮扩源数据后按实际证据结构适配，原「无摘录即 C」会把 46 条 B 级误杀）：
  *   C = 没有真实来源页，或来源页不可用（http_status >= 400 / 0 且无摘录）→ 不上架
  *   A = 真实来源页 + 状态码 + 原文摘录
@@ -1323,6 +1343,11 @@ function manualToBase(raw, details) {
     related_ids: raw.related_ids || null,
     related_titles: raw.related_titles || null,
     verify_level: raw.verify_level || '',
+    // 分步教程（需求盘点侧按原文拆分，步骤带 basis 依据）；status=not_splittable 的不编造步骤
+    howto_steps: Array.isArray(raw.howto_steps) ? raw.howto_steps : null,
+    howto_steps_status: raw.howto_steps_status || '',
+    howto_basis: raw.howto_basis || '',
+    scene: raw.scene || '',
     // 证据：优先用数据里已核实的真实来源页 + 原文摘录（evidence-fixes.json 产物）；
     // 没有时退回真实 source + 条件原文摘录，绝不写 data/*.json 文件名
     evidence: buildManualEvidence(raw),
@@ -2079,6 +2104,23 @@ function serialize(feedData, cacheHit) {
     verify_sum: verifySum,
     evidence_bytes: { known: bytesKnown, total: items.length, note: 'bytes = 抓取时响应体字节数，仅自动抓取/人工补抓记录；0 表示未记录，不代表页面为空' },
     evidence_excerpt_missing: excerptMissing,
+    howto_steps: (() => {
+      const withSteps = items.filter((i) => Array.isArray(i.howto_steps) && i.howto_steps.length);
+      const dist = {};
+      let stepsTotal = 0;
+      for (const i of withSteps) {
+        stepsTotal += i.howto_steps.length;
+        dist[i.howto_steps.length] = (dist[i.howto_steps.length] || 0) + 1;
+      }
+      return {
+        items_with_steps: withSteps.length,
+        steps_total: stepsTotal,
+        rewritten: items.filter((i) => i.howto_steps_status === 'rewritten').length,
+        not_splittable: items.filter((i) => i.howto_steps_status === 'not_splittable').length,
+        distribution: dist,
+        note: '分步教程按官方原文拆分（去哪/准备什么/点什么/注意什么，每步带 basis 原文依据）；「原文未给步骤」的条目不拆、不编造',
+      };
+    })(),
     independent_benefits: independentBenefits,
     group_dup: groupDup,
     collapsed,
@@ -2117,6 +2159,7 @@ function serialize(feedData, cacheHit) {
       eligibility_parsed: 'conditions 不含占位句且未被标为资格未解析',
       evidence_evaluable: 'evidence_strength ∈ {A,B}：A=来源页可达+状态码+原文摘录；B=来源页可达+状态码，但正文未取到摘录（SPA/反爬）或仅有条件原文摘录',
       evidence_bytes: 'bytes 记录的是抓取时的响应体字节数；只有自动抓取或人工补抓过的条目才有，0 = 未记录（不代表页面为空）',
+      howto_steps: '分步教程 = 按官方原文拆的 3—5 步（去哪/准备什么/点什么/注意什么），每步带原句依据；标「原文未给步骤」的条目不拆、不编造',
       link_coverage: 'coverage_pct = 已检测/唯一 URL；ok_pct = 链接正常/唯一 URL；error 计入「未判定」而不是「失效」',
       link_dead: 'dead 只统计 GET 复核后仍 404/410 的链接',
     },

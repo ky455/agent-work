@@ -160,6 +160,19 @@ function main() {
     const okPct = lc.unique_urls ? Math.round((lc.ok / lc.unique_urls) * 1000) / 10 : 0;
     check('ok_pct = 正常数/唯一链接', recon.link.ok_pct === okPct, `${recon.link.ok_pct}% vs ${okPct}%（正常 ${lc.ok}/${lc.unique_urls}）`);
 
+    // 29-32：分步教程（第 3 批 howto-steps：114 条改写 + 2 条不拆）
+    const hs = recon.howto_steps || {};
+    const stepItems = items.filter((i) => Array.isArray(i.howto_steps) && i.howto_steps.length);
+    const stepsTotal = stepItems.reduce((s, i) => s + i.howto_steps.length, 0);
+    check('分步教程条数/步数 = recon 记录', hs.items_with_steps === stepItems.length && hs.steps_total === stepsTotal, `${stepItems.length} 条 / ${stepsTotal} 步（recon ${hs.items_with_steps}/${hs.steps_total}）`);
+    const badSeq = stepItems.filter((i) => i.howto_steps.some((s, k) => s.step !== k + 1 || !String(s.text || '').trim()));
+    check('分步序号连续且正文非空', badSeq.length === 0, badSeq.map((i) => i.id).join(',') || 'ok');
+    const badStage = stepItems.filter((i) => i.howto_steps.some((s) => !['去哪', '准备什么', '点什么', '注意什么'].includes(s.stage)));
+    check('分步环节 ∈ 去哪/准备什么/点什么/注意什么', badStage.length === 0, badStage.map((i) => i.id).join(',') || 'ok');
+    const notSplit = items.filter((i) => i.howto_steps_status === 'not_splittable');
+    check('「原文未给步骤」不编造步骤', notSplit.every((i) => !i.howto_steps) && notSplit.every((i) => String(i.howto || '').trim()), `${notSplit.length} 条：${notSplit.map((i) => i.id).join(',') || '—'}`);
+    check('分步教程覆盖 ≥ 114 条', stepItems.length >= 114, `${stepItems.length} 条`);
+
     const failed = checks.filter((c) => !c.ok);
     console.log('\n===== 对账自查 =====');
     for (const c of checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name}  —— ${c.detail}`);

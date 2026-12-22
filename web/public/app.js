@@ -591,6 +591,23 @@ function cardHtml(item, verdict) {
       ? `<p class="elig-note"><b>资格未解析</b>${esc(item.eligibility_note)}</p>`
       : '';
 
+  // 分步教程：按原文拆好的步骤直接渲染；「原文未给步骤」的条目不拆，保持原 howto 并标注
+  const steps = Array.isArray(item.howto_steps) && item.howto_steps.length ? item.howto_steps : null;
+  const howtoRow = steps
+    ? `<div class="what-row what-row--steps"><span class="what-k">怎么领</span>
+        <ol class="steps">${steps
+          .map(
+            (s) =>
+              `<li><span class="step-body"><span class="step-stage">${esc(s.stage || '步骤')}</span><span class="step-text">${esc(
+                s.text
+              )}</span>${s.basis ? `<span class="step-basis" title="${esc(s.basis)}">原文依据</span>` : ''}</span></li>`
+          )
+          .join('')}</ol>
+      </div>`
+    : `<div class="what-row"><span class="what-k">怎么领</span><p class="what-v">${esc(item.howto || '—')}${
+        item.howto_steps_status === 'not_splittable' ? '<span class="step-none">（原文未给步骤，未拆分）</span>' : ''
+      }</p></div>`;
+
   return `<article class="${cls}">
     <div class="card-top">
       <span class="tag ${CAT_CLASS[item.cat] || 'tag--welfare'}">${esc(item.cat)}${item.subcat ? ` · ${esc(item.subcat)}` : ''}</span>
@@ -606,7 +623,7 @@ function cardHtml(item, verdict) {
     <div class="what">
       <div class="what-row"><span class="what-k">能得到什么</span><p class="what-v">${esc(item.gain || item.value)}</p></div>
       <div class="what-row"><span class="what-k">能用来做什么</span><p class="what-v">${esc(item.usage || '—')}</p></div>
-      <div class="what-row"><span class="what-k">怎么领</span><p class="what-v">${esc(item.howto || '—')}</p></div>
+      ${howtoRow}
     </div>
     <div class="card-deadline">${deadlineLine}<span class="${countCls}">${esc(dl.label)}</span></div>
     <ul class="card-tags">${ctags}</ul>

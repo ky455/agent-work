@@ -62,7 +62,35 @@
    "school_email": "资费页未提邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "湖南电信校园营业厅，或联系校园客户经理",
+    "basis": "原文「到湖南电信校园营业厅/校园客户经理处」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "身份证",
+    "basis": "原文「带身份证」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "核验年龄与学籍后办理",
+    "basis": "原文「核验年龄与学籍后办理」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "该页是湖南电信资费公示，没有线上办理按钮",
+    "basis": "原文「该页是湖南电信资费公示，没有线上办理按钮」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：该页是湖南电信资费公示，没有线上办理按钮：带身份证到湖南电信校园营业厅/校园客户经理处核验年龄与学籍后办理"
  },
  {
   "id": "cn-telecom-sc-tianyi39",
@@ -123,7 +151,29 @@
    "degree": "原文只写「校园学生」，未区分学历"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "四川电信资费专区",
+    "basis": "原文「在四川电信资费专区」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "搜「天翼学子39套餐」，确认方案编号 25SC100103",
+    "basis": "原文「搜『天翼学子39套餐』确认方案编号 25SC100103」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "走校园渠道办理：线上校园渠道或校内营业厅",
+    "basis": "原文「然后走校园渠道（线上校园渠道或校内营业厅）办理」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在四川电信资费专区搜「天翼学子39套餐」确认方案编号 25SC100103，然后走校园渠道（线上校园渠道或校内营业厅）办理"
  },
  {
   "id": "vercel-hobby-free",
@@ -182,7 +232,41 @@
    "student": "官方页未设学生限制，条款按个人项目定义"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Vercel 注册页",
+    "basis": "原文「注册 Vercel」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "GitHub 账号（用 GitHub 账号注册）",
+    "basis": "原文「用 GitHub 账号注册 Vercel」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "New Project → 选仓库",
+    "basis": "原文「New Project → 选仓库」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "部署",
+    "basis": "原文「部署」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "免费额度无需绑卡",
+    "basis": "原文「免费额度无需绑卡」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：用 GitHub 账号注册 Vercel → New Project → 选仓库 → 部署，免费额度无需绑卡"
  },
  {
   "id": "supabase-free",
@@ -241,7 +325,29 @@
    "bank_card": "免费计划注册不需要绑卡"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Supabase（注册）",
+    "basis": "原文「注册 Supabase」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "New project → 选区域",
+    "basis": "原文「New project → 选区域」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "拿到数据库连接串与 API Key",
+    "basis": "原文「拿到数据库连接串与 API Key」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：注册 Supabase → New project → 选区域 → 拿到数据库连接串与 API Key"
  },
  {
   "id": "aliyun-free-trial",
@@ -300,7 +406,35 @@
    "bank_card": "页面未统一写是否绑卡，按各产品试用规则"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "阿里云控制台登录",
+    "basis": "原文「登录阿里云（实名）」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "实名认证",
+    "basis": "原文「（实名）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "打开免费试用页，选产品",
+    "basis": "原文「打开免费试用页 → 选产品」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "点「立即试用」按提示开通",
+    "basis": "原文「点『立即试用』按提示开通」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：登录阿里云（实名）→ 打开免费试用页 → 选产品 → 点「立即试用」按提示开通"
  },
  {
   "id": "huawei-free-test",
@@ -359,7 +493,41 @@
    "bank_card": "活动页未写是否需绑卡，按具体产品领取页"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "华为云控制台登录",
+    "basis": "原文「登录华为云（实名）」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "实名认证",
+    "basis": "原文「（实名）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "进免费体验中心，选产品",
+    "basis": "原文「免费体验中心 → 选产品」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "点「立即体验」",
+    "basis": "原文「点『立即体验』」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "每天 0 点放名额",
+    "basis": "原文「每天 0 点放名额」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：登录华为云（实名）→ 免费体验中心 → 选产品 → 点「立即体验」，每天 0 点放名额"
  },
  {
   "id": "aws-educate-free",
@@ -418,7 +586,35 @@
    "student": "官方写明面向任何个人，不限在校生"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "AWS Educate 页面",
+    "basis": "原文「打开 AWS Educate 页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点「立即注册」",
+    "basis": "原文「点『立即注册』」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "邮箱（用邮箱注册）",
+    "basis": "原文「用邮箱注册」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "注册后进入课程与实验",
+    "basis": "原文「进入课程与实验」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 AWS Educate 页 → 点「立即注册」→ 用邮箱注册 → 进入课程与实验"
  },
  {
   "id": "sketch-education",
@@ -478,7 +674,35 @@
    "school_email": "页面写提供 eligibility 证明材料，未指定学校邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Sketch Education 页",
+    "basis": "原文「打开 Sketch Education 页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点 Apply now",
+    "basis": "原文「Apply now」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "学校/身份信息",
+    "basis": "原文「填学校/身份信息」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "等待验证通过；验证期可用 30 天",
+    "basis": "原文「等待验证通过（验证期可用 30 天）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Sketch Education 页 → Apply now → 填学校/身份信息 → 等待验证通过（验证期可用 30 天）"
  },
  {
   "id": "framer-education",
@@ -538,7 +762,35 @@
    "school_email": "页面只写 Apply for the discount，未指定邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Framer Education 页",
+    "basis": "原文「打开 Framer Education 页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点 Apply for the discount",
+    "basis": "原文「Apply for the discount」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "学校邮箱或证明材料",
+    "basis": "原文「用学校邮箱/证明材料申请」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "通过后账号变为教育折扣",
+    "basis": "原文「通过后账号变为教育折扣」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Framer Education 页 → Apply for the discount → 用学校邮箱/证明材料申请 → 通过后账号变为教育折扣"
  },
  {
   "id": "ansys-student-free",
@@ -597,7 +849,35 @@
    "school_email": "页面未指定必须学校邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Ansys for Students 页",
+    "basis": "原文「打开 Ansys for Students」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点 Get Free Student Software",
+    "basis": "原文「Get Free Student Software」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "注册账号",
+    "basis": "原文「注册账号」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "下载学生版并在线激活",
+    "basis": "原文「下载学生版并在线激活」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Ansys for Students → Get Free Student Software → 注册账号 → 下载学生版并在线激活"
  },
  {
   "id": "altium-education",
@@ -656,7 +936,35 @@
    "degree": "页面未写学历限制；具体资格在 See If You Qualify 里"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Altium Education 学生页",
+    "basis": "原文「打开 Altium Education 学生页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点 Apply Now / See If You Qualify",
+    "basis": "原文「Apply Now / See If You Qualify」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "学籍信息",
+    "basis": "原文「提交学籍信息」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "按邮件指引激活",
+    "basis": "原文「按邮件指引激活」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Altium Education 学生页 → Apply Now / See If You Qualify → 提交学籍信息 → 按邮件指引激活"
  },
  {
   "id": "ibm-skillsbuild",
@@ -715,7 +1023,35 @@
    "student": "页面同时面向高中生/大学生/教育者，不限在校"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "IBM SkillsBuild",
+    "basis": "原文「打开 IBM SkillsBuild」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选 College Students",
+    "basis": "原文「选 College Students」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "注册，然后选课程学习",
+    "basis": "原文「注册 → 选课程学习」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "完成测验领徽章",
+    "basis": "原文「完成测验领徽章」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 IBM SkillsBuild → 选 College Students → 注册 → 选课程学习 → 完成测验领徽章"
  },
  {
   "id": "overleaf-student-free",
@@ -774,7 +1110,35 @@
    "school_email": "页面未要求学校邮箱，验证方式以注册页为准"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Overleaf（注册）",
+    "basis": "原文「注册 Overleaf」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "打开 Account",
+    "basis": "原文「打开 Account」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "选择 Student 身份并填学校",
+    "basis": "原文「选择 Student 身份并填学校」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "提交后自动切到 Student Free",
+    "basis": "原文「自动切到 Student Free」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：注册 Overleaf → 打开 Account → 选择 Student 身份并填学校 → 自动切到 Student Free"
  },
  {
   "id": "tableau-student-free",
@@ -833,7 +1197,29 @@
    "degree": "页面未写学历限制"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Tableau for Students 页",
+    "basis": "原文「打开 Tableau for Students」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "下载 Tableau Desktop Public Edition",
+    "basis": "原文「下载 Tableau Desktop Public Edition」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "注册 Tableau Public 账号",
+    "basis": "原文「注册 Tableau Public 账号」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Tableau for Students → 下载 Tableau Desktop Public Edition → 注册 Tableau Public 账号"
  },
  {
   "id": "miro-education-student",
@@ -892,7 +1278,35 @@
    "degree": "页面未写学历限制"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Miro Education",
+    "basis": "原文「打开 Miro Education」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点 Apply as student",
+    "basis": "原文「Apply as student」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填学校与用途",
+    "basis": "原文「填学校与用途」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "通过后团队升级为 Student 计划",
+    "basis": "原文「通过后团队升级为 Student 计划」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Miro Education → Apply as student → 填学校与用途 → 通过后团队升级为 Student 计划"
  },
  {
   "id": "m365-a1-free",
@@ -951,7 +1365,35 @@
    "school_email": "以学校账号体系为准，部分学校用学号邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "准备什么",
+    "text": "先确认学校是否订阅 A1",
+    "basis": "原文「确认学校是否订阅 A1」"
+   },
+   {
+    "step": 2,
+    "stage": "去哪",
+    "text": "office.com，用学校账号登录",
+    "basis": "原文「用学校账号登录 office.com」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "直接用网页版",
+    "basis": "原文「直接使用网页版」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "学校未开通则找学校信息中心申请",
+    "basis": "原文「未开通则找学校信息中心申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：确认学校是否订阅 A1 → 用学校账号登录 office.com → 直接使用网页版；未开通则找学校信息中心申请"
  },
  {
   "id": "apple-music-student-cn",
@@ -1011,7 +1453,35 @@
    "bank_card": "订阅制，需绑定支付方式且自动续费"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Apple Music 订阅页",
+    "basis": "原文「打开 Apple Music 订阅页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选学生方案",
+    "basis": "原文「选学生方案」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "按提示完成学生验证",
+    "basis": "原文「按提示完成学生验证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "确认价格为 ¥7/月",
+    "basis": "原文「确认 ¥7/月」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 Apple Music 订阅页 → 选学生方案 → 按提示完成学生验证 → 确认 ¥7/月"
  },
  {
   "id": "mcm-icm-2027",
@@ -1070,7 +1540,35 @@
    "deadline": "页面只给赛期，未给 2027 报名截止日"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "COMAP 官网",
+    "basis": "原文「在 COMAP 官网」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册队伍并缴费",
+    "basis": "原文「注册队伍并缴费」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "赛期开始后下载题目",
+    "basis": "原文「赛期开始后下载题目」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "论文须在赛期内提交",
+    "basis": "原文「赛期内提交论文」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在 COMAP 官网注册队伍并缴费 → 赛期开始后下载题目 → 赛期内提交论文"
  },
  {
   "id": "ciscn-20",
@@ -1129,7 +1627,35 @@
    "deadline": "官网首页未写报名截止日"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "ciscn.cn 注册账号",
+    "basis": "原文「在 ciscn.cn 注册账号」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进赛事通道",
+    "basis": "原文「进赛事通道」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "队长创建队伍并邀请队员",
+    "basis": "原文「队长创建队伍并邀请队员」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "等待学校管理员与组委会审核",
+    "basis": "原文「等待学校管理员与组委会审核」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在 ciscn.cn 注册账号 → 进赛事通道 → 队长创建队伍并邀请队员 → 等待学校管理员与组委会审核"
  },
  {
   "id": "jnjp-19",
@@ -1189,7 +1715,29 @@
    "bank_card": "报名是否收费官网未写"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网「通知公告」里的当届通知",
+    "basis": "原文「关注官网『通知公告』里的当届通知」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "按通知要求组队做作品",
+    "basis": "原文「按通知要求组队做作品」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "作品由学校统一报送",
+    "basis": "原文「由学校统一报送」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：关注官网「通知公告」里的当届通知 → 按通知要求组队做作品 → 由学校统一报送"
  },
  {
   "id": "iflytek-aidev-2026",
@@ -1247,7 +1795,35 @@
    "student": "平台面向开发者，未限定在校生"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "challenge.xfyun.cn 注册",
+    "basis": "原文「在 challenge.xfyun.cn 注册」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选赛题，点「我要参赛」",
+    "basis": "原文「选赛题点『我要参赛』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交作品",
+    "basis": "原文「提交作品」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "领 30 元 MaaS 礼品卡",
+    "basis": "原文「领 30 元 MaaS 礼品卡」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在 challenge.xfyun.cn 注册 → 选赛题点「我要参赛」→ 提交作品 → 领 30 元 MaaS 礼品卡"
  },
  {
   "id": "datafountain-platform",
@@ -1305,7 +1881,35 @@
    "student": "平台首页未限定学生身份，按赛题"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "DataFountain（注册）",
+    "basis": "原文「注册 DataFountain」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在竞赛列表选正在报名的赛题",
+    "basis": "原文「在竞赛列表选正在报名的赛题」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "组队报名",
+    "basis": "原文「组队报名」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "下载数据集，提交结果",
+    "basis": "原文「下载数据集提交结果」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：注册 DataFountain → 在竞赛列表选正在报名的赛题 → 组队报名 → 下载数据集提交结果"
  },
  {
   "id": "gh-campus-experts",
@@ -1365,7 +1969,35 @@
    "school_email": "页面未指定学校邮箱"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "education.github.com/experts",
+    "basis": "原文「打开 education.github.com/experts」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点申请入口",
+    "basis": "原文「点申请入口」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填写学校、组织经历与计划",
+    "basis": "原文「填写学校、组织经历与计划」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "提交后等待审核",
+    "basis": "原文「等待审核」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 education.github.com/experts → 点申请入口 → 填写学校、组织经历与计划 → 等待审核"
  },
  {
   "id": "iflytek-campus-ambassador",
@@ -1425,7 +2057,29 @@
    "deadline": "未写截止日期"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "challenge.xfyun.cn 底部「加入我们」",
+    "basis": "原文「在 challenge.xfyun.cn 底部『加入我们』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进招募入口，选星火校园实习生",
+    "basis": "原文「进招募入口 → 选星火校园实习生」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交报名",
+    "basis": "原文「提交报名」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在 challenge.xfyun.cn 底部「加入我们」进招募入口 → 选星火校园实习生 → 提交报名"
  },
  {
   "id": "mlsa-microsoft",
@@ -1485,7 +2139,29 @@
    "degree": "正文需登录后查看"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "studentambassadors.microsoft.com",
+    "basis": "原文「打开 studentambassadors.microsoft.com」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "Microsoft 账号",
+    "basis": "原文「用 Microsoft 账号登录」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "按引导提交申请",
+    "basis": "原文「按引导提交申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 studentambassadors.microsoft.com → 用 Microsoft 账号登录 → 按引导提交申请"
  },
  {
   "id": "zyz-beijing",
@@ -1545,7 +2221,35 @@
    "region": "市级平台，项目多在北京；外地学生只能参加线上类项目"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "京通 App/小程序",
+    "basis": "原文「用京通 App/小程序」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册志愿者",
+    "basis": "原文「注册志愿者」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "在志愿北京项目列表检索",
+    "basis": "原文「在志愿北京项目列表检索」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "点「我要报名」，等发起人审核",
+    "basis": "原文「点『我要报名』→ 等发起人审核」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：用京通 App/小程序注册志愿者 → 在志愿北京项目列表检索 → 点「我要报名」→ 等发起人审核"
  },
  {
   "id": "5idream-daomeng",
@@ -1605,7 +2309,35 @@
    "region": "活动按学校/地区分布"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "下载到梦空间 App",
+    "basis": "原文「下载到梦空间 App」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "学校账号（用学校账号登录）",
+    "basis": "原文「用学校账号登录」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "按学校/分类找活动",
+    "basis": "原文「按学校/分类找活动」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "报名并签到",
+    "basis": "原文「报名并签到」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：下载到梦空间 App → 用学校账号登录 → 按学校/分类找活动 → 报名并签到"
  },
  {
   "id": "chinavolunteer",
@@ -1664,7 +2396,35 @@
    "student": "平台面向全体公民，不限在校生"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "中国志愿服务网",
+    "basis": "原文「打开中国志愿服务网」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "实名注册志愿者",
+    "basis": "原文「实名注册志愿者」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "在项目列表按地区筛选",
+    "basis": "原文「在项目列表按地区筛选」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "点报名，等组织方审核",
+    "basis": "原文「点报名并等组织方审核」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开中国志愿服务网 → 实名注册志愿者 → 在项目列表按地区筛选 → 点报名并等组织方审核"
  },
  {
   "id": "gdsc-lead",
@@ -1724,7 +2484,35 @@
    "degree": "正文未取到"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "GDSC 官方页",
+    "basis": "原文「打开 GDSC 官方页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "找到所在学校，或申请成为 Lead",
+    "basis": "原文「找到所在学校或申请成为 Lead」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "Google 账号（用 Google 账号提交申请）",
+    "basis": "原文「用 Google 账号提交申请」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "提交后等待审核",
+    "basis": "原文「等待审核」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 GDSC 官方页 → 找到所在学校或申请成为 Lead → 用 Google 账号提交申请 → 等待审核"
  },
  {
   "id": "postman-student-expert",
@@ -1783,7 +2571,35 @@
    "student": "正文未取到，按计划名推定面向学生"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "postman.com/student-program",
+    "basis": "原文「打开 postman.com/student-program」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "按引导注册",
+    "basis": "原文「按引导注册」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "完成学习路径",
+    "basis": "原文「完成学习路径」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "参加考核领徽章",
+    "basis": "原文「参加考核领徽章」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 postman.com/student-program → 按引导注册 → 完成学习路径 → 参加考核领徽章"
  },
  {
   "id": "paper-online-free",
@@ -1848,7 +2664,41 @@
    "region": "纯线上平台，原文未限定省份"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "www.paper.edu.cn",
+    "basis": "原文「打开 www.paper.edu.cn」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点「快速注册」建账号",
+    "basis": "原文「点『快速注册』建账号」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "点「投稿」按学科提交稿件",
+    "basis": "原文「点『投稿』按学科提交稿件」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "等审核通过后在线首发",
+    "basis": "原文「等审核通过后在线首发」"
+   },
+   {
+    "step": 5,
+    "stage": "点什么",
+    "text": "用「检索」按学科/机构查 OA 全文",
+    "basis": "原文「用『检索』按学科/机构查 OA 全文」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 www.paper.edu.cn → 点「快速注册」建账号 → 点「投稿」按学科提交稿件 → 等审核通过后在线首发 → 用「检索」按学科/机构查 OA 全文"
  },
  {
   "id": "ncpssd-free",
@@ -1914,7 +2764,35 @@
   "alt_urls": [
    "https://ncpssd.org/service/help?mainTitle=%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "ncpssd.org",
+    "basis": "原文「打开 ncpssd.org」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点「注册」填信息，然后登录",
+    "basis": "原文「点『注册』填信息 → 登录」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "检索框选「中文期刊」",
+    "basis": "原文「检索框选『中文期刊』」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "打开文章点「全文下载」（PDF）",
+    "basis": "原文「打开文章点『全文下载』（PDF）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 ncpssd.org → 点「注册」填信息 → 登录 → 检索框选「中文期刊」→ 打开文章点「全文下载」（PDF）"
  },
  {
   "id": "chsi-verification-free",
@@ -1984,7 +2862,41 @@
   "alt_urls": [
    "https://www.chsi.com.cn/xlcx/rhsq.jsp"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "chsi.com.cn，注册学信网账号",
+    "basis": "原文「chsi.com.cn → 注册学信网账号」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "登录学信档案",
+    "basis": "原文「登录学信档案」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "申请在线验证报告，选「学历证书电子注册备案表」",
+    "basis": "原文「申请在线验证报告 → 选『学历证书电子注册备案表』」"
+   },
+   {
+    "step": 4,
+    "stage": "准备什么",
+    "text": "设置有效期",
+    "basis": "原文「设置有效期」"
+   },
+   {
+    "step": 5,
+    "stage": "点什么",
+    "text": "下载 PDF",
+    "basis": "原文「下载 PDF」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：chsi.com.cn → 注册学信网账号 → 登录学信档案 → 申请在线验证报告 → 选「学历证书电子注册备案表」→ 设置有效期 → 下载 PDF（原文 7 个箭头步骤，合并为 5 步）"
  },
  {
   "id": "chsi-tuimian-system",
@@ -2052,7 +2964,41 @@
    "region": "中国大陆研究生招生系统"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "yz.chsi.com.cn/tm",
+    "basis": "原文「yz.chsi.com.cn/tm」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "学信网账号（用学信网账号登录）",
+    "basis": "原文「用学信网账号登录」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "等本校上传推免资格",
+    "basis": "原文「等本校上传推免资格」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "填报志愿",
+    "basis": "原文「填报志愿」"
+   },
+   {
+    "step": 5,
+    "stage": "点什么",
+    "text": "接收复试通知，确认待录取",
+    "basis": "原文「接收复试通知 → 确认待录取」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：yz.chsi.com.cn/tm → 用学信网账号登录 → 等本校上传推免资格 → 填报志愿 → 接收复试通知 → 确认待录取"
  },
  {
   "id": "ncss-24365",
@@ -2179,7 +3125,41 @@
     "group": "风险",
     "kind": "field"
    }
-  ]
+  ],
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "ncss.cn",
+    "basis": "原文「打开 ncss.cn」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "学生注册/登录",
+    "basis": "原文「学生注册/登录」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "完善简历",
+    "basis": "原文「完善简历」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "按「国有企业/机关事业单位/实习职位/重点领域」筛岗位，在线投递",
+    "basis": "原文「按『国有企业/机关事业单位/实习职位/重点领域』筛岗位 → 在线投递」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "招聘会按公告报名",
+    "basis": "原文「招聘会按公告报名」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 ncss.cn → 学生注册/登录 → 完善简历 → 按「国有企业/机关事业单位/实习职位/重点领域」筛岗位 → 在线投递；招聘会按公告报名"
  },
  {
   "id": "tencent-campus-2027",
@@ -2247,7 +3227,41 @@
    "region": "主站为中国区校招，另有海外地区校招入口"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "join.qq.com",
+    "basis": "原文「join.qq.com」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选「2027应届生招聘」或「2026实习生招聘」",
+    "basis": "原文「选『2027应届生招聘』或『2026实习生招聘』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "点立即投递，注册/登录",
+    "basis": "原文「立即投递 → 注册/登录」"
+   },
+   {
+    "step": 4,
+    "stage": "准备什么",
+    "text": "填简历",
+    "basis": "原文「填简历」"
+   },
+   {
+    "step": 5,
+    "stage": "点什么",
+    "text": "选岗位投递",
+    "basis": "原文「选岗位投递」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：join.qq.com → 选「2027应届生招聘」或「2026实习生招聘」→ 立即投递 → 注册/登录 → 填简历 → 选岗位投递"
  },
  {
   "id": "ntce-teacher-cert",
@@ -2316,7 +3330,41 @@
    "region": "教育部考试院统一组织，报名按省份选择考区"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "ntce.neea.edu.cn，点「报名系统」",
+    "basis": "原文「ntce.neea.edu.cn → 点『报名系统』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选报考省份，注册",
+    "basis": "原文「选报考省份 → 注册」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填信息、上传照片，选考区与科目",
+    "basis": "原文「填信息/上传照片 → 选考区与科目」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "网上审核",
+    "basis": "原文「网上审核」"
+   },
+   {
+    "step": 5,
+    "stage": "点什么",
+    "text": "缴费",
+    "basis": "原文「缴费」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：ntce.neea.edu.cn → 点「报名系统」→ 选报考省份 → 注册 → 填信息/上传照片 → 选考区与科目 → 网上审核 → 缴费（原文 8 个箭头步骤，合并为 5 步）"
  },
  {
   "id": "ruankao-cert",
@@ -2384,7 +3432,41 @@
    "region": "全国统一考试，按省份设考区"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "ruankao.org.cn，服务园地「报名入口」",
+    "basis": "原文「ruankao.org.cn → 服务园地『报名入口』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选省份，注册",
+    "basis": "原文「选省份 → 注册」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "选资格（如软件设计师/系统集成项目管理工程师）",
+    "basis": "原文「选资格（如软件设计师/系统集成项目管理工程师）」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "缴费，再打印准考证",
+    "basis": "原文「缴费 → 打印准考证」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "考试为机考",
+    "basis": "原文「机考」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：ruankao.org.cn → 服务园地「报名入口」→ 选省份 → 注册 → 选资格（如软件设计师/系统集成项目管理工程师）→ 缴费 → 打印准考证 → 机考"
  },
  {
   "id": "cdb-syd-student-loan",
@@ -2513,7 +3595,41 @@
     "group": "风险",
     "kind": "field"
    }
-  ]
+  ],
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "电脑登录学生在线系统 https://sls.cdb.com.cn/，或手机装「国家助学贷款」App",
+    "basis": "原文「电脑登录学生在线系统 https://sls.cdb.com.cn/ 或手机装『国家助学贷款』App」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册",
+    "basis": "原文「注册」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填本人与共同借款人信息",
+    "basis": "原文「填本人与共同借款人信息」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "提交申请并导出打印《申请表》",
+    "basis": "原文「提交申请并导出打印《申请表》」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "与共同借款人到户籍所在县级学生资助管理中心现场签合同（共同借款人可线上授权）",
+    "basis": "原文「与共同借款人到户籍所在县级学生资助管理中心现场签合同（共同借款人可线上授权）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：电脑登录学生在线系统 https://sls.cdb.com.cn/ 或手机装「国家助学贷款」App → 注册 → 填本人与共同借款人信息 → 提交申请并导出打印《申请表》→ 与共同借款人到户籍所在县级学生资助管理中心现场签合同（共同借款人可线上授权）"
  },
  {
   "id": "military-tuition-aid",
@@ -2585,7 +3701,35 @@
   "alt_urls": [
    "https://www.xszz.edu.cn/n75/c12631/content.html"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "全国征兵网报名应征",
+    "basis": "原文「全国征兵网报名应征」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "《应征入伍服兵役高等学校学生国家教育资助申请表》",
+    "basis": "原文「《应征入伍服兵役高等学校学生国家教育资助申请表》」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "入伍后向学校资助中心提交申请表，学校/征兵办盖章",
+    "basis": "原文「入伍后向学校资助中心提交」……「学校/征兵办盖章」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "逐级审核后补偿或代偿到账",
+    "basis": "原文「逐级审核后补偿或代偿到账」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：全国征兵网报名应征 → 入伍后向学校资助中心提交《应征入伍服兵役高等学校学生国家教育资助申请表》→ 学校/征兵办盖章 → 逐级审核后补偿或代偿到账"
  },
  {
   "id": "cydf-moutai-dream",
@@ -2657,7 +3801,35 @@
   "alt_urls": [
    "https://www.cydf.org.cn/"
   ],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "本校团委/学院通知，或户籍地团县（市、区）委公告",
+    "basis": "原文「关注本校团委/学院通知或户籍地团县（市、区）委公告」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "申请表与困难证明",
+    "basis": "原文「按要求提交申请表与困难证明」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "团委初审、走访、公示",
+    "basis": "原文「团委初审、走访、公示」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "公示后发放",
+    "basis": "原文「发放」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：关注本校团委/学院通知或户籍地团县（市、区）委公告 → 按要求提交申请表与困难证明 → 团委初审、走访、公示 → 发放"
  },
  {
   "id": "csc-state-scholarship",
@@ -2730,7 +3902,41 @@
    "https://www.csc.edu.cn/article/4048",
    "https://www.csc.edu.cn/article/4069"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "国家留学网查目标项目选派办法",
+    "basis": "原文「国家留学网查目标项目选派办法」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在 sa.csc.edu.cn 注册并选「国（境）内申请入口」",
+    "basis": "原文「在 sa.csc.edu.cn 注册并选『国（境）内申请入口』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "选类别（研究生/本科生/访学/国际组织）",
+    "basis": "原文「选类别（研究生/本科生/访学/国际组织）」"
+   },
+   {
+    "step": 4,
+    "stage": "准备什么",
+    "text": "填表上传材料",
+    "basis": "原文「填表上传材料」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "学校（推选单位）审核推荐，再等评审录取",
+    "basis": "原文「学校（推选单位）审核推荐 → 等评审录取」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：国家留学网查目标项目选派办法 → 在 sa.csc.edu.cn 注册并选「国（境）内申请入口」→ 选类别（研究生/本科生/访学/国际组织）→ 填表上传材料 → 学校（推选单位）审核推荐 → 等评审录取"
  },
  {
   "id": "hkpfs-phd",
@@ -2800,7 +4006,35 @@
    "region": "原文明确 irrespective of their country of origin"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "8 所港校之一，提交博士入学申请",
+    "basis": "原文「先向 8 所港校之一提交博士入学申请」"
+   },
+   {
+    "step": 2,
+    "stage": "注意什么",
+    "text": "入学申请里要注明申请 HKPFS",
+    "basis": "原文「并注明申请 HKPFS」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "在 RGC 系统提交 initial application，拿 reference number",
+    "basis": "原文「在 RGC 系统提交 initial application 拿 reference number」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "院校按编号匹配，之后等 RGC 评审结果",
+    "basis": "原文「院校按编号匹配 → 等 RGC 评审结果」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：先向 8 所港校之一提交博士入学申请并注明申请 HKPFS → 在 RGC 系统提交 initial application 拿 reference number → 院校按编号匹配 → 等 RGC 评审结果"
  },
  {
   "id": "erasmus-mundus-masters",
@@ -2871,7 +4105,35 @@
    "region": "原文明确面向全球学生"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "Erasmus+ 项目目录里选项目",
+    "basis": "原文「在 Erasmus+ 项目目录里选项目」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "直接向该项目联合体院校提交申请",
+    "basis": "原文「直接向该项目联合体院校提交申请」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "各项目自设系统与截止日",
+    "basis": "原文「各项目自设系统与截止日」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "参与评审排名，获奖者获全额奖学金",
+    "basis": "原文「参与评审排名 → 获奖者获全额奖学金」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在 Erasmus+ 项目目录里选项目 → 直接向该项目联合体院校提交申请（各项目自设系统与截止日）→ 参与评审排名 → 获奖者获全额奖学金"
  },
  {
   "id": "gsoc-2027",
@@ -2941,7 +4203,41 @@
   "alt_urls": [
    "https://summerofcode.withgoogle.com/how-it-works"
   ],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "GSoC organizations 列表（1—3 月看）",
+    "basis": "原文「1—3 月看 organizations 列表」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "提前和目标社区聊想法",
+    "basis": "原文「提前和目标社区聊想法」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交 proposal",
+    "basis": "原文「提交 proposal」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "中选后先 3 周 community bonding，再 12 周编码加两次评估",
+    "basis": "原文「中选后 3 周 community bonding → 12 周编码 + 两次评估」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "通过才拿 stipend",
+    "basis": "原文「通过拿 stipend」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：1—3 月看 organizations 列表 → 提前和目标社区聊想法 → 提交 proposal → 中选后 3 周 community bonding → 12 周编码 + 两次评估 → 通过拿 stipend"
  },
  {
   "id": "lfx-mentorship",
@@ -3009,7 +4305,41 @@
    "region": "stipend 按所在国家不同，说明全球适用"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "mentorship.lfx.linuxfoundation.org",
+    "basis": "原文「mentorship.lfx.linuxfoundation.org」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "建个人档案（技能/链接/自我介绍）",
+    "basis": "原文「建个人档案（技能/链接/自我介绍）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "Find a Program 选项目，提交申请（最多 3 个）",
+    "basis": "原文「Find a Program 选项目 → 提交申请（最多 3 个）」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "导师评分匹配",
+    "basis": "原文「导师评分匹配」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "12 周任务 + 每周评审，通过评估领 stipend",
+    "basis": "原文「12 周任务 + 每周评审 → 通过评估领 stipend」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：mentorship.lfx.linuxfoundation.org → 建个人档案（技能/链接/自我介绍）→ Find a Program 选项目 → 提交申请（最多 3 个）→ 导师评分匹配 → 12 周任务 + 每周评审 → 通过评估领 stipend"
  },
  {
   "id": "gd-startup-subsidy",
@@ -3082,7 +4412,35 @@
   "alt_urls": [
    "https://hrss.sz.gov.cn/ztfw/gaojyzt/cy/"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "广东政务服务网，搜「一次性创业补贴申领」",
+    "basis": "原文「广东政务服务网搜『一次性创业补贴申领』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在线办理，选注册地街道",
+    "basis": "原文「在线办理选注册地街道」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填信息上传材料",
+    "basis": "原文「填信息上传材料」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "街道公共就业服务机构受理，审核通过后拨付",
+    "basis": "原文「街道公共就业服务机构受理 → 审核通过后拨付」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：广东政务服务网搜「一次性创业补贴申领」→ 在线办理选注册地街道 → 填信息上传材料 → 街道公共就业服务机构受理 → 审核通过后拨付"
  },
  {
   "id": "tjjmds-stat-modeling",
@@ -3157,7 +4515,41 @@
   "alt_urls": [
    "http://tjjmds.ai-learning.net/dstz/37119.jhtml"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "准备什么",
+    "text": "校内找 2 名队友 + 1 名指导老师",
+    "basis": "原文「校内找 2 名队友 + 1 名指导老师」"
+   },
+   {
+    "step": 2,
+    "stage": "去哪",
+    "text": "tjjmds.ai-learning.net，队长注册登录",
+    "basis": "原文「队长在 tjjmds.ai-learning.net 注册登录」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "填队员信息报名",
+    "basis": "原文「填队员信息报名」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "按主题写论文并知网查重",
+    "basis": "原文「按主题写论文并知网查重」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "学校选拔推荐省赛，再省赛/国赛答辩",
+    "basis": "原文「学校选拔推荐省赛 → 省赛/国赛答辩」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：校内找 2 名队友 + 1 名指导老师 → 队长在 tjjmds.ai-learning.net 注册登录 → 填队员信息报名 → 按主题写论文并知网查重 → 学校选拔推荐省赛 → 省赛/国赛答辩"
  },
  {
   "id": "cpipc-acge",
@@ -3225,7 +4617,35 @@
    "region": "全国性赛事，按赛事设承办单位"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "cpipc.acge.org.cn，立即注册参赛账号",
+    "basis": "原文「cpipc.acge.org.cn → 立即注册参赛账号」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在「主题赛事」里选赛事，读该赛事通知与赛程",
+    "basis": "原文「在『主题赛事』里选赛事 → 读该赛事通知与赛程」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "点「我要报名」",
+    "basis": "原文「我要报名」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "按赛事要求提交作品",
+    "basis": "原文「按赛事要求提交作品」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：cpipc.acge.org.cn → 立即注册参赛账号 → 在「主题赛事」里选赛事 → 读该赛事通知与赛程 → 我要报名 → 按赛事要求提交作品"
  },
  {
   "id": "neccs-english-contest",
@@ -3293,7 +4713,35 @@
    "region": "全国统一时间举行，各校设考点"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "本校大学外语教学部门/教务处报名",
+    "basis": "原文「找本校大学外语教学部门/教务处报名」"
+   },
+   {
+    "step": 2,
+    "stage": "注意什么",
+    "text": "官网无个人在线报名入口",
+    "basis": "原文「（官网无个人在线报名入口）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "交报名费",
+    "basis": "原文「交报名费」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "按本校通知参加初赛（4 月前后），初赛获奖者进决赛（5 月）",
+    "basis": "原文「按本校通知参加初赛（4 月前后）→ 初赛获奖者进决赛（5 月）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：找本校大学外语教学部门/教务处报名（官网无个人在线报名入口）→ 交报名费 → 按本校通知参加初赛（4 月前后）→ 初赛获奖者进决赛（5 月）"
  },
  {
   "id": "life-meituan-student-verify",
@@ -3362,7 +4810,41 @@
   "alt_urls": [
    "https://i.meituan.com/awp/hfe/block/cb61854833f6/50198/index.html"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "美团 App 顶部搜索「学生认证」，进「学生特权认证」",
+    "basis": "原文「App 顶部搜索『学生认证』→ 进入『学生特权认证』」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "姓名/身份证号/学校",
+    "basis": "原文「填姓名/身份证号/选择学校」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "勾选《学生认证协议》，点立即认证",
+    "basis": "原文「勾选《学生认证协议》→ 立即认证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "仅在美团 App 内完成",
+    "basis": "原文「仅在美团 App 内完成」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "认证通过后进「骑车」页「校园优惠」购校园骑行卡，外卖红包在认证页领取",
+    "basis": "原文「认证通过后进『骑车』页的『校园优惠』购校园骑行卡，外卖红包在认证页领取」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：仅在美团 App 内完成：App 顶部搜索「学生认证」→ 进入「学生特权认证」→ 填姓名/身份证号/选择学校 → 勾选《学生认证协议》→ 立即认证；认证通过后进「骑车」页的「校园优惠」购校园骑行卡，外卖红包在认证页领取"
  },
  {
   "id": "life-jd-student-member",
@@ -3429,7 +4911,41 @@
    "school_email": "原文未要求学校邮箱，走学信网核验或上传校园卡/录取通知书/准考证"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "京东 App 搜索「学生认证」",
+    "basis": "原文「App 搜索『学生认证』」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "基本信息",
+    "basis": "原文「填基本信息」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "走学信网自动核验",
+    "basis": "原文「学信网自动核验」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "网页入口 0.jd.com 只是唤端页（302 到 relay.jd.com），认证必须在京东 App 内完成",
+    "basis": "原文「网页入口 0.jd.com 只是唤端页（302 到 relay.jd.com），认证必须在京东 App 内完成」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "大一新生无学信网信息时，可上传校园卡/录取通知书/准考证",
+    "basis": "原文「大一新生无学信网信息时可上传校园卡/录取通知书/准考证」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：网页入口 0.jd.com 只是唤端页（302 到 relay.jd.com），认证必须在京东 App 内完成：App 搜索「学生认证」→ 填基本信息 → 学信网自动核验；大一新生无学信网信息时可上传校园卡/录取通知书/准考证"
  },
  {
   "id": "travel-ceair-campus",
@@ -3495,7 +5011,35 @@
    "bank_card": "购票需支付，页面未把绑卡写成资格条件"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "方式一：东方航空 App →「全部服务」→「特色产品」→「师生惠」",
+    "basis": "原文「方式一：东方航空 App →『全部服务』→『特色产品』→『师生惠』」"
+   },
+   {
+    "step": 2,
+    "stage": "去哪",
+    "text": "方式二：支付宝扫活动页二维码，进东航支付宝小程序「学生专区」",
+    "basis": "原文「方式二：支付宝扫活动页二维码，唤起东航支付宝小程序进『学生专区』」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "做学生身份验证",
+    "basis": "原文「做学生身份验证」「验证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "验证后买票自动带折扣",
+    "basis": "原文「验证后买票自动带折扣」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：方式一：东方航空 App →「全部服务」→「特色产品」→「师生惠」做学生身份验证；方式二：支付宝扫活动页二维码，唤起东航支付宝小程序进「学生专区」验证；验证后买票自动带折扣"
  },
  {
   "id": "travel-ctrip-campus",
@@ -3562,7 +5106,35 @@
    "bank_card": "领卡免费，页面未提绑卡"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "携程 App →「我的」→「学生权益」→「携程校园」",
+    "basis": "原文「携程 App →『我的』→『学生权益』→『携程校园』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点「0 元领卡」",
+    "basis": "原文「『0 元领卡』」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填写学校/学籍信息，然后立即认证",
+    "basis": "原文「填写学校/学籍信息 → 立即认证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "网页版只展示卡片状态，认证在 App 内",
+    "basis": "原文「网页版只展示卡片状态，认证在 App 内」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：携程 App →「我的」→「学生权益」→「携程校园」→「0 元领卡」→ 填写学校/学籍信息 → 立即认证；网页版只展示卡片状态，认证在 App 内"
  },
  {
   "id": "health-taian-student-medicare",
@@ -3628,7 +5200,29 @@
    "school_email": "原文未提邮箱"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "方式①：学校集中代收代缴（最常见）",
+    "basis": "原文「①学校集中代收代缴（最常见）」"
+   },
+   {
+    "step": 2,
+    "stage": "去哪",
+    "text": "方式②：微信/支付宝/「爱山东」App，或指定银行柜面、税务窗口",
+    "basis": "原文「②个人登录微信/支付宝/『爱山东』App 缴费，或到指定银行柜面、税务窗口缴费」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "父母职工医保个人账户可通过「家庭共济」代缴",
+    "basis": "原文「父母职工医保个人账户可通过『家庭共济』代缴」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：两种：①学校集中代收代缴（最常见）；②个人登录微信/支付宝/「爱山东」App 缴费，或到指定银行柜面、税务窗口缴费；父母职工医保个人账户可通过「家庭共济」代缴"
  },
  {
   "id": "health-luan-student-medicare",
@@ -3694,7 +5288,29 @@
    "school_email": "原文未提邮箱"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "学校统一办理（以学校统一办理为主）",
+    "basis": "原文「以学校统一办理为主」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "按学校通知提交信息并缴费",
+    "basis": "原文「新生入学后按学校通知提交信息并缴费」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "个人只需配合信息采集与缴费，不需要自己跑医保大厅",
+    "basis": "原文「个人只需配合信息采集与缴费，不需要自己跑医保大厅」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：以学校统一办理为主：新生入学后按学校通知提交信息并缴费；个人只需配合信息采集与缴费，不需要自己跑医保大厅"
  },
  {
   "id": "health-nhsa-register",
@@ -3761,7 +5377,35 @@
    "bank_card": "参保登记不要求绑卡，缴费另按地方渠道"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "下载「国家医保服务平台」App",
+    "basis": "原文「下载『国家医保服务平台』App」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "实名注册并人脸核验",
+    "basis": "原文「实名注册并人脸核验」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "「城乡居民参保登记」或「医保关系先参后停」按提示办理",
+    "basis": "原文「『城乡居民参保登记』或『医保关系先参后停』按提示办理」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "学生身份与缴费标准仍按学籍地规则",
+    "basis": "原文「学生身份与缴费标准仍按学籍地规则」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：下载「国家医保服务平台」App → 实名注册并人脸核验 → 「城乡居民参保登记」或「医保关系先参后停」按提示办理；学生身份与缴费标准仍按学籍地规则"
  },
  {
   "id": "fin-pingan-xuepingxian",
@@ -3830,7 +5474,41 @@
    "bank_card": "需在线支付保费"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "平安官网学平险投保页",
+    "basis": "原文「打开平安官网学平险投保页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选档位（如基础版）",
+    "basis": "原文「选档位（如基础版）」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "填投保人与被保险人信息",
+    "basis": "原文「填投保人与被保险人信息」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "选生效日期，在线支付",
+    "basis": "原文「选生效日期 → 在线支付」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "电子保单发到邮箱",
+    "basis": "原文「电子保单发到邮箱」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开平安官网学平险投保页 → 选档位（如基础版）→ 填投保人与被保险人信息 → 选生效日期 → 在线支付 → 电子保单发到邮箱"
  },
  {
   "id": "fin-campus-loan",
@@ -3967,7 +5645,35 @@
   "alt_urls": [
    "https://m.lenovo.com.cn/statement/student/hdgz.html"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "联想商城（PC/Wap/小程序/联想智选 App）",
+    "basis": "原文「联想商城（PC/ Wap/小程序/联想智选 App）」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "登录账号，搜索「教育优惠」进认证页",
+    "basis": "原文「登录账号 → 搜索『教育优惠』进认证页」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "选身份类型（在校生/考生/教师），走 edu 邮箱验证或上传学生证",
+    "basis": "原文「选身份类型（在校生/考生/教师）→ 走 edu 邮箱验证或上传学生证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "审核通过后券自动进账户",
+    "basis": "原文「审核通过后券自动进账户」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：联想商城（PC/ Wap/小程序/联想智选 App）登录账号 → 搜索「教育优惠」进认证页 → 选身份类型（在校生/考生/教师）→ 走 edu 邮箱验证或上传学生证 → 审核通过后券自动进账户"
  },
  {
   "id": "digital-oppo-edu",
@@ -4033,7 +5739,35 @@
    "bank_card": "认证免费，购机支付另计"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "OPPO 商城「教育优惠」活动页",
+    "basis": "原文「登录 OPPO 商城 → 进『教育优惠』活动页」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "OPPO 会员账号（注册/登录）",
+    "basis": "原文「注册/登录 OPPO 会员」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "用微信学生身份验证（或按页面要求的其他方式）",
+    "basis": "原文「用微信学生身份验证（或按页面要求的其他方式）」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "认证通过后再选机型下单",
+    "basis": "原文「认证通过后选机型下单」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：登录 OPPO 商城 → 进「教育优惠」活动页 → 注册/登录 OPPO 会员 → 用微信学生身份验证（或按页面要求的其他方式）→ 认证通过后选机型下单"
  },
  {
   "id": "digital-huawei-edu",
@@ -4099,7 +5833,35 @@
    "school_email": "走微信学生身份验证，不需要学校邮箱"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "华为商城 App/小程序/网页的教育优惠活动页",
+    "basis": "原文「华为商城 App/小程序/网页 → 教育优惠活动页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选「微信学生身份验证」，微信授权同步学生状态",
+    "basis": "原文「选『微信学生身份验证』→ 微信授权同步学生状态」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "认证通过后才购买指定商品",
+    "basis": "原文「认证通过后购买指定商品」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "也可在「我的华为」App 搜「教育优惠」进权益页",
+    "basis": "原文「也可在『我的华为』App 搜『教育优惠』进权益页」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：华为商城 App/小程序/网页 → 教育优惠活动页 → 选「微信学生身份验证」→ 微信授权同步学生状态 → 认证通过后购买指定商品；也可在「我的华为」App 搜「教育优惠」进权益页"
  },
  {
   "id": "ent-tencent-jump-student",
@@ -4166,7 +5928,41 @@
    "bank_card": "连续包月/包年需支付方式（自动续费）"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "腾讯视频 App/网页 → 会员中心",
+    "basis": "原文「腾讯视频 App/网页 → 会员中心」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "找 JUMP 卡/JUMP 学生卡",
+    "basis": "原文「找 JUMP 卡/JUMP 学生卡」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "做学生资质认证",
+    "basis": "原文「做学生资质认证」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "选包年或连续包月下单",
+    "basis": "原文「选包年或连续包月下单」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "自动续费需在支付渠道里管理",
+    "basis": "原文「自动续费需在支付渠道里管理」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：腾讯视频 App/网页 → 会员中心 → 找 JUMP 卡/JUMP 学生卡 → 做学生资质认证 → 选包年或连续包月下单；自动续费需在支付渠道里管理"
  },
  {
   "id": "ent-netease-student",
@@ -4233,7 +6029,35 @@
    "bank_card": "订阅需支付方式"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "网易云音乐 App → 我的 → 会员中心",
+    "basis": "原文「网易云音乐 App → 我的 → 会员中心」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进「青春套餐」",
+    "basis": "原文「『青春套餐』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "前往实名/学生认证",
+    "basis": "原文「前往实名/学生认证」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "认证通过后 5 元/月开通",
+    "basis": "原文「认证通过后 5 元/月开通」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：网易云音乐 App → 我的 → 会员中心 → 「青春套餐」→ 前往实名/学生认证 → 认证通过后 5 元/月开通"
  },
  {
   "id": "ent-iqiyi-student",
@@ -4367,7 +6191,35 @@
   "alt_urls": [
    "https://my.chsi.com.cn/archive/index.jsp"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "学信网 → 学信档案（my.chsi.com.cn）登录",
+    "basis": "原文「学信网 → 学信档案（my.chsi.com.cn）登录」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进「在线验证报告」，选学籍/学历/学位报告",
+    "basis": "原文「『在线验证报告』→ 选学籍/学历/学位报告」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "申请（可设置有效期）",
+    "basis": "原文「申请（可设置有效期）」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "复制 16 位验证码给用方",
+    "basis": "原文「复制 16 位验证码给用方」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：学信网 → 学信档案（my.chsi.com.cn）登录 → 「在线验证报告」→ 选学籍/学历/学位报告 → 申请（可设置有效期）→ 复制 16 位验证码给用方"
  },
  {
   "id": "campus-icourse163",
@@ -4433,7 +6285,35 @@
    "bank_card": "免费课程不需绑卡；认证证书可能收费"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "icourse163.org",
+    "basis": "原文「打开 icourse163.org」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "网易账号（注册/登录）",
+    "basis": "原文「注册/登录网易账号」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "选课，点「立即参加」免费学",
+    "basis": "原文「选课 → 『立即参加』免费学」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "需要证书的课按课程页说明付费认证",
+    "basis": "原文「需要证书的课按课程页说明付费认证」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 icourse163.org → 注册/登录网易账号 → 选课 → 「立即参加」免费学；需要证书的课按课程页说明付费认证"
  },
  {
   "id": "carrier-gx-mobile-mango-campus",
@@ -4500,7 +6380,41 @@
    "bank_card": "线上选号需在线支付/实名，页面未单列绑卡条件"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "广西移动套餐详情页",
+    "basis": "原文「打开广西移动套餐详情页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选「动感地带校园芒果卡(39元档)」",
+    "basis": "原文「选『动感地带校园芒果卡(39元档)』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "线上选号",
+    "basis": "原文「线上选号」"
+   },
+   {
+    "step": 4,
+    "stage": "准备什么",
+    "text": "实名认证",
+    "basis": "原文「实名认证」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "等待区内配送，再按指引激活",
+    "basis": "原文「等待区内配送 → 按指引激活」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开广西移动套餐详情页 → 选「动感地带校园芒果卡(39元档)」→ 线上选号 → 实名认证 → 等待区内配送 → 按指引激活"
  },
  {
   "id": "carrier-mobile-sh-campus",
@@ -4567,7 +6481,29 @@
    "bank_card": "话费扣款，页面未要求绑卡"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "上海移动营业厅，或拨打 10086，或中国移动 App",
+    "basis": "原文「上海移动营业厅 / 拨打 10086 / 中国移动 App」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "走校园渠道开通",
+    "basis": "原文「校园渠道开通」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "复旦各校区有日常受理点（邯郸/江湾/枫林/张江）",
+    "basis": "原文「复旦各校区有日常受理点（邯郸/江湾/枫林/张江）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：校园渠道开通：上海移动营业厅 / 拨打 10086 / 中国移动 App；复旦各校区有日常受理点（邯郸/江湾/枫林/张江）"
  },
  {
   "id": "carrier-gd-10099",
@@ -4702,7 +6638,29 @@
   "alt_urls": [
    "https://eapply.abchina.com.cn/CreditCardApp/CreditcardsInfo/CreditIndex"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "农行信用卡「申请 e 站」在线申请，或到网点办理",
+    "basis": "原文「农行信用卡『申请 e 站』在线申请，或到网点办理」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "身份证、学生证明与第二还款来源材料（第二还款人信息+证明材料）",
+    "basis": "原文「需准备身份证、学生证明与第二还款来源材料」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "部分网点要求本人到场",
+    "basis": "原文「部分网点要求本人到场」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：农行信用卡「申请 e 站」在线申请，或到网点办理；需准备身份证、学生证明与第二还款来源材料（第二还款人信息+证明材料，部分网点要求本人到场）"
  },
  {
   "id": "bank-abc-qingchunka-stopped",
@@ -4831,7 +6789,41 @@
    "https://www.autodl.com/",
    "https://api.autodl.com/docs/member/"
   ],
-  "verify_level": "A"
+  "verify_level": "A",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "注册 AutoDL，进控制台首页",
+    "basis": "原文「注册 AutoDL → 进控制台首页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点学生认证按钮",
+    "basis": "原文「点学生认证按钮」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "用教育邮箱（.edu.cn）收验证邮件",
+    "basis": "原文「用教育邮箱（.edu.cn）收验证邮件」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "认证通过即升级会员价",
+    "basis": "原文「认证通过即升级会员价」"
+   },
+   {
+    "step": 5,
+    "stage": "注意什么",
+    "text": "邮箱认证不通过则微信扫码找客服",
+    "basis": "原文「邮箱认证不通过则微信扫码找客服」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：注册 AutoDL → 进控制台首页 → 点学生认证按钮 → 用教育邮箱（.edu.cn）收验证邮件 → 认证通过即升级会员价；邮箱认证不通过则微信扫码找客服"
  },
  {
   "id": "cloud-openi-computing",
@@ -4899,7 +6891,35 @@
    "bank_card": "申请算力本身不收费，页面未见绑卡"
   },
   "alt_urls": [],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "openi.pcl.ac.cn 注册",
+    "basis": "原文「openi.pcl.ac.cn 注册（实名）」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "实名（注册时实名）",
+    "basis": "原文「注册（实名）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "进「普惠算力」，按项目/任务提交算力申请",
+    "basis": "原文「进『普惠算力』→ 按项目/任务提交算力申请」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "审批通过后在平台创建训练任务",
+    "basis": "原文「审批通过后在平台创建训练任务」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：openi.pcl.ac.cn 注册（实名）→ 进「普惠算力」→ 按项目/任务提交算力申请 → 审批通过后在平台创建训练任务"
  },
  {
   "id": "cloud-scnet-trial",
@@ -4968,6 +6988,1732 @@
   "alt_urls": [
    "https://www.scnet.cn/"
   ],
-  "verify_level": "B"
+  "verify_level": "B",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "scnet.cn",
+    "basis": "原文「scnet.cn」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "注册实名",
+    "basis": "原文「注册实名」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "算力市场「试用专区」，选 AI 计算/高性能计算资源",
+    "basis": "原文「算力市场『试用专区』→ 选 AI 计算/高性能计算资源」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "按专区规则领取试用并创建实例",
+    "basis": "原文「按专区规则领取试用并创建实例」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：scnet.cn → 注册实名 → 算力市场「试用专区」→ 选 AI 计算/高性能计算资源 → 按专区规则领取试用并创建实例"
+ },
+ {
+  "id": "thin3-hunan-campus-canteen",
+  "name": "湖南高校学生食堂「低价菜 / 免费汤 / 免费续添米饭」（省教育厅等七部门文件）",
+  "vendor": "湖南省教育厅等七部门",
+  "cat": "学生福利",
+  "value": "全省高校学生食堂须提供一定数量的低价菜、免费汤和免费续添米饭；食堂餐食价格须明显低于校外同类餐食",
+  "gain": "在校每餐可在基本大伙窗口吃到低价菜、喝到免费汤、米饭免费续添，家庭经济困难学生基本餐食有兜底",
+  "usage": "在湖南省内高校食堂基本大伙窗口点低价菜档口，按窗口标识取免费汤、免费续米饭；遇到不执行可向学校后勤或省教育厅反映",
+  "howto": "校内食堂现场直接享有，无线上申领：到基本大伙窗口选标价最低的一档菜，免费汤与米饭续添按窗口公示执行",
+  "expires": "规范性文件，长期有效（2026-05-15 印发）",
+  "deadline": null,
+  "deadline_note": "常设政策，官网未写截止日期",
+  "conditions": "原文（第五条第（五）项）：「充分考虑家庭经济困难学生状况，提供一定数量的低价菜、免费汤和免费续添米饭服务，切实保障学生的基本餐食需求。」文件未写学历层次、未写是否限本地学籍",
+  "applicability": "湖南省内高等学校学生食堂",
+  "url": "http://hunan.gov.cn/hnszf/szf/hnzb_18/2026/202609/szfbmwj_98721_88_1urmmqrurrdbvpccutqhrmsteguugvmdqkupkguegktvspfmfnnccnmvnkhnueqhqrmcrunhkbqgcqshkecsrgbnercksgkvunnqqdpsgvgp/202605/t20260515_33978330.html",
+  "source": "http://hunan.gov.cn/hnszf/szf/hnzb_18/2026/202609/szfbmwj_98721_88_1urmmqrurrdbvpccutqhrmsteguugvmdqkupkguegktvspfmfnnccnmvnkhnueqhqrmcrunhkbqgcqshkecsrgbnercksgkvunnqqdpsgvgp/202605/t20260515_33978330.html",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "省级规范性文件，只管湖南省内高校；各校执行档口与分量不同；无线上领取入口，无法线上核销",
+  "notes": "同日文件还要求基本大伙食材占营业额不低于 65%、控制预制菜与转基因油进入学生食堂",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "region": "湖南",
+  "school": null,
+  "subcat": "生活消费",
+  "cond": {
+   "student": "需在校大学生（限湖南省内高校）",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": false,
+   "region": "湖南",
+   "mode": "校内食堂现场",
+   "deadline": "常设"
+  },
+  "evidence": {
+   "page_url": "http://hunan.gov.cn/hnszf/szf/hnzb_18/2026/202609/szfbmwj_98721_88_1urmmqrurrdbvpccutqhrmsteguugvmdqkupkguegktvspfmfnnccnmvnkhnueqhqrmcrunhkbqgcqshkecsrgbnercksgkvunnqqdpsgvgp/202605/t20260515_33978330.html",
+   "http_status": 200,
+   "bytes": 16366,
+   "excerpt": "（五）控制餐食价格。严格执行明码标价制度，清晰标注单品饭菜价格，定期开展学生食堂饭菜价格比价、维护工作，保证学生食堂餐食价格明显低于校外同类餐食价格，确保价格实惠。充分考虑家庭经济困难学生状况，提供一定数量的低价菜、免费汤和免费续添米饭服务，切实保障学生的基本餐食需求。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（校园卡/现金结算）",
+  "claim_steps": [
+   "确认本校食堂基本大伙窗口位置（一般在一楼大众餐厅）",
+   "看窗口公示价目表，挑标价最低的一档「低价菜」",
+   "按窗口提示自取免费汤；米饭吃完可免费续添",
+   "遇到窗口不执行，记下食堂名称与日期，向学校后勤管理处或省教育厅后勤部门反映"
+  ],
+  "docs_needed": [
+   "校园卡或现金（各校支付方式不同）"
+  ],
+  "claim_channel": "线下（校内食堂窗口）",
+  "cond_why": {
+   "degree": "文件只写「学生」，未区分专科/本科/研究生",
+   "school_email": "文件未提邮箱",
+   "bank_card": "文件未提绑卡"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "餐饮/食堂"
+ },
+ {
+  "id": "thin3-jxust-canteen",
+  "name": "江西理工大学食堂「1 元特价菜 / 免费汤 / 三白早餐」",
+  "vendor": "江西理工大学",
+  "cat": "学生福利",
+  "value": "套餐饭价格下调 0.5 元；持续供应 1 元特价菜、免费汤、三白早餐",
+  "gain": "单餐可比原价省 0.5 元套餐差价，另可点 1 元特价菜、喝免费汤，早餐有平价「三白」组合",
+  "usage": "在本校食堂档口直接点 1 元特价菜与套餐；早餐时段选三白早餐",
+  "howto": "校内食堂现场点单，无线上申领；先看档口价目牌确认 1 元菜与套餐新价",
+  "expires": "校方长期惠民举措，未写截止",
+  "deadline": null,
+  "deadline_note": "校方新闻未写截止日期",
+  "conditions": "原文未写申请条件，面向本校师生；未写学历层次与是否限校内人员",
+  "applicability": "江西理工大学各校区食堂",
+  "url": "https://www.jxust.edu.cn/info/1561/39857.htm",
+  "source": "https://www.jxust.edu.cn/info/1561/39857.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "单校举措，外校不适用；1 元菜每日数量与供应时段未公示，可能售完即止",
+  "notes": "同一篇校方报道提到「套餐饭价格下调 0.5 元」",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "region": "江西",
+  "school": "江西理工大学",
+  "subcat": "生活消费",
+  "cond": {
+   "student": "本校在校学生",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": false,
+   "region": "江西",
+   "mode": "校内食堂现场",
+   "deadline": "常设"
+  },
+  "evidence": {
+   "page_url": "https://www.jxust.edu.cn/info/1561/39857.htm",
+   "http_status": 200,
+   "bytes": 14450,
+   "excerpt": "学校食堂坚守公益属性，档口“套餐饭”价格下调0.5元，持续做好1元特价菜、免费汤、三白早餐等惠民举措。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（校园卡）",
+  "claim_steps": [
+   "确认本校哪个食堂档口挂「1 元特价菜」标识",
+   "看套餐饭新价目（已下调 0.5 元）",
+   "点 1 元特价菜 + 免费汤；早餐选三白早餐",
+   "热门时段可能售完，建议错峰"
+  ],
+  "docs_needed": [
+   "校园卡"
+  ],
+  "claim_channel": "线下（校内食堂）",
+  "cond_why": {
+   "degree": "校方报道未区分本专科/研究生"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "餐饮/食堂"
+ },
+ {
+  "id": "thin3-eleme-student",
+  "name": "饿了么学生版（学生认证后每日 7 次大额餐补等五重权益）",
+  "vendor": "饿了么",
+  "cat": "学生福利",
+  "value": "学生版福利中心完成学生认证后可享：每天可抢 7 次大额餐补、每周一杯奶茶无门槛券、组合大额优惠券包、无门槛大牌学生专享券、品牌学生专享价",
+  "gain": "按官方口径每天最多 7 次餐补 + 每周 1 杯免费奶茶 + 券包，外卖单价可低于普通用户",
+  "usage": "把收货地址切到本校，进「学生版」完成认证后领券下单；也含校园食堂与学生拼团入口",
+  "howto": "饿了么 App → 我的 → 学生认证（学信网/学籍信息）→ 通过后进「学生版福利中心」领券",
+  "expires": "长期活动，权益随时调整",
+  "deadline": null,
+  "deadline_note": "官方未写截止日期，权益按学期调整",
+  "conditions": "需完成饿了么学生认证；官方口径覆盖全国 5000 余所高校，具体以 App 内可认证学校名单为准",
+  "applicability": "在校大学生（以 App 内学生认证结果为准）",
+  "url": "https://www.ele.me/",
+  "source": "https://www.ele.me/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：来源为新浪财经转述饿了么官方微博，未抓到饿了么独立官方活动页；权益内容与门槛以 App 内为准",
+  "notes": "同篇报道提到学生版还提供校园食堂、学生拼团、品牌学生价",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "生活消费",
+  "cond": {
+   "student": "需学生认证",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国",
+   "mode": "饿了么 App 内认证",
+   "deadline": "未写"
+  },
+  "evidence": {
+   "page_url": "https://finance.sina.com.cn/roll/2025-02-28/doc-inemzuic6903317.shtml",
+   "http_status": 200,
+   "bytes": 30605,
+   "excerpt": "2月28日傍晚，饿了么APP官方微博发布，饿了么学生版福利中心各项优惠权益全面升级……在学生版福利中心完成学生认证后，即可立享五重升级权益：包括每天可抢7次大额餐补、每周可得一杯奶茶无门槛券、组合大额优惠券包、无门槛大牌学生专享券、品牌学生专享价等等。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（可选支付宝/微信支付）",
+  "claim_steps": [
+   "下载饿了么 App，把收货地址设为就读高校",
+   "我的 → 学生认证，按提示填学校与学籍信息",
+   "认证通过后进「学生版福利中心」",
+   "每天定时抢大额餐补，领周度奶茶券与券包",
+   "下单前核对券是否自动抵扣"
+  ],
+  "docs_needed": [
+   "学籍信息（认证页按提示填写）"
+  ],
+  "claim_channel": "线上（饿了么 App）",
+  "cond_why": {
+   "degree": "官方口径未区分本专科/研究生",
+   "school_email": "认证走学籍信息，未要求 edu 邮箱"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "餐饮/食堂"
+ },
+ {
+  "id": "thin3-jd-takeout-student",
+  "name": "京东外卖 大学生餐补（10 元 / 20 元随机领）",
+  "vendor": "京东外卖",
+  "cat": "学生福利",
+  "value": "每晚 8 点可随机领取 10 元或 20 元餐补，首批覆盖通过京东认证的大学生用户及京东 PLUS 会员",
+  "gain": "单晚随机 10/20 元餐补，按 20 元档可覆盖一顿简餐",
+  "usage": "每晚 8 点在京东 App 外卖频道领餐补后下单",
+  "howto": "京东 App → 外卖 → 完成大学生认证 → 每晚 8 点领餐补 → 下单抵扣",
+  "expires": "活动期未写",
+  "deadline": null,
+  "deadline_note": "官方口径未写活动截止日期",
+  "conditions": "需通过京东大学生认证；官方口径首批覆盖认证大学生与 PLUS 会员",
+  "applicability": "完成京东学生认证的在校大学生",
+  "url": "https://www.jd.com/",
+  "source": "https://www.jd.com/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：仅抓到新浪财经转述的京东外卖活动口径，未抓到京东官方活动页；名额与面额以 App 内为准",
+  "notes": "与饿了么学生版同日见报，属同类竞品补贴",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "生活消费",
+  "cond": {
+   "student": "需京东大学生认证",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国（首批）",
+   "mode": "京东 App 内领取",
+   "deadline": "未写"
+  },
+  "evidence": {
+   "page_url": "https://finance.sina.com.cn/roll/2025-02-28/doc-inemzuic6903317.shtml",
+   "http_status": 200,
+   "bytes": 30605,
+   "excerpt": "京东外卖宣布推出“10元/20元餐补随机领”活动，每晚8点可随机领取，首批覆盖通过京东认证的大学生用户及京东PLUS会员。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡",
+  "claim_steps": [
+   "京东 App 搜索「外卖」进入频道",
+   "我的 → 学生认证（学籍信息）",
+   "每晚 8 点进活动页领 10/20 元餐补",
+   "当日下单抵扣，注意券的有效期与门槛"
+  ],
+  "docs_needed": [
+   "学籍信息"
+  ],
+  "claim_channel": "线上（京东 App）",
+  "cond_why": {
+   "degree": "活动口径未区分学历层次"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "餐饮/食堂"
+ },
+ {
+  "id": "thin3-cd-youth-talent-hostel",
+  "name": "成都青年人才驿站（求职最长 30 天免费住 / 创业最长 3 个月免费）",
+  "vendor": "共青团成都市委",
+  "cat": "学生福利",
+  "value": "全日制大专及以上学历（含在读）来蓉求职青年可申请最长 30 天免费入住；来蓉创新创业青年最长 3 个月免费，续住再享最长 3 个月房费减半",
+  "gain": "求职期最多省 30 天房租；创业期最多省 3 个月房租，续住再半价 3 个月",
+  "usage": "拿到成都企业面试/录用意向或准备在蓉创业时，出发前在线申请对应区县驿站",
+  "howto": "成都青年人才驿站官网或「青聚锦官城」公众号 → 选驿站与入住日期 → 提交材料 → 审核通过后凭短信入住",
+  "expires": "长期政策（2026 年仍在线受理）",
+  "deadline": null,
+  "deadline_note": "滚动受理，无统一截止日期；各区县房源与天数以申请页为准",
+  "conditions": "原文：「全日制大专及以上学历（含在读）；求职应聘成都本地企业的青年人才可申请最长30天免费入住」；创新创业青年「可申请最长3个月免费入住，有续住需求的可再享受最长3个月房费减半优惠」",
+  "applicability": "来蓉求职/创业的全日制大专及以上（含在读）青年",
+  "url": "https://home.cdcyl.org.cn/index.php",
+  "source": "https://home.cdcyl.org.cn/index.php",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "名额与天数按区县不同（新津等站点宣传最长 30 天）；需在入住前完成审核，旺季可能满房",
+  "notes": "官网列 23 个区（市）县联系方式，可就近申请",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "region": "成都",
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "全日制大专及以上（含在读）",
+   "degree": "大专及以上（含在读）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "成都",
+   "mode": "官网/公众号在线申请",
+   "deadline": "滚动"
+  },
+  "evidence": {
+   "page_url": "https://home.cdcyl.org.cn/index.php",
+   "http_status": 200,
+   "bytes": 3184,
+   "excerpt": "全日制大专及以上学历（含在读）；求职应聘成都本地企业的青年人才可申请最长30天免费入住“青年人才驿站”。来蓉留蓉创新创业的青年人才可申请最长3个月免费入住，有续住需求的可再享受最长3个月房费减半优惠。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（0 押金）",
+  "claim_steps": [
+   "打开成都青年人才驿站官网或「青聚锦官城」公众号",
+   "点「我要入住」选目标区县驿站与入住日期",
+   "上传身份证、学历/在读证明、面试或录用证明",
+   "等审核（可在「我的」看进度），通过后按短信到站办理",
+   "创业青年走「我要申请」通道，另附创业项目材料"
+  ],
+  "docs_needed": [
+   "身份证",
+   "学历证明或在读证明",
+   "面试/录用证明（求职）或创业项目材料（创业）"
+  ],
+  "claim_channel": "线上（官网/公众号）+ 线下入住",
+  "cond_why": {
+   "degree": "原文明确「全日制大专及以上（含在读）」",
+   "school_email": "未要求邮箱",
+   "bank_card": "免费入住，未要求绑卡"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "租房/人才公寓"
+ },
+ {
+  "id": "thin3-sz-youth-hostel",
+  "name": "深圳青年驿站（来深求职高校毕业生免费住，南山站最长 15 天）",
+  "vendor": "深圳共青团 / 南山区团委",
+  "cat": "学生福利",
+  "value": "符合条件的高校毕业生可免费入住，南山两个站点最长 15 天；配床品、空调、洗衣机、宽带与求职一体机",
+  "gain": "来深求职前 15 天住宿费全免，按快捷酒店 200 元/晚折算约省 3000 元",
+  "usage": "拿到深圳面试或录用意向后，出发前在官网/小程序申请床位",
+  "howto": "青年驿站官网或微信小程序「青年驿站」→ 注册并上传身份证、毕业证/学位证 → 认证通过后选站点与日期 → 审核通过入住",
+  "expires": "长期公益项目（2026 年仍开放）",
+  "deadline": null,
+  "deadline_note": "滚动受理，无统一截止；各站点床位与天数不同",
+  "conditions": "媒体转述的官方条件：全日制大专及以上学历高校应届毕业生，或毕业两年内毕业生；深圳市内暂无住所；未入住过深圳市内任何青年驿站（每人限申请一次）",
+  "applicability": "来深求职的应届/毕业两年内高校毕业生",
+  "url": "https://home.szyouth.cn/application",
+  "source": "https://home.szyouth.cn/application",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：官网入住条件为动态加载未取到原文，条件引自南方+/21 财经对官方口径的报道；南山站 15 天，其他站点天数以申请页为准",
+  "notes": "官网列福田、罗湖、南山、宝安、龙岗、龙华、坪山、光明、盐田、大鹏、深汕合作区",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "region": "深圳",
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "应届或毕业两年内高校毕业生",
+   "degree": "全日制大专及以上",
+   "school_email": false,
+   "bank_card": false,
+   "region": "深圳",
+   "mode": "官网/小程序申请",
+   "deadline": "滚动"
+  },
+  "evidence": {
+   "page_url": "https://static.nfnews.com/content/202612/10/c13070860.html",
+   "http_status": 200,
+   "bytes": 8468,
+   "excerpt": "符合条件的高校毕业生，可以免费入住，最长15天。目前，南头古城站、桃里平山站两个站点面向来深求职高校毕业生开放……全日制大专及以上学历的高校应届毕业生，或毕业两年内的毕业生。在深圳市内暂无住所……未入住过深圳市内任何青年驿站（每人限申请一次）。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（0 押金）",
+  "claim_steps": [
+   "微信搜小程序「青年驿站」或打开 home.szyouth.cn",
+   "注册账号，上传身份证、毕业证、学位证电子版",
+   "提交认证，在「我的」看认证状态",
+   "认证通过后选站点与入住日期，提交申请",
+   "在「我的-我的住宿」看进度，通过后到站办理"
+  ],
+  "docs_needed": [
+   "身份证",
+   "毕业证",
+   "学位证（按页面要求）"
+  ],
+  "claim_channel": "线上（官网/小程序）+ 线下入住",
+  "cond_why": {
+   "degree": "报道口径为全日制大专及以上",
+   "school_email": "未要求",
+   "bank_card": "免费入住，未要求绑卡"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "租房/人才公寓"
+ },
+ {
+  "id": "thin3-ziyou-haiyan",
+  "name": "自如「海燕计划」第 14 季（毕业生 0 押金 / 月付 / 1000 元安家基金）",
+  "vendor": "自如",
+  "cat": "学生福利",
+  "value": "2023—2026 届国内外高校毕业生认证后可享：房租月付、0 押金、送搬家券、最高 1000 元安家基金",
+  "gain": "免掉一个月押金（按月租 2000 元算约省 2000 元）+ 最高 1000 元安家基金 + 搬家券",
+  "usage": "毕业租房签自如房源时，先做海燕认证再签约，押金与付款方式按认证权益走",
+  "howto": "自如 App / 小程序 → 海燕计划主会场 → 提交学历信息认证 → 认证通过后选房签约",
+  "expires": "第 14 季 2026 年 5 月启动，面向 2023—2026 届",
+  "deadline": null,
+  "deadline_note": "官方新闻未写本季截止日期，按往季惯例与毕业季挂钩，需在 App 内确认",
+  "conditions": "2023—2026 届国内外高校毕业生；需在 App 内提交学历信息并通过认证",
+  "applicability": "2023—2026 届高校毕业生（租自如房源）",
+  "url": "https://www.ziyou.com/",
+  "source": "https://www.ziyou.com/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：自如官网 TLS 握手失败（curl 35），未取到官方活动页原文；权益与参与方式引自新京报对自如官方口径的报道",
+  "notes": "海燕计划自 2011 年起已办 14 季，官方口径累计 500 万毕业生参与、减免押金近 14 亿元",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": "2023",
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "2023—2026 届高校毕业生",
+   "degree": "高校（未区分层次）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国（自如房源城市）",
+   "mode": "自如 App/小程序认证",
+   "deadline": "未写"
+  },
+  "evidence": {
+   "page_url": "https://m.bjnews.com.cn/detail/1792562341129010.html",
+   "http_status": 200,
+   "bytes": 12747,
+   "excerpt": "2026年，自如推出了第十四季“海燕计划”，2023届-2026届的国内外高校毕业生，参与海燕计划认证后，均可享受“月付、0押金、送搬家券、1000元安家基金”等专属租房权益。参与方式：通过自如App或小程序，进入海燕计划主会场在线提交学历信息进行认证即可。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "0 押金（房租月付）",
+  "claim_steps": [
+   "下载自如 App 或小程序，进「海燕计划」主会场",
+   "提交学历信息（毕业证/学信网）做认证",
+   "认证通过后选房源，签约时确认 0 押金与月付已生效",
+   "领搬家券与安家基金（按页面规则使用）",
+   "签约前核对合同里的押金条款是否为 0"
+  ],
+  "docs_needed": [
+   "学历信息（毕业证/学信网）"
+  ],
+  "claim_channel": "线上（自如 App/小程序）",
+  "cond_why": {
+   "degree": "官方口径只写「高校毕业生」",
+   "school_email": "认证走学历信息，未要求 edu 邮箱"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "租房/人才公寓"
+ },
+ {
+  "id": "thin3-affordable-rental",
+  "name": "保障性租赁住房（国办发〔2021〕22 号：面向新市民、青年人，租金低于市场）",
+  "vendor": "国务院办公厅",
+  "cat": "学生福利",
+  "value": "面向符合条件的新市民、青年人等群体，以不超过 70 平方米小户型为主，租金低于同地段同品质市场租赁住房租金",
+  "gain": "租金按官方口径低于同地段同品质市场价，长期租住可稳定压低房租支出",
+  "usage": "毕业留城工作时，查所在城市住建部门保障性租赁住房项目清单与准入条件后申请",
+  "howto": "各城市住建局/住房保障平台发布项目与申请入口；先查本市准入条件，再按平台指引提交",
+  "expires": "长期制度（2021 年起）",
+  "deadline": null,
+  "deadline_note": "制度性政策；具体项目按城市分批配租，需查本市公告",
+  "conditions": "原文：「保障性租赁住房主要解决符合条件的新市民、青年人等群体的住房困难问题……准入和退出的具体条件、小户型的具体面积由城市人民政府按照保基本的原则合理确定」",
+  "applicability": "符合所在城市准入条件的新市民、青年人（含毕业留城大学生）",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2021-07/02/content_5622027.htm",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2021-07/02/content_5622027.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "国家层面只定原则，准入条件、租金、面积由各城市自定；无全国统一申请入口，需逐城查",
+  "notes": "文件明确「谁投资、谁所有」，利用集体建设用地、企事业单位闲置土地、产业园区配套用地和存量房屋建设",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "不限在校生（面向新市民/青年人）",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": false,
+   "region": "各城市",
+   "mode": "城市住房保障平台申请",
+   "deadline": "按项目"
+  },
+  "evidence": {
+   "page_url": "https://www.gov.cn/zhengce/zhengceku/2021-07/02/content_5622027.htm",
+   "http_status": 200,
+   "bytes": 11509,
+   "excerpt": "保障性租赁住房主要解决符合条件的新市民、青年人等群体的住房困难问题，以建筑面积不超过70平方米的小户型为主，租金低于同地段同品质市场租赁住房租金，准入和退出的具体条件、小户型的具体面积由城市人民政府按照保基本的原则合理确定。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "按合同（一般押一付一/押一付三）",
+  "claim_steps": [
+   "查所在城市住建局「保障性租赁住房」专栏或住房保障服务平台",
+   "核对本市准入条件（社保/居住证/无房等）",
+   "在平台选项目、提交申请与材料",
+   "按通知选房、签约；租金按保租房标准执行"
+  ],
+  "docs_needed": [
+   "身份证",
+   "本市社保/居住证等（按城市要求）"
+  ],
+  "claim_channel": "线上（各城市住房保障平台）+ 线下选房",
+  "cond_why": {
+   "student": "政策对象是新市民/青年人，不限在校生",
+   "degree": "国家文件未设学历门槛"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "租房/人才公寓"
+ },
+ {
+  "id": "thin3-ielts-register",
+  "name": "雅思考试（IELTS）网上报名（教育部教育考试院 NEEA 通道）",
+  "vendor": "教育部教育考试院 / 英国文化教育协会",
+  "cat": "学生福利",
+  "value": "官方报名三步：注册 NEEA 帐户 → 预付考试费 → 报名并支付；2027 年考试于 2026-12-07 开放报名",
+  "gain": "走官方通道，避免第三方代报加价与信息泄露；考位、转退考、成绩单寄送都在同一账号内办理",
+  "usage": "确定考试月份后先注册 NEEA 账号并预付考费，再选考点与日期；报名后可用报名邮箱免费开通 IELTS Ready Premium",
+  "howto": "ielts.neea.cn → 注册新用户 → 充值考试费 → 选考点/日期 → 提交报名并支付",
+  "expires": "按考试日期，2027 年考位已开放",
+  "deadline": null,
+  "deadline_note": "各场次报名截止日期见官网「报名截止日期、准考证打印日期和成绩单寄送日期」公告",
+  "conditions": "无学历门槛，考生本人实名注册；未成年考生需提交监护人确认书",
+  "applicability": "准备出国/升学/求职需雅思成绩的学生",
+  "url": "https://ielts.neea.cn/",
+  "source": "https://ielts.neea.cn/",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "考试费金额未在本页列出（官网单独公告「报名、收费标准调整有关安排」），具体金额以报名系统为准；未抓到费用数字，未编造",
+  "notes": "站内公告：2027 年雅思考试将于 12 月 7 日开始报名（2026-12-04 发布）",
+  "need_email": true,
+  "need_card": true,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "学习科研",
+  "cond": {
+   "student": "不限学生",
+   "degree": "无学历门槛",
+   "school_email": false,
+   "bank_card": true,
+   "region": "全国考点",
+   "mode": "官网在线报名",
+   "deadline": "按场次"
+  },
+  "evidence": {
+   "page_url": "https://ielts.neea.cn/",
+   "http_status": 200,
+   "bytes": 8248,
+   "excerpt": "雅思考试报名流程：注册NEEA帐户 / 预付考试费 / 报名并支付。雅思最新消息：2027年雅思考试（IELTS）将于12月7日开始报名（2026-12-04）；2026年10-12月雅思机考 报名截止日期、准考证打印日期和成绩单寄送日期（2026-08-28）。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "需在线支付考试费（金额见官网收费公告，未在本页列示）",
+  "claim_steps": [
+   "打开 ielts.neea.cn，点「注册新用户」建 NEEA 帐户",
+   "登录后先预付考试费（金额见站内收费公告）",
+   "选考试类型（IELTS / UKVI / Life Skills）、考点与日期",
+   "填写报名表并提交，确认考位后支付",
+   "考前打印准考证；报名邮箱可开通 IELTS Ready Premium"
+  ],
+  "docs_needed": [
+   "身份证/护照（与报名证件一致）",
+   "未成年考生监护人确认书"
+  ],
+  "claim_channel": "线上（官网报名）",
+  "cond_why": {
+   "student": "雅思对社会考生开放",
+   "school_email": "注册用邮箱，不要求 edu 邮箱",
+   "bank_card": "需在线支付考试费"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "语言考试"
+ },
+ {
+  "id": "thin3-ielts-ready-premium",
+  "name": "雅思备考冲刺 IELTS Ready: Premium（报名考生免费，官方标价 50 美元/月）",
+  "vendor": "英国文化教育协会（BC）",
+  "cat": "学生福利",
+  "value": "报名 IELTS / IELTS for UKVI 并付费后，可免费使用 IELTS Ready: Premium 至考试日当天，含 40 套全真模拟、分题型练习、专家直播",
+  "gain": "免掉官方标价 50 美元/月的备考平台费用（约 350 元/月），用到考试当天",
+  "usage": "报名缴费成功后，用报名注册邮箱登录 britishcouncil.gelielts.cn，免费无限次练习",
+  "howto": "先完成雅思报名并付费 → 打开 IELTS Ready 登录页 → 用报名邮箱登录 → 开始模考与专项练习",
+  "expires": "有效期至本人考试日当天",
+  "deadline": null,
+  "deadline_note": "随考试日期到期，无单独截止日期",
+  "conditions": "需已报名并付费 IELTS 或 IELTS for UKVI；用报名时注册邮箱登录",
+  "applicability": "已报名雅思的考生",
+  "url": "https://www.chinaielts.org/IELTSReady.shtml",
+  "source": "https://www.chinaielts.org/IELTSReady.shtml",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "chinaielts.org 证书链异常，curl 直连失败，本条经 WebFetch 渲染核对原文；登录域名 britishcouncil.gelielts.cn 未单独验证",
+  "notes": "官方口径：用户雅思成绩平均提升 0.5 分以上（基于 37,926 位用户 23 天内约 6 次模考）",
+  "need_email": true,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "学习科研",
+  "cond": {
+   "student": "不限",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": false,
+   "region": "线上",
+   "mode": "报名后邮箱登录",
+   "deadline": "至考试日"
+  },
+  "evidence": {
+   "page_url": "https://www.chinaielts.org/IELTSReady.shtml",
+   "http_status": 200,
+   "bytes": 0,
+   "excerpt": "即日起，报名雅思考试（IELTS）和用于英国签证及移民的雅思考试（IELTS for UKVI），可免费使用价值50美元/月的雅思备考冲刺至考试日当天。如您已经完成报名，点击此处立即体验，使用报名时注册邮箱即可登录。",
+   "fetch_method": "webfetch（curl 遇 SSL 证书链错误）",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（需先报名雅思）",
+  "claim_steps": [
+   "完成雅思或 UKVI 报名并付费",
+   "打开 britishcouncil.gelielts.cn/login",
+   "用报名时注册的邮箱登录",
+   "做 40 套全真模考与四科专项练习",
+   "考前用个人学习面板复盘薄弱项"
+  ],
+  "docs_needed": [
+   "雅思报名账号（邮箱）"
+  ],
+  "claim_channel": "线上（网站）",
+  "cond_why": {
+   "student": "不限学生",
+   "bank_card": "备考平台免费，付费发生在报名环节"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "语言考试"
+ },
+ {
+  "id": "thin3-toefl-register",
+  "name": "托福 iBT 网上报名（教育部教育考试院 NEEA 通道）",
+  "vendor": "教育部教育考试院 / ETS",
+  "cat": "学生福利",
+  "value": "官方报名入口：注册新用户 → 登录 → 阅读考生须知 → 选考位并支付；备考资源指向 ETS 官方站 toefl.cn",
+  "gain": "官方直报避免代报加价；成绩与送分都在 NEEA 账号内管理",
+  "usage": "计划考托福时在 NEEA 注册报名，报名后到 toefl.cn 领免费样题备考",
+  "howto": "toefl.neea.cn → 注册新用户 → 登录 → 阅读考生须知 → 选考点日期 → 支付",
+  "expires": "按考试日期",
+  "deadline": null,
+  "deadline_note": "各场次报名截止以官网公告为准",
+  "conditions": "无学历门槛，实名注册；证件要求见「考生须知」",
+  "applicability": "准备出国留学/交换需托福成绩的学生",
+  "url": "https://toefl.neea.cn/",
+  "source": "https://toefl.neea.cn/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：首页仅取到入口与导航文案，未取到考试费与考位信息；费用未列示，未编造",
+  "notes": "首页明确「ETS中国官方账号及其提供的备考资源」与备考链接 www.toefl.cn",
+  "need_email": true,
+  "need_card": true,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "学习科研",
+  "cond": {
+   "student": "不限",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": true,
+   "region": "全国考点",
+   "mode": "官网在线报名",
+   "deadline": "按场次"
+  },
+  "evidence": {
+   "page_url": "https://toefl.neea.cn/",
+   "http_status": 200,
+   "bytes": 7758,
+   "excerpt": "首页 - 教育部教育考试院托福网上报名；ETS中国官方账号及其提供的备考资源；登录 / 注册新用户；考生须知「报名前和考试前必读！了解考前考中考后各类注意事项、相关要求及考场规则」；备考资源：www.toefl.cn/test-takers/ibt/prepare.html。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "需在线支付考试费（金额未在本页列示）",
+  "claim_steps": [
+   "打开 toefl.neea.cn，注册新用户",
+   "登录后阅读考生须知与证件要求",
+   "选考试日期与考点，提交报名",
+   "在线支付考试费",
+   "到 toefl.cn 领免费样题做备考"
+  ],
+  "docs_needed": [
+   "身份证/护照（按考生须知）"
+  ],
+  "claim_channel": "线上（官网报名）",
+  "cond_why": {
+   "student": "托福对社会考生开放",
+   "bank_card": "需在线支付"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "语言考试"
+ },
+ {
+  "id": "thin3-toefl-free-prep",
+  "name": "托福官方免费备考资源（免费样题 + 完整模拟试题 1/2）",
+  "vendor": "ETS / 托福中文官网",
+  "cat": "学生福利",
+  "value": "官方备考资源中心提供「体验免费样题」「完整模拟试题 1」「完整模拟试题 2」均标价免费；TPO 官方备考课程为付费（标价 149 美元）",
+  "gain": "0 元拿到官方交互式样题与两套完整模拟题，替代市面付费模考",
+  "usage": "报名前后都可做；先做免费样题熟悉题型，再用两套完整模拟掐时间",
+  "howto": "打开 toefl.cn 备考页 → 选「体验免费样题」或「完整模拟试题」→ 立即体验",
+  "expires": "长期在线",
+  "deadline": null,
+  "deadline_note": "常设资源，无截止日期",
+  "conditions": "无需报名托福即可使用免费样题；未写学历限制",
+  "applicability": "准备托福的学生",
+  "url": "https://www.toefl.cn/test-takers/ibt/prepare.html",
+  "source": "https://www.toefl.cn/test-takers/ibt/prepare.html",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "页面部分内容由 JS 组件加载，价格与「免费」标签从页面 data-model 中读到；付费项（TPO 149 美元）需在站内确认",
+  "notes": "页面 meta 描述：托福 iBT 备考资源中心，获取官方指南、TPO、免费模拟题、慕课等全部备考材料",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "学习科研",
+  "cond": {
+   "student": "不限",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": false,
+   "region": "线上",
+   "mode": "网页直接使用",
+   "deadline": "常设"
+  },
+  "evidence": {
+   "page_url": "https://www.toefl.cn/test-takers/ibt/prepare.html",
+   "http_status": 200,
+   "bytes": 29349,
+   "excerpt": "托福iBT®备考资源中心。获取官方指南、TOEFL Practice Online (TPO)、免费模拟题、慕课等全部备考材料。……体验免费样题……交互式样题 免费……完整模拟试题1 免费……完整模拟试题2 免费……TOEFL® Practice Online Trio 官方托福 iBT 备考课程 $149.00。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（付费课程可不用）",
+  "claim_steps": [
+   "打开 toefl.cn 备考资源页",
+   "点「体验免费样题」先熟悉界面",
+   "再做「完整模拟试题 1」「完整模拟试题 2」",
+   "需要更多练习再考虑付费 TPO（149 美元）"
+  ],
+  "docs_needed": [],
+  "claim_channel": "线上（网页）",
+  "cond_why": {
+   "student": "ETS 免费样题对所有人开放"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "语言考试"
+ },
+ {
+  "id": "thin3-det-duolingo",
+  "name": "多邻国英语测试（DET，线上 1 小时、2 天出分）",
+  "vendor": "Duolingo",
+  "cat": "学生福利",
+  "value": "全程线上、无需预约，1 小时完成，2 天出分，成绩可无限次免费分享给院校；官网未列价格，第三方报道为 70 美元/次",
+  "gain": "不用抢考位、不用跑考点；按 70 美元口径约合 500 元，低于多数线下语言考试",
+  "usage": "院校接受 DET 时，在家用带摄像头的电脑完成测试，出分后免费分享给学校",
+  "howto": "englishtest.duolingo.com → 注册 → 购买测试（21 天内使用）→ 按指引做设备检测 → 1 小时考试",
+  "expires": "购买后 21 天内须参加（官方帮助页口径）",
+  "deadline": null,
+  "deadline_note": "无固定截止；单次购买须 21 天内使用",
+  "conditions": "需带摄像头的电脑与稳定网络；考试须本人独立完成；院校是否接受 DET 需逐校确认",
+  "applicability": "目标院校接受 DET 的留学生",
+  "url": "https://englishtest.duolingo.com/",
+  "source": "https://englishtest.duolingo.com/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：首页为英文 SPA，仅取到「线上/1 小时/2 天出分/无需预约」等文案；价格 70 美元来自第三方报道，官方帮助页被 Cloudflare 拦截未取到原文",
+  "notes": "官方帮助页（中文）说明：购买后 21 天内可参加测试，中国支持支付宝付款（该页本次被拦截，未能留存原文）",
+  "need_email": true,
+  "need_card": true,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "学习科研",
+  "cond": {
+   "student": "不限",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": true,
+   "region": "线上（全球）",
+   "mode": "官网购买+在家考试",
+   "deadline": "购买后 21 天内"
+  },
+  "evidence": {
+   "page_url": "https://englishtest.duolingo.com/",
+   "http_status": 200,
+   "bytes": 5865,
+   "excerpt": "Certify your English anytime, anywhere. Test online, get results in 2 days. Test online, no appointment needed. Get results in 2 days. A fraction of the cost of other tests. Test at home / Test in 1 hour / Results in 2 days / Unlimited sharing.",
+   "fetch_method": "webfetch（curl 返回压缩二进制）",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "需在线支付（官网未列价，第三方口径 70 美元）",
+  "claim_steps": [
+   "打开 englishtest.duolingo.com 注册账号",
+   "购买测试（一次购买 21 天内有效）",
+   "按页面做设备与身份核验",
+   "1 小时内完成测试，2 天后查分",
+   "把成绩免费分享给目标院校"
+  ],
+  "docs_needed": [
+   "带摄像头电脑",
+   "有效身份证件（考试时核验）"
+  ],
+  "claim_channel": "线上（官网）",
+  "cond_why": {
+   "student": "DET 对社会考生开放",
+   "bank_card": "需在线支付测试费"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "语言考试"
+ },
+ {
+  "id": "thin3-ntce-interview",
+  "name": "中小学教师资格考试（NTCE）面试报名",
+  "vendor": "教育部教育考试院",
+  "cat": "学生福利",
+  "value": "2026 年下半年面试报名 11 月 6 日开始；须先通过笔试且在有效期内，按本省公告完成审核与缴费",
+  "gain": "面试通过后可拿《中小学教师资格考试合格证明》，是教资认定的必备材料",
+  "usage": "笔试全部科目合格后，按本省面试公告在 ntce 报名，选考区与学科",
+  "howto": "ntce.neea.edu.cn → 报名系统 → 选省份 → 填报面试信息 → 资格审核 → 缴费",
+  "expires": "2026 年下半年批次",
+  "deadline": null,
+  "deadline_note": "各省面试报名截止不同，以本省公告为准（报名 2026-11-06 开始）",
+  "conditions": "笔试各科合格且在有效期内；学历、普通话等要求见本省面试公告",
+  "applicability": "已通过教资笔试的在校生/毕业生",
+  "url": "https://www.neea.edu.cn/xhtml1/report/2610/14-1.htm",
+  "source": "https://www.neea.edu.cn/xhtml1/report/2610/14-1.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "全国公告只写开始时间，具体截止与审核方式分省不同（浙江 11-06 至 11-09 16:00）；未写面试费金额",
+  "notes": "该页同时汇总 31 个省份的面试报名公告，可直接点开本省",
+  "need_email": false,
+  "need_card": true,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "求职实习",
+  "cond": {
+   "student": "不限（在校生可报）",
+   "degree": "按本省公告（一般幼儿/小学需专科及以上）",
+   "school_email": false,
+   "bank_card": true,
+   "region": "按考区",
+   "mode": "官网报名+审核+缴费",
+   "deadline": "分省"
+  },
+  "evidence": {
+   "page_url": "https://www.neea.edu.cn/xhtml1/report/2610/14-1.htm",
+   "http_status": 200,
+   "bytes": 26621,
+   "excerpt": "关于开展2026年下半年中小学教师资格考试（面试）报名工作的通知（2026-10-30）：2026年下半年中小学教师资格考试（面试）报名工作将于11月6日开始。考生须在报名前仔细阅读本省（自治区、直辖市）中小学教师资格考试（面试）报名公告中的各项内容和规定……并在报名前通过报名系统进行“诚信考试承诺”确认，未确认者不得报考。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "需在线缴面试费（金额见本省公告）",
+  "claim_steps": [
+   "确认笔试各科已合格且在有效期内",
+   "读本省 2026 下半年面试公告（学历/考区/审核方式）",
+   "登录 ntce 报名系统选省份与面试学科",
+   "按公告做线上或现场资格审核",
+   "审核通过后缴费，考前打印准考证"
+  ],
+  "docs_needed": [
+   "身份证",
+   "笔试合格证明（系统可查）",
+   "学历/学籍材料（按本省要求）"
+  ],
+  "claim_channel": "线上（ntce 报名系统）",
+  "cond_why": {
+   "degree": "全国公告未写学历，要求分省",
+   "bank_card": "需缴面试费"
+  },
+  "alt_urls": [
+   "https://www.zjzs.net/art/2026/10/27/art_61_12704.html"
+  ],
+  "verify_level": "A",
+  "scene": "教师资格"
+ },
+ {
+  "id": "thin3-jszg-recognize",
+  "name": "教师资格认定（中国教师资格网，网上报名 + 体检 + 材料核验）",
+  "vendor": "教育部教师资格认定指导中心",
+  "cat": "学生福利",
+  "value": "认定需：身份证明、学历证书、普通话等级证书、教师资格考试合格证明（或师范生教师职业能力证书）、体格检查证明等；网上报名后到认定机构核验",
+  "gain": "拿到教师资格证书与认定申请表，是考编/进校任教的硬门槛",
+  "usage": "笔试面试都过、普通话达标、体检合格后，在认定批次内网报并提交材料",
+  "howto": "jszg.edu.cn → 教师资格认定 → 认定报名 → 选认定机构 → 填信息传材料 → 按公告体检与现场/线上确认",
+  "expires": "按各省认定批次（一般每年春秋两批）",
+  "deadline": null,
+  "deadline_note": "各省网报时间不同，站内有「各省网报时间查询」",
+  "conditions": "中国公民、具备合格学历、普通话达二级乙等以上（语文/小学全科等要求更高）、体检合格、教资考试合格",
+  "applicability": "教资考试合格或持师范生教师职业能力证书的应届/往届毕业生",
+  "url": "https://www.jszg.edu.cn/pages/html/serviceguide/serviceguide1.html",
+  "source": "https://www.jszg.edu.cn/pages/html/serviceguide/serviceguide1.html",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "认定权限在县级以上教育行政部门，材料清单与体检医院按省公告；本条为全国办事指南，具体以本省公告为准",
+  "notes": "站内提供「各省认定公告」「各省网报时间查询」「认定报名」入口",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "求职实习",
+  "cond": {
+   "student": "不限（应届生可认定）",
+   "degree": "幼儿/小学一般专科及以上，中学本科及以上（按公告）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "按认定机构",
+   "mode": "网上报名+体检+确认",
+   "deadline": "分省批次"
+  },
+  "evidence": {
+   "page_url": "https://www.jszg.edu.cn/pages/html/serviceguide/serviceguide1.html",
+   "http_status": 200,
+   "bytes": 6910,
+   "excerpt": "申请条件：中国公民，遵守宪法和法律，热爱教育事业，具有良好思想品德，具备合格学历，达到相应普通话水平测试等级，体格检查合格，教师资格考试合格。办理材料：身份证明、学历证书、普通话等级证书、教师资格考试合格证明、体格检查证明、近期免冠正面1寸彩色白底照片……",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（体检自费，按医院）",
+  "claim_steps": [
+   "先确认笔试面试合格、普通话等级达标",
+   "查本省认定公告与网报时间",
+   "在 jszg 认定报名入口注册并填报",
+   "按公告到指定医院体检，拿体检合格证明",
+   "上传/现场提交材料，等认定结论并领证"
+  ],
+  "docs_needed": [
+   "身份证",
+   "学历证书",
+   "普通话等级证书",
+   "教资合格证明或师范生教师职业能力证书",
+   "体检合格证明",
+   "1 寸白底照片"
+  ],
+  "claim_channel": "线上（中国教师资格网）+ 线下体检/确认",
+  "cond_why": {
+   "degree": "指南未写具体学历，按《教师法》与各省公告",
+   "bank_card": "认定本身不收费"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "教师资格"
+ },
+ {
+  "id": "thin3-normal-student-waiver",
+  "name": "师范生免试认定中小学教师资格（教师函〔2022〕1 号）",
+  "vendor": "教育部",
+  "cat": "学生福利",
+  "value": "实施免试认定改革高校的相关师范类专业，考核合格的教育类研究生和师范生可凭《师范生教师职业能力证书》免国家中小学教师资格考试",
+  "gain": "免掉教资笔试+面试（省报名费与备考时间），直接进入认定环节",
+  "usage": "先确认本校本专业是否在免试认定名单内，再参加学校组织的教育教学能力考核",
+  "howto": "向本校教务处/师范教育学院确认名单 → 参加培养过程性考核 + 师范生教师职业能力测试 → 拿证书 → 走教资认定",
+  "expires": "2022 届及以后年份毕业生适用",
+  "deadline": null,
+  "deadline_note": "长期制度；校内考核时间由各校安排",
+  "conditions": "原文：「2017年及以前加入国家中小学教师资格考试改革试点省份的高等学校相关师范类专业，自2022年起可以参加免试认定改革（具体名单另行印发）……考核合格的2022届及以后年份毕业生可凭教育教学能力考核结果，免国家中小学教师资格考试」",
+  "applicability": "免试认定改革高校的相关师范类专业学生、教育类研究生",
+  "url": "https://www.gov.cn/zhengce/zhengceku/2022-01/22/content_5669887.htm",
+  "source": "https://www.gov.cn/zhengce/zhengceku/2022-01/22/content_5669887.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "是否在名单内以教育部另行印发的名单和本校通知为准；非师范专业不适用",
+  "notes": "文件同时保留自愿参加国考的选择：「符合免试认定改革条件的教育类研究生和师范生可自行参加国家中小学教师资格考试」",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "school": null,
+  "subcat": "求职实习",
+  "cond": {
+   "student": "师范类专业学生/教育类研究生",
+   "degree": "师范类本专科、教育类研究生",
+   "school_email": false,
+   "bank_card": false,
+   "region": "按高校",
+   "mode": "校内考核",
+   "deadline": "按校内安排"
+  },
+  "evidence": {
+   "page_url": "https://www.gov.cn/zhengce/zhengceku/2022-01/22/content_5669887.htm",
+   "http_status": 200,
+   "bytes": 9125,
+   "excerpt": "2017年及以前加入国家中小学教师资格考试改革试点省份的高等学校相关师范类专业，自2022年起可以参加免试认定改革（具体名单另行印发）。实施免试认定改革的高等学校应建立师范生教育教学能力考核制度……考核合格的2022届及以后年份毕业生可凭教育教学能力考核结果，免国家中小学教师资格考试。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（校内考核）",
+  "claim_steps": [
+   "向本校教务处确认本专业是否在免试认定名单",
+   "参加学校组织的培养过程性考核",
+   "参加师范生教师职业能力测试（含学科知识与教学能力）",
+   "考核合格后由校长签发《师范生教师职业能力证书》",
+   "凭证书到中国教师资格网申请认定"
+  ],
+  "docs_needed": [
+   "学生证/学籍",
+   "校内考核成绩",
+   "《师范生教师职业能力证书》"
+  ],
+  "claim_channel": "线下（本校教务处/师范教育学院）",
+  "cond_why": {
+   "degree": "文件限定师范类专业与教育类研究生"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "教师资格"
+ },
+ {
+  "id": "thin3-teacher-medical-check",
+  "name": "教师资格认定体检（以河北省 2026 下半年认定公告为例）",
+  "vendor": "河北省教师资格认定机构",
+  "cat": "学生福利",
+  "value": "网报后持《河北省教师资格申请人员体检表》到各市认定机构指定医院体检，体检结论须为合格；怀孕人员可免胸透但需医院证明",
+  "gain": "体检合格是教资认定的硬条件；按公告指定医院做可避免重复体检与不被认可",
+  "usage": "完成教资认定网报后，下载对应教师资格种类的体检表，按市公告时间去指定医院",
+  "howto": "jszg 认定公告 → 下载体检表（A4 双面打印）→ 贴同版照片 → 指定医院体检 → 取合格结论 → 上传/现场提交",
+  "expires": "2026 年下半年认定批次",
+  "deadline": null,
+  "deadline_note": "体检时间随各市认定公告，需按本市公告在网报后完成",
+  "conditions": "原文：「在 各 市教师资格认定机构指定医院参加体检，体检结论为合格」；「怀孕人员可免做胸透项目，但需提供……相关医学检查证明；其他人员均需按照体检表所涉项目逐项检查，不可缺项」",
+  "applicability": "在河北省申请教资认定的人员（其他省份按本省公告）",
+  "url": "https://www.jszg.edu.cn/pages/html/107/a7907395706579.html?t=0930",
+  "source": "https://www.jszg.edu.cn/pages/html/107/a7907395706579.html?t=0930",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：仅河北公告，其他省份体检表、医院与费用不同；体检自费，费用未在公告列示",
+  "notes": "公告同时明确普通话要求：一般二级乙等以上，语文/小学全科二级甲等以上",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "region": "河北",
+  "school": null,
+  "subcat": "健康医疗",
+  "cond": {
+   "student": "不限（认定申请人）",
+   "degree": "按认定种类",
+   "school_email": false,
+   "bank_card": false,
+   "region": "河北",
+   "mode": "指定医院现场体检",
+   "deadline": "按市公告"
+  },
+  "evidence": {
+   "page_url": "https://www.jszg.edu.cn/pages/html/107/a7907395706579.html?t=0930",
+   "http_status": 200,
+   "bytes": 128981,
+   "excerpt": "（四）身体条件……在 各 市教师资格认定机构指定医院参加体检，体检结论为合格。（二）体检安排：申请人在完成网报后，持贴有与本次认定网报同版照片的《河北省教师资格申请人员体检表》，在规定时间内到各市教师资格认定机构指定医院体检……怀孕人员可免做胸透项目，但需提供教师资格认定机构指定体检医院出具的相关医学检查证明；其他人员均需按照体检表所涉项目逐项检查，不可缺项。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "体检自费（金额按医院）",
+  "claim_steps": [
+   "完成教资认定网报",
+   "在本市认定公告里找指定医院与体检时间",
+   "下载对应种类的体检表，A4 双面打印并贴同版照片",
+   "按项目逐项检查（怀孕可免胸透，需医院证明）",
+   "取体检合格结论，随认定材料提交"
+  ],
+  "docs_needed": [
+   "身份证",
+   "体检表（贴同版照片）",
+   "怀孕人员的医学检查证明（如适用）"
+  ],
+  "claim_channel": "线下（指定医院）",
+  "cond_why": {
+   "degree": "按申请的教师资格种类",
+   "bank_card": "体检费现场缴，不涉及绑卡"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "教师资格"
+ },
+ {
+  "id": "thin3-rail-student-verify",
+  "name": "铁路 12306 学生优惠资质核验（线上办理，核验后不再查学生证）",
+  "vendor": "中国国家铁路集团有限公司",
+  "cat": "学生福利",
+  "value": "每学年乘车前通过 12306 网站/App 或车站窗口、自动售票机办理 1 次学生优惠资质核验；已核验的出行时不再查验学生证",
+  "gain": "核验后可在线买学生票，进站不查学生证；每学年 4 次单程优惠票（2026 届毕业生本学年 6 次）",
+  "usage": "新学年开始（10 月 1 日后）先在 App 里做资质核验，再买学生票",
+  "howto": "铁路 12306 App → 学生优惠资质专区 → 填写学校、优惠区间 → 系统自动比对学信网学籍 → 核验通过后购票",
+  "expires": "每学年核验一次（10 月 1 日至次年 9 月 30 日）",
+  "deadline": null,
+  "deadline_note": "按学年核验，无统一截止；建议开学前完成",
+  "conditions": "原文：「学生、研究生，家庭居住地和学校所在地不在同一城市时，凭附有标注减价优惠区间和火车票学生优惠卡的学生证」；「每学年乘车前应通过12306网站或到车站指定售票窗口、自动售票机办理1次学生优惠资质核验手续」",
+  "applicability": "家庭居住地与学校所在地不在同一城市的在校学生、研究生",
+  "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means1",
+  "source": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means1",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "核验需学信网学籍可查；新生/毕业生按铁路公告另有凭证要求；优惠区间修改规则已放宽（不再要求盖章）",
+  "notes": "官方口径：动车组学生票按「执行票价 7.5 折且不低于公布票价 4 折」计价",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "在校学生/研究生",
+   "degree": "不限（本专科/研究生）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国",
+   "mode": "12306 App/网站核验",
+   "deadline": "按学年"
+  },
+  "evidence": {
+   "page_url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means1",
+   "http_status": 200,
+   "bytes": 33627,
+   "excerpt": "学生、研究生，家庭居住地和学校所在地不在同一城市时，凭附有标注减价优惠区间和火车票学生优惠卡的学生证……学生每学年乘车前应通过12306网站或到车站指定售票窗口、自动售票机办理1次学生优惠资质核验手续……在校学生已通过优惠资质核验的，出行时铁路部门将不再查验学生证。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（购票时支付）",
+  "claim_steps": [
+   "打开铁路 12306 App，进「学生优惠资质专区」",
+   "填写学校、家庭所在地与优惠乘车区间",
+   "系统自动比对学信网学籍信息",
+   "核验通过后按学生票购票（每学年 4 次，2026 届 6 次）",
+   "出行刷身份证进站，无需再出示学生证"
+  ],
+  "docs_needed": [
+   "身份证",
+   "学生证（含优惠卡，按系统提示）"
+  ],
+  "claim_channel": "线上（12306 App/网站）",
+  "cond_why": {
+   "degree": "规程写「学生、研究生」，未细分本专科",
+   "school_email": "未要求邮箱",
+   "bank_card": "购票支付，不属权益门槛"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "学生票"
+ },
+ {
+  "id": "thin3-rail-student-booking",
+  "name": "铁路 12306 学生预约购票专区（开车前 20—17 天预约，学生专属票额）",
+  "vendor": "中国国家铁路集团有限公司",
+  "cat": "学生福利",
+  "value": "完成实名注册与优惠资质核验、且有剩余优惠次数的在校学生，可在 12306 客户端专区预约购票：开车前第 20 天 5 时至第 17 天 23 时提报，最多 3 个订单、每单 5 个「车次+席别」组合，最多可为 19 名学生预约",
+  "gain": "寒暑假/开学抢票提前锁位，避免预售期开售即秒空",
+  "usage": "确定返校/回家日期后，在开车前 20—17 天把需求提交到学生预约专区",
+  "howto": "12306 App → 学生预约购票专区 → 提交车次席别组合 → 等第 16 天兑现短信 → 当日 23 时前付款",
+  "expires": "常态化服务（2026 春运仍在执行）",
+  "deadline": null,
+  "deadline_note": "按乘车日期滚动，预约窗口为开车前 20—17 天",
+  "conditions": "需完成实名注册 + 优惠资质核验 + 有剩余优惠乘车次数；仅限在校学生",
+  "applicability": "有剩余学生优惠次数的在校学生",
+  "url": "http://wap.china-railway.com.cn/xwzx/ywsl/202603/t20260302_153587.html",
+  "source": "http://wap.china-railway.com.cn/xwzx/ywsl/202603/t20260302_153587.html",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "预约不等于有票，第 16 天兑现，未按时付款订单自动取消；专区入口在 App 内，网页端未见",
+  "notes": "官方数据：2026 春运学生预约专区已发售学生票 371.5 万张",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "在校学生",
+   "degree": "不限",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国",
+   "mode": "12306 App 专区",
+   "deadline": "开车前 20—17 天"
+  },
+  "evidence": {
+   "page_url": "http://wap.china-railway.com.cn/xwzx/ywsl/202603/t20260302_153587.html",
+   "http_status": 200,
+   "bytes": 2979,
+   "excerpt": "在铁路12306完成实名注册和优惠资质核验且有剩余优惠乘车次数的在校学生，可直接在铁路12306客户端专区办理预约购票，在开车前第20天5时至第17天23时提报预约需求，同一账户最多可同时提交3个订单，每个订单可提交同一乘车日期的5个“车次+席别”的组合……提交的预约订单将在开车前第16天兑现……兑现成功后购票人须在当日23时前支付票款；逾期未支付的，订单自动取消。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（兑现后支付）",
+  "claim_steps": [
+   "确认本学年优惠资质已核验且有剩余次数",
+   "打开 12306 App 学生预约购票专区",
+   "在开车前第 20 天 5 时至第 17 天 23 时提交车次席别组合",
+   "等第 16 天兑现短信",
+   "兑现当日 23 时前完成支付，否则订单取消"
+  ],
+  "docs_needed": [
+   "12306 账号（已实名+资质核验）"
+  ],
+  "claim_channel": "线上（12306 App）",
+  "cond_why": {
+   "degree": "官方口径写「在校学生」，未细分层级"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "学生票"
+ },
+ {
+  "id": "thin3-airchina-student",
+  "name": "国航「学生专区」（学生认证后国内/国际机票优惠 + 学生助飞卡 8 折）",
+  "vendor": "中国国际航空",
+  "cat": "学生福利",
+  "value": "完成学生身份认证解锁国内+国际机票优惠；学生助飞卡 20 元购（国内 8 折×2 次、8.5 折×2 次）；留学生认证可多 1 件行李额；免费领国内大空间选座券、200 元国际选座券",
+  "gain": "机票学生价 + 8 折券，寒暑假往返一次通常省数百元；留学生多一件行李额",
+  "usage": "先在国航 App 完成学生/留学生认证，再搜带「需通过学生认证」标识的航班",
+  "howto": "国航 App → 发现 → 学生专区 → 去认证（学信网/学生证）→ 搜票选学生优惠价 → 可加购 20 元助飞卡",
+  "expires": "活动规则页写「活动时间：即日起至2026年12月31日」（指邀请送里程活动）",
+  "deadline": "2026-12-31",
+  "deadline_note": "页面活动规则第 10 条写「即日起至2026年12月31日」，主要针对邀请里程；机票学生价与助飞卡以系统展示为准",
+  "conditions": "需通过国航学生身份认证；优惠仅覆盖带「需通过学生认证」标识的航班，不保证所有日期/航班有优惠",
+  "applicability": "在校学生（境内学生）/留学生",
+  "url": "https://m.airchina.com.cn/c/invoke/activity/xszqh5@pg",
+  "source": "https://m.airchina.com.cn/c/invoke/activity/xszqh5@pg",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "优惠价以系统展示为准，不是所有航班都有；认证需学信网可查；家属同享仅限凤凰知音兑奖受让人，受让人生效需 30 天以上",
+  "notes": "页面另有「邀请新人助力送里程」：每邀请 1 位完成认证的新人得 200 非定级里程，上限 20000",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "出行住宿",
+  "cond": {
+   "student": "需学生认证",
+   "degree": "未写明（在校学生）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国航线",
+   "mode": "国航 App 认证后购票",
+   "deadline": "2026-12-31（活动规则）"
+  },
+  "evidence": {
+   "page_url": "https://m.airchina.com.cn/c/invoke/activity/xszqh5@pg",
+   "http_status": 200,
+   "bytes": 13303,
+   "excerpt": "学生专区……专享优惠：通过学生身份认证即可解锁 国内机票优惠+国际机票优惠。选择学生 优惠票价：符合优惠条件的航班会有“需通过学生认证”或“需通过留学生认证”标识，不保证所有乘机日期或航班均可享受优惠，最终学生专享价格以系统展示为准。学生助飞卡 国内机票 8折 x2次 8.5折 x2次 ￥20……活动时间：即日起至2026年12月31日。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（购票支付）",
+  "claim_steps": [
+   "下载国航 App，进「发现 → 学生专区」",
+   "点「去认证」，按提示提交学籍/学生证信息",
+   "认证通过后搜机票，认准「需通过学生认证」标识",
+   "可 20 元加购学生助飞卡（8 折×2、8.5 折×2）",
+   "留学生认证后买国际票可多 1 件行李额，值机出示留学生证明"
+  ],
+  "docs_needed": [
+   "学籍信息/学生证",
+   "留学生身份证明（国际票行李额）"
+  ],
+  "claim_channel": "线上（国航 App）",
+  "cond_why": {
+   "degree": "页面只写学生/留学生，未分层级",
+   "bank_card": "购票支付，非权益门槛"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "学生票"
+ },
+ {
+  "id": "thin3-medicare-cross-region",
+  "name": "跨省异地就医备案（国家医保服务平台 App / 国家异地就医备案小程序）",
+  "vendor": "国家医疗保障局",
+  "cat": "学生福利",
+  "value": "参保人员跨省异地就医前，可通过国家医保服务平台 App、国家异地就医备案小程序、国务院客户端小程序或参保地窗口办理备案；备案到就医地市后，在联网定点医院住院可直接结算",
+  "gain": "在外地上学/实习生病住院，可刷医保直接结算，不用先全额垫付再回参保地报销",
+  "usage": "离开参保地（如跨省上学）前先备案到学校所在市，住院时选跨省联网定点医院",
+  "howto": "国家医保服务平台 App → 首页「异地备案」→ 异地就医备案申请 → 选备案类型与就医地 → 提交承诺书 → 等审核",
+  "expires": "长期有效（备案类型不同有效期不同）",
+  "deadline": null,
+  "deadline_note": "常设服务；备案生效时间按类型（长期/临时）不同",
+  "conditions": "已参加基本医保；跨省异地就医前办理；备案到就医地市或直辖市",
+  "applicability": "跨省上学、实习、寒暑假异地就医的参保学生",
+  "url": "http://www.nhsa.gov.cn/art/2022/7/26/art_104_8629.html",
+  "source": "http://www.nhsa.gov.cn/art/2022/7/26/art_104_8629.html",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "备案类型（异地长期居住/临时外出就医）影响报销比例；门诊直接结算按参保地规定，部分地区仅住院可直接结算",
+  "notes": "政策原文为国家医保局、财政部《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "健康医疗",
+  "cond": {
+   "student": "不限（须已参保）",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国",
+   "mode": "App/小程序线上备案",
+   "deadline": "常设"
+  },
+  "evidence": {
+   "page_url": "http://www.nhsa.gov.cn/art/2022/7/26/art_104_8629.html",
+   "http_status": 200,
+   "bytes": 18146,
+   "excerpt": "参保人员跨省异地就医前，可通过国家医保服务平台APP、国家异地就医备案小程序、国务院客户端小程序或参保地经办机构窗口等线上线下途径办理异地就医备案手续……参保人员申请异地就医备案时，可直接备案到就医地市或直辖市等，并在备案地开通的所有跨省联网定点医疗机构享受住院费用跨省直接结算服务。",
+   "fetch_method": "webfetch（nhsa 站内跳转页）",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费",
+  "claim_steps": [
+   "下载「国家医保服务平台」App 并实名登录",
+   "首页点「异地备案」→「异地就医备案申请」",
+   "选参保地、就医地（学校所在市）与备案类型",
+   "读告知书、填材料、签承诺书并提交",
+   "在「备案记录」查结果；住院时选跨省联网定点医院"
+  ],
+  "docs_needed": [
+   "身份证/医保电子凭证",
+   "居住/就读证明（按备案类型）"
+  ],
+  "claim_channel": "线上（国家医保服务平台 App/小程序）",
+  "cond_why": {
+   "student": "面向所有参保人",
+   "bank_card": "备案免费"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "医保/体检"
+ },
+ {
+  "id": "thin3-conscription-registration",
+  "name": "全国征兵网 应征报名（高校在校生可报，统一体检 + 学费补偿）",
+  "vendor": "国防部征兵办公室 / 全国征兵网",
+  "cat": "学生福利",
+  "value": "高校在校生男兵 18—22 周岁可报（本专科毕业生 18—24 周岁，研究生在校生放宽至 26 周岁）；入伍体检由兵役机关统一组织；本专科/研究生入伍享学费补偿与国家助学贷款代偿",
+  "gain": "体检不占个人费用、统一组织；入伍可享学费补偿/贷款代偿，退役后保留入学资格与学费减免",
+  "usage": "有参军意愿的在校生先完成兵役登记，再在报名期提交应征报名并参加统一体检",
+  "howto": "全国征兵网 gfbzb.gov.cn → 兵役登记 → 义务兵征集报名 → 选应征地（学校/户籍地）→ 等体检与政考通知",
+  "expires": "2027 年男兵：上半年 2026-12-01 至 2027-02-16；下半年 2026-12-01 至 2027-08-10",
+  "deadline": "2027-02-16",
+  "deadline_note": "上半年应征报名截止 2027-02-16 24 时；下半年截止 2027-08-10 24 时",
+  "conditions": "原文：「高中（含中专、职高、技校）毕业生及以上文化程度的青年（含高校在校生），年满 18 至 22 周岁……普通高等学校本专科毕业生、上半年符合毕业条件的毕业班学生，年满 18 至 24 周岁；研究生毕业生及在校生放宽至 26 周岁」；「男兵报名前须完成兵役登记」",
+  "applicability": "普通高校在校生/毕业生（男兵）",
+  "url": "https://www.gfbzb.gov.cn/z/bmzysx/",
+  "source": "https://www.gfbzb.gov.cn/z/bmzysx/",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "体检由各地兵役机关统一安排，具体时间与项目按当地通知；体检标准见《应征公民体格检查标准》摘要；女兵另有通道",
+  "notes": "页面明确「对应征入伍的普通高校毕业生、毕业班学生、在校生，由中央财政实施相应的学费补偿和国家助学贷款代偿」",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "健康医疗",
+  "cond": {
+   "student": "高校在校生/毕业生",
+   "degree": "高中及以上（含高校在校生）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "按应征地",
+   "mode": "全国征兵网报名",
+   "deadline": "2027-02-16 / 2027-08-10"
+  },
+  "evidence": {
+   "page_url": "https://www.gfbzb.gov.cn/z/bmzysx/",
+   "http_status": 200,
+   "bytes": 9945,
+   "excerpt": "男兵征集：高中（含中专、职高、技校）毕业生及以上文化程度的青年（含高校在校生），年满 18 至 22 周岁（2005年1月1日——2009年12月31日出生）；普通高等学校本专科毕业生、上半年符合毕业条件的毕业班学生，年满 18 至 24 周岁；研究生毕业生及在校生放宽至 26 周岁……对应征入伍的普通高校毕业生、毕业班学生、在校生，由中央财政实施相应的学费补偿和国家助学贷款代偿……体检标准《应征公民体格检查标准》摘要。上半年应征报名：2026年12月1日 至 2027年2月16日24时。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免绑卡（报名与体检不收费）",
+  "claim_steps": [
+   "登录全国征兵网，先完成兵役登记",
+   "点「义务兵征集」选应征地（学校或户籍地）",
+   "填写报名信息，上传学籍/学历材料",
+   "等兵役机关通知，参加统一体检与政治考核",
+   "体检政考通过后按通知办理入伍手续，入学资格保留"
+  ],
+  "docs_needed": [
+   "身份证",
+   "学籍/学历证明",
+   "兵役登记记录"
+  ],
+  "claim_channel": "线上（全国征兵网）+ 线下体检",
+  "cond_why": {
+   "degree": "页面明确高中及以上、高校在校生可报",
+   "bank_card": "报名与体检不收费"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "医保/体检"
+ },
+ {
+  "id": "thin3-overseas-medical-check",
+  "name": "出国留学体检与预防接种（海关总署国际旅行卫生保健中心）",
+  "vendor": "海关总署（北京）国际旅行卫生保健中心",
+  "cat": "学生福利",
+  "value": "出境留学需做体检、预防接种与疫苗转录，取得《国际旅行健康检查证明书》《疫苗接种或预防措施国际证书》；官方微信服务号或网站预约",
+  "gain": "一次跑完体检+疫苗转录，拿到外方学校要求的健康证明，避免出境前重复排队",
+  "usage": "拿到录取/邀请函后、开学日期前预约体检；需 PPD/IGRA 结核检测的按指定时间到点",
+  "howto": "关注「海关总署国际旅行卫生保健中心」微信服务号 → 注册 → 业务办理/网站预约 → 按预约时间到和平里本部或海淀门诊部",
+  "expires": "长期（各中心按工作日受理）",
+  "deadline": null,
+  "deadline_note": "须在录取通知书/邀请函标明的开学日期前完成；证书自办理之日起第四个工作日后领取",
+  "conditions": "出境留学人员；须在开学日期前办理；结核检测 PPD 须本人 48—72 小时内回中心读结果",
+  "applicability": "出国留学/交换的中国学生",
+  "url": "https://beijingithc.org.cn/business/",
+  "source": "https://beijingithc.org.cn/business/",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "本条为北京中心（和平里本部/海淀门诊部）；各地海关保健中心预约方式与收费不同；体检与疫苗自费",
+  "notes": "页面写明收费方式：微信/支付宝/银联卡/现金，可开电子发票；急件需出示 4 日内离境机票",
+  "need_email": false,
+  "need_card": true,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "region": "北京",
+  "school": null,
+  "subcat": "健康医疗",
+  "cond": {
+   "student": "出境留学人员",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": true,
+   "region": "北京（各地保健中心）",
+   "mode": "微信服务号/网站预约+现场",
+   "deadline": "开学前"
+  },
+  "evidence": {
+   "page_url": "https://beijingithc.org.cn/business/",
+   "http_status": 200,
+   "bytes": 6240,
+   "excerpt": "出境体检须知……【预约受理】请关注“海关总署国际旅行卫生保健中心”微信服务号完成注册后点击“业务办理”或登陆网站预约……【收费及发票方式】微信/支付宝/银联卡/现金……【体检/预防接种转录证书领取】自体检/预防接种转录之日起第四个工作日后领取……如需办理加急，请向登记台工作人员出示4日内离境机票或行程单。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "自费（微信/支付宝/银联/现金）",
+  "claim_steps": [
+   "确认外方学校的体检表与疫苗要求",
+   "关注保健中心微信服务号并注册",
+   "选「业务办理」预约体检时间与项目",
+   "按预约到和平里本部/海淀门诊部体检、接种、疫苗转录",
+   "第 4 个工作日后取证（急件出示 4 日内机票）"
+  ],
+  "docs_needed": [
+   "身份证/护照",
+   "录取通知书或邀请函",
+   "外方体检表（如有）",
+   "既往疫苗接种记录"
+  ],
+  "claim_channel": "线上预约 + 线下体检",
+  "cond_why": {
+   "bank_card": "现场支持银联卡等支付",
+   "degree": "页面未写学历要求"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "医保/体检"
+ },
+ {
+  "id": "thin3-critical-illness-insurance",
+  "name": "城乡居民大病保险（参加居民医保即自动获得，无需单独买）",
+  "vendor": "国家医疗保障局",
+  "cat": "学生福利",
+  "value": "参加城乡居民基本医疗保险即自动获得大病保险资格，不需要单独申请、不需要单独缴费；住院个人花费超过一定额度自动启动，一站式结算",
+  "gain": "不用额外买商保就多一重报销：2023 年全国 1156 万人享受大病保险报销，人均减负约 8000 元",
+  "usage": "按学籍地参加城乡居民医保（大学生医保）即可，住院结算时自动二次报销",
+  "howto": "先在学籍地完成居民医保参保缴费（学校统一或医保局渠道），就医时用医保电子凭证结算，大病保险自动启动",
+  "expires": "随居民医保年度",
+  "deadline": null,
+  "deadline_note": "随居民医保参保期（一般每年 9—12 月集中参保下一年度）",
+  "conditions": "原文：「参加居民医保的朋友们是不需要单独买大病保险的，这是附加在基本医保框架内的第二重保障。只要参加了城乡居民医保，自动就获得大病保险的资格」",
+  "applicability": "已参加城乡居民医保的大学生",
+  "url": "https://www.gov.cn/zhengce/202409/content_6973567.htm",
+  "source": "https://www.gov.cn/zhengce/202409/content_6973567.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "大病保险起付线、报销比例按参保地不同；须先参保居民医保；未参保则无此待遇",
+  "notes": "2024-09-10 国新办发布会国家医保局口径，中国政府网转发",
+  "need_email": false,
+  "need_card": false,
+  "need_student": false,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "school": null,
+  "subcat": "金融保险",
+  "cond": {
+   "student": "不限（须参加居民医保）",
+   "degree": "无门槛",
+   "school_email": false,
+   "bank_card": false,
+   "region": "按参保地",
+   "mode": "自动参保，就医直结",
+   "deadline": "随居民医保年度"
+  },
+  "evidence": {
+   "page_url": "https://www.gov.cn/zhengce/202409/content_6973567.htm",
+   "http_status": 200,
+   "bytes": 8810,
+   "excerpt": "参加了居民医保，不需要单独买大病保险……参加居民医保的朋友们是不需要单独买大病保险的，这是附加在基本医保框架内的第二重保障。只要参加了城乡居民医保，自动就获得大病保险的资格……如果参保人在就医看病，特别是住院过程中，个人花费超过了一定额度，大病保险自动启动。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（含在居民医保内）",
+  "claim_steps": [
+   "确认已在学籍地参加城乡居民医保（大学生医保）",
+   "激活医保电子凭证",
+   "就医选医保定点医院，住院刷医保结算",
+   "个人自付超起付线时，大病保险自动二次报销",
+   "在结算单上核对「大病保险」支付栏"
+  ],
+  "docs_needed": [
+   "医保电子凭证/社保卡"
+  ],
+  "claim_channel": "自动（就医结算时）",
+  "cond_why": {
+   "student": "面向所有居民医保参保人",
+   "bank_card": "不需要单独缴费"
+  },
+  "alt_urls": [],
+  "verify_level": "A",
+  "scene": "保险"
+ },
+ {
+  "id": "thin3-internship-liability",
+  "name": "学生实习责任保险（职业学校与实习单位投保，不得向学生收费）",
+  "vendor": "教育部等（《职业学校学生实习管理规定》）",
+  "cat": "学生福利",
+  "value": "职业学校和实习单位应为实习学生投保实习责任保险，覆盖实习全过程（意外事故、被保险人过失导致的人身伤亡及相关法律费用）；经费从学费或免学费补助列支，不得向学生另行收取或从实习报酬抵扣",
+  "gain": "实习期间出意外有保险赔付，学生不用自己买；投保费用不由学生承担",
+  "usage": "上岗实习前向学校实习管理部门确认是否已投保、保单号与保障范围",
+  "howto": "向学校实习负责老师索要保单信息（承保公司、保单号、保障范围），实习前确认生效日期覆盖实习期",
+  "expires": "按实习期与保单",
+  "deadline": null,
+  "deadline_note": "无统一截止，按各校实习安排与保单期限",
+  "conditions": "原文：「职业学校和实习单位应根据国家有关规定，为实习学生投保实习责任保险。责任保险范围应覆盖实习活动的全过程……学生实习责任保险的经费可从职业学校学费中列支……不得向学生另行收取或从学生实习报酬中抵扣」",
+  "applicability": "职业学校（含高职、中职）实习学生；普通本科实习是否强制投保需看本校规定",
+  "url": "https://www.gov.cn/gongbao/content/2016/content_5095761.htm",
+  "source": "https://www.gov.cn/gongbao/content/2016/content_5095761.htm",
+  "status": "已核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：条文出自 2016 年《职业学校学生实习管理规定》，2021 年八部门修订版仍保留第三十五条；普通本科院校不当然适用",
+  "notes": "2021 年修订版第三十五条表述为「应当……为实习学生投保实习责任保险」",
+  "need_email": false,
+  "need_card": false,
+  "need_student": true,
+  "undergrad_only": false,
+  "entry_type": "notice",
+  "grad_after": null,
+  "school": null,
+  "subcat": "金融保险",
+  "cond": {
+   "student": "实习学生（职业院校为主）",
+   "degree": "职业学校（高职/中职）",
+   "school_email": false,
+   "bank_card": false,
+   "region": "全国",
+   "mode": "学校/实习单位统一投保",
+   "deadline": "按实习期"
+  },
+  "evidence": {
+   "page_url": "https://www.gov.cn/gongbao/content/2016/content_5095761.htm",
+   "http_status": 200,
+   "bytes": 13066,
+   "excerpt": "第三十五条 推动建立学生实习强制保险制度。职业学校和实习单位应根据国家有关规定，为实习学生投保实习责任保险。责任保险范围应覆盖实习活动的全过程，包括学生实习期间遭受意外事故及由于被保险人疏忽或过失导致的学生人身伤亡，被保险人依法应承担的责任，以及相关法律费用等。学生实习责任保险的经费可从职业学校学费中列支；免除学费的可从免学费补助资金中列支，不得向学生另行收取或从学生实习报酬中抵扣。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "免费（学校/实习单位承担）",
+  "claim_steps": [
+   "实习前问学校实习管理老师：是否已投保、承保公司与保单号",
+   "核对保单起止日期是否覆盖整个实习期",
+   "确认保障范围含意外伤害与第三者责任",
+   "实习期间出险，第一时间报学校和保险公司",
+   "保留事故证明、医疗票据用于理赔"
+  ],
+  "docs_needed": [
+   "实习协议",
+   "保单信息（向学校索取）"
+  ],
+  "claim_channel": "线下（学校/实习单位投保）",
+  "cond_why": {
+   "degree": "规定适用职业学校，普通本科不当然适用"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "保险"
+ },
+ {
+  "id": "thin3-wuyoubao-xuepingxian",
+  "name": "无忧保·学平险（蚂蚁保联合国泰产险/众安保险，59 元起）",
+  "vendor": "蚂蚁保 / 国泰产险 / 众安保险",
+  "cat": "学生福利",
+  "value": "学生专属学平险，3 款保额可选，覆盖意外门急诊、疾病住院、重大疾病和第三者责任，最低 59 元",
+  "gain": "一年 59 元起，补上意外门急诊与疾病住院；比线下学平险方案更透明可对比",
+  "usage": "学校未统一投保或想加保时，在支付宝蚂蚁保里对比三档后自选投保",
+  "howto": "支付宝 → 蚂蚁保 → 搜「无忧保·学平险」→ 选档位 → 填被保险人信息 → 在线支付 → 存电子保单",
+  "expires": "按保单（一般 1 年）",
+  "deadline": null,
+  "deadline_note": "常设可投保，无集中投保截止；生效时间按保单",
+  "conditions": "学生群体（学平险一般覆盖 3—25 周岁在校生，具体以投保页年龄与健康告知为准）；自愿投保",
+  "applicability": "在校学生（以投保页可保年龄为准）",
+  "url": "https://www.alipay.com/",
+  "source": "https://www.alipay.com/",
+  "status": "部分核实",
+  "verified_at": "2026-12-22",
+  "risk": "B 级：仅抓到新华网对产品上线的报道，未抓到蚂蚁保官方投保页原文；年龄、等待期、免赔额以投保页条款为准",
+  "notes": "同篇报道：相比传统学平险，提供 3 款不同保额产品可选",
+  "need_email": false,
+  "need_card": true,
+  "need_student": true,
+  "undergrad_only": false,
+  "grad_after": null,
+  "school": null,
+  "subcat": "金融保险",
+  "cond": {
+   "student": "在校学生",
+   "degree": "未写明",
+   "school_email": false,
+   "bank_card": true,
+   "region": "全国（线上）",
+   "mode": "支付宝蚂蚁保投保",
+   "deadline": "常设"
+  },
+  "evidence": {
+   "page_url": "https://www.xinhuanet.com/tech/20250825/dad2ca22187e42d0b7f22773424c1e78/c.html",
+   "http_status": 200,
+   "bytes": 5811,
+   "excerpt": "8月25日，互联网保险优选平台蚂蚁保联合国泰产险、众安保险两家公司，推出学生群体专属的保障产品“无忧保·学平险”。相比传统学平险，“无忧保·学平险”有 3款不同保额的产品可选，保障范围可涵盖意外门急诊、疾病住院、重大疾病和第三者责任等……最低59元。",
+   "fetch_method": "curl",
+   "checked_at": "2026-12-22"
+  },
+  "you_pay": "59 元起/年（按档位）",
+  "claim_steps": [
+   "打开支付宝进「蚂蚁保」",
+   "搜「无忧保·学平险」，对比 3 档保额与保费",
+   "读健康告知与免责条款，确认可保",
+   "填被保险人信息，选生效日期并支付",
+   "下载电子保单，记保单号与理赔电话"
+  ],
+  "docs_needed": [
+   "被保险人身份信息",
+   "支付宝账号"
+  ],
+  "claim_channel": "线上（支付宝蚂蚁保）",
+  "cond_why": {
+   "degree": "产品未区分学历层次",
+   "bank_card": "需支付宝支付"
+  },
+  "alt_urls": [],
+  "verify_level": "B",
+  "scene": "保险"
  }
 ]

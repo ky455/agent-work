@@ -39,7 +39,29 @@
    "excerpt": "现对 49 元“动感地带校园专属套餐”中的国内通用流量进行免费升级扩容，扩容前套内流量资源：20GB 国内通用流量+20GB 校园区域流量，扩容后套内流量资源：80GB 国内通用流量+20GB 校园区域流量（均不含港澳台）。",
    "fetch_method": "webfetch",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "中国移动 App、10086 热线，或北京各校园营业厅",
+    "basis": "原文「中国移动 App／10086 热线／北京各校园营业厅」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "先核实资格，核实通过后办理",
+    "basis": "原文「核实资格后办理」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "分省资费，没有全国线上一键领取页；本条只证明套餐内容，不构成可直接线上下单的入口",
+    "basis": "原文「分省资费，无全国线上一键领取页」「本条只证明套餐内容，不构成可直接线上下单的入口」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：分省资费，无全国线上一键领取页：北京移动用户在中国移动 App／10086 热线／北京各校园营业厅核实资格后办理；本条只证明套餐内容，不构成可直接线上下单的入口"
  },
  {
   "id": "cn-telecom-sc-campus99",
@@ -79,7 +101,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "四川电信校园渠道：校内营业厅或校园客户经理",
+    "basis": "原文「四川电信校园渠道办理（校内营业厅/校园客户经理）」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "通过上述校园渠道办理",
+    "basis": "原文「四川电信校园渠道办理」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "线上只能在资费专区查看条款，下单需线下",
+    "basis": "原文「线上只能在资费专区查看条款，下单需线下」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：四川电信校园渠道办理（校内营业厅/校园客户经理）；线上只能在资费专区查看条款，下单需线下"
  },
  {
   "id": "cn-telecom-fj-campus20",
@@ -120,7 +164,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "本校校园营业厅",
+    "basis": "原文「福建电信本校校园营业厅」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "线下办理",
+    "basis": "原文「线下办理」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "页面未提供线上受理入口",
+    "basis": "原文「页面未提供线上受理入口」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：福建电信本校校园营业厅线下办理（页面未提供线上受理入口）"
  },
  {
   "id": "cn-unicom-ln-kuailebao",
@@ -161,7 +227,29 @@
    "excerpt": "10 元/月 订购信息： 快乐包10元校园组合权益-立即生效 付款方式： 话费支付 可用范围： 辽宁联通",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "辽宁联通线上营业厅 H5 页面",
+    "basis": "原文「辽宁联通线上营业厅 H5 页面」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在页面直接订购",
+    "basis": "原文「直接订购」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "页面写明「快乐包10元校园组合权益-立即生效」",
+    "basis": "原文「页面写明『快乐包10元校园组合权益-立即生效』」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：辽宁联通线上营业厅 H5 页面直接订购（页面写明「快乐包10元校园组合权益-立即生效」）"
  },
  {
   "id": "cn-unicom-fudan-woopai-ai",
@@ -202,7 +290,35 @@
    "excerpt": "2026 年中国联通沃派宽带套餐资费 套餐 1 ： 59 元 / 月、 590 元 / 年（宽带网速至高 300M ）… 联通沃派通通 AI … 千万 token 免费领",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "学校信息化办公室「联通宿舍网络」页面",
+    "basis": "原文「按学校信息化办公室『联通宿舍网络』页面指引」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "复旦在校生身份",
+    "basis": "原文「复旦在校生」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "按页面指引办理校园宽带套餐",
+    "basis": "原文「办理校园宽带套餐」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "token 要在运营商侧领取，不在学校页面",
+    "basis": "原文「再在运营商侧领取 token」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：复旦在校生按学校信息化办公室「联通宿舍网络」页面指引办理校园宽带套餐，再在运营商侧领取 token"
  },
  {
   "id": "cn-telecom-hut-39",
@@ -243,7 +359,35 @@
    "excerpt": "流量卡 39元 150G全国流量，200分钟语音，100条短信，会员权益，天翼云盘，电信自营AI大模型TeleAgent。",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "校内线下服务点或运营商营业厅",
+    "basis": "原文「校内线下服务点或运营商营业厅」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "身份证",
+    "basis": "原文「凭身份证」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "新生报到时凭身份证办理",
+    "basis": "原文「新生报到时」……「凭身份证办理」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "学校明确非必办、自愿办理",
+    "basis": "原文「学校明确非必办、自愿办理」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：新生报到时在校内线下服务点或运营商营业厅凭身份证办理（学校明确非必办、自愿办理）"
  },
  {
   "id": "spdb-youth-campus-card",
@@ -284,7 +428,35 @@
    "excerpt": "学历类型 消费额度 梦想金额度 全日制大专 5,000 10,000 本科 10,000 25,000 研究生及以上 15,000 30,000",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "浦发信用卡官网、微信或网点",
+    "basis": "原文「浦发信用卡官网/微信/网点」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "在校大学生身份，需做学籍核验",
+    "basis": "原文「限在校大学生，需学籍核验」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "申请「高校学生青春卡」",
+    "basis": "原文「申请『高校学生青春卡』」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "限在校大学生",
+    "basis": "原文「限在校大学生」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：浦发信用卡官网/微信/网点申请「高校学生青春卡」，限在校大学生，需学籍核验"
  },
  {
   "id": "spdb-youth-eco",
@@ -325,7 +497,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "浦发信用卡在线申请页",
+    "basis": "原文「浦发信用卡在线申请页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选择「浦发校园青春卡全生态版」",
+    "basis": "原文「选择『浦发校园青春卡全生态版』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交申请",
+    "basis": "原文「提交申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：浦发信用卡在线申请页选择「浦发校园青春卡全生态版」提交申请（原文只给到选卡与提交两步，材料与审核要求未写）"
  },
  {
   "id": "pingan-fresh-campus",
@@ -366,7 +560,29 @@
    "excerpt": "校园卡第一批试点已开放，30所高校可申请 … 校园卡仍在试点中，目前仅在以下6所城市的30所高校可以申请",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "平安口袋银行 App 或活动页",
+    "basis": "原文「平安口袋银行 App 或活动页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点「立即申请」",
+    "basis": "原文「『立即申请』」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "校园卡第一批试点 30 所高校可申请",
+    "basis": "原文「校园卡第一批试点 30 所高校可申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：平安口袋银行 App 或活动页「立即申请」；校园卡第一批试点 30 所高校可申请"
  },
  {
   "id": "icbc-constellation-campus",
@@ -407,7 +623,29 @@
    "excerpt": "宇宙星座信用卡校园版（以下简称“星座卡校园版”）是中国工商银行为大学生等年轻客群打造的特色信用卡产品。",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "工行网点或手机银行",
+    "basis": "原文「工行网点或手机银行」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "第二还款来源方的书面担保材料",
+    "basis": "原文「需提供第二还款来源方的书面担保材料」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "申请「宇宙星座信用卡校园版」",
+    "basis": "原文「申请『宇宙星座信用卡校园版』」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：工行网点或手机银行申请「宇宙星座信用卡校园版」；需提供第二还款来源方的书面担保材料"
  },
  {
   "id": "bocom-campus-card",
@@ -448,7 +686,29 @@
    "excerpt": "校园卡仅限在校大学生申请 … 年费80元/年，在校期间免年费，免境内溢存款取现及转账手续费 … 工本费(核卡后自动从卡内扣除) ￥100",
    "fetch_method": "webfetch",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "交行信用卡在线申请「校园卡」专区",
+    "basis": "原文「交行信用卡在线申请『校园卡』专区」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "提交申请",
+    "basis": "原文「提交」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "仅限在校大学生",
+    "basis": "原文「仅限在校大学生」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：交行信用卡在线申请「校园卡」专区提交，仅限在校大学生"
  },
  {
   "id": "cmb-young-campus",
@@ -489,7 +749,29 @@
    "excerpt": "年费优惠： 有效期内无附加条件免年费。即持该卡在卡片有效期内，无任何附加消费条件，将免收您的信用卡年费",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "招行信用卡官网或掌上生活",
+    "basis": "原文「招行信用卡官网/掌上生活」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "申请 YOUNG 卡校园版",
+    "basis": "原文「申请 YOUNG 卡校园版」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "开卡后在掌上生活领额度",
+    "basis": "原文「开卡后在掌上生活领额度」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：招行信用卡官网/掌上生活申请 YOUNG 卡校园版，开卡后在掌上生活领额度"
  },
  {
   "id": "boc-zhuojun-study",
@@ -529,7 +811,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "中行信用卡在线申请页",
+    "basis": "原文「中行信用卡在线申请页」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选择「卓隽留学」系列卡",
+    "basis": "原文「选择『卓隽留学』系列卡」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交申请",
+    "basis": "原文「提交申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：中行信用卡在线申请页选择「卓隽留学」系列卡提交申请（原文只给到选卡与提交，材料与审核要求未写）"
  },
  {
   "id": "ccb-college-card",
@@ -571,7 +875,35 @@
    "excerpt": "在校大学生客户仅限办理大学生卡产品。",
    "fetch_method": "webfetch",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "建行信用卡官网",
+    "basis": "原文「建行信用卡官网在线申请」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "在线提交申请",
+    "basis": "原文「在线申请」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "申请后到网点面签",
+    "basis": "原文「申请后须到网点面签」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "网络渠道申请 3 次未面签将被限制网申",
+    "basis": "原文「网络渠道申请 3 次未面签将被限制网申」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：建行信用卡官网在线申请后须到网点面签（网络渠道申请 3 次未面签将被限制网申）"
  },
  {
   "id": "cgb-faner-discontinued",
@@ -740,7 +1072,29 @@
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
   },
-  "_cat_why": "原文自证「不限学生/非学生专属」，不是学生专属权益，单独归到新人福利"
+  "_cat_why": "原文自证「不限学生/非学生专属」，不是学生专属权益，单独归到新人福利",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "华为云开发者学堂 edu.huaweicloud.com",
+    "basis": "原文「华为云开发者学堂 edu.huaweicloud.com」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进入「开发者认证兑换计划」",
+    "basis": "原文「『开发者认证兑换计划』」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "免费激活学习与考试",
+    "basis": "原文「免费激活学习与考试」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：华为云开发者学堂 edu.huaweicloud.com → 「开发者认证兑换计划」→ 免费激活学习与考试"
  },
  {
   "id": "aliyun-fc-free",
@@ -781,7 +1135,10 @@
    "excerpt": "执行时间：每月前400000GB-秒费用免费。",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [],
+  "howto_steps_status": "not_splittable",
+  "howto_basis": "原文 howto：开通阿里云函数计算 FC 即自动享有，无需单独领券"
  },
  {
   "id": "tencent-hunyuan-free",
@@ -822,7 +1179,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "腾讯云控制台",
+    "basis": "原文「腾讯云控制台」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "开通「腾讯混元大模型」服务",
+    "basis": "原文「开通『腾讯混元大模型』服务」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "资源包自动发放，无需申请",
+    "basis": "原文「资源包自动发放，无需申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：腾讯云控制台开通「腾讯混元大模型」服务，资源包自动发放，无需申请"
  },
  {
   "id": "tencent-cloudbase-free",
@@ -863,7 +1242,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "云开发购买页",
+    "basis": "原文「云开发购买页」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "一次性兑换码",
+    "basis": "原文「使用一次性兑换码」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "创建 1 个免费体验环境",
+    "basis": "原文「创建 1 个免费体验环境」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：云开发购买页使用一次性兑换码创建 1 个免费体验环境"
  },
  {
   "id": "modelscope-magicube",
@@ -904,7 +1305,35 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "魔搭（注册入口）",
+    "basis": "原文「注册魔搭」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "完善资料，含邮箱验证",
+    "basis": "原文「完善资料（含邮箱验证）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "系统每日发放魔粒，在 API-Inference 调用",
+    "basis": "原文「系统每日发放魔粒 → 在 API-Inference 调用」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "无需绑卡",
+    "basis": "原文「无需绑卡」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：注册魔搭并完善资料（含邮箱验证）→ 系统每日发放魔粒 → 在 API-Inference 调用，无需绑卡"
  },
  {
   "id": "ctyun-free-trial",
@@ -945,7 +1374,29 @@
    "excerpt": "试用额度 个人用户通过天翼云官网试用云产品，初始试用额度为 1000 元。",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "天翼云官网「免费试用中心」",
+    "basis": "原文「天翼云官网『免费试用中心』」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "先完成实名认证",
+    "basis": "原文「需先完成实名认证」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "选择产品申请",
+    "basis": "原文「选择产品申请」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：天翼云官网「免费试用中心」选择产品申请，需先完成实名认证"
  },
  {
   "id": "aliyun-qoder-student",
@@ -986,7 +1437,29 @@
    "excerpt": "Qoder CN 学生专享 · 1个月专业版免费抵扣 … 完成阿里云学生认证，领取300元云工开物代金券，下单即可抵扣1个月Qoder CN",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "阿里云云工开物「学生权益」页",
+    "basis": "原文「阿里云云工开物『学生权益』页」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "先完成阿里云学生认证",
+    "basis": "原文「需先完成阿里云学生认证」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "在权益页领取",
+    "basis": "原文「领取」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：阿里云云工开物「学生权益」页领取，需先完成阿里云学生认证"
  },
  {
   "id": "cursor-students",
@@ -1027,7 +1500,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "下载 Cursor 客户端",
+    "basis": "原文「下载 Cursor」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "使用免费版",
+    "basis": "原文「用免费版」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "订阅校园 newsletter 等活动通知",
+    "basis": "原文「订阅校园 newsletter 等活动通知」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：下载 Cursor 用免费版；订阅校园 newsletter 等活动通知"
  },
  {
   "id": "ncss-innovation-2026",
@@ -1068,7 +1563,35 @@
    "excerpt": "报名启动 7月-9月 参赛报名 8月-10月 高校初赛 8月-10月 省市复赛 11月 总决赛 大赛结束 大赛主要采用校级初赛、省级复赛、总决赛三级赛制",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "全国大学生创业服务网 cy.ncss.cn",
+    "basis": "原文「全国大学生创业服务网 cy.ncss.cn」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册并报名",
+    "basis": "原文「注册报名」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "赛程为校赛 → 省赛 → 国赛",
+    "basis": "原文「→ 校赛 → 省赛 → 国赛」"
+   },
+   {
+    "step": 4,
+    "stage": "准备什么",
+    "text": "站内「资料下载」有学生操作手册",
+    "basis": "原文「站内『资料下载』有学生操作手册」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：登录全国大学生创业服务网 cy.ncss.cn 注册报名 → 校赛 → 省赛 → 国赛；站内「资料下载」有学生操作手册"
  },
  {
   "id": "tzb-challenge-cup",
@@ -1109,7 +1632,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "学校团委报名",
+    "basis": "原文「通过学校团委报名」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "参加校内选拔",
+    "basis": "原文「（校内选拔）」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "竞赛通知与项目库在官网查看",
+    "basis": "原文「官网查看竞赛通知与项目库」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：通过学校团委报名（校内选拔），官网查看竞赛通知与项目库"
  },
  {
   "id": "cumcm-math-modeling",
@@ -1150,7 +1695,29 @@
    "excerpt": "该竞赛创办于1992年，每年一届，2026年来自全国…1963所院校/校区、89543队…报名参赛、论文提交请通过 中国知网 进行。",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "中国知网竞赛平台 cumcm.cnki.net",
+    "basis": "原文「中国知网竞赛平台 cumcm.cnki.net」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "报名并提交论文",
+    "basis": "原文「报名并提交论文」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "赛题在官网与知网同步发布",
+    "basis": "原文「赛题在官网与知网同步发布」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：通过中国知网竞赛平台 cumcm.cnki.net 报名并提交论文；赛题在官网与知网同步发布"
  },
  {
   "id": "lanqiao-18",
@@ -1191,7 +1758,29 @@
    "excerpt": "蓝桥杯全国大学生软件和信息技术大赛 … 软件赛 电子赛[ 我要报名 ] … 视觉艺术 设计赛[ 我要报名 ] … 人工智能赛[我要报名 ]",
    "fetch_method": "webfetch",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网「我要报名」",
+    "basis": "原文「官网『我要报名』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "进入对应赛道的报名页",
+    "basis": "原文「进入对应赛道报名页」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "软件赛/电子赛、视觉艺术、专项赛、人工智能赛、数字科技创新赛各自入口",
+    "basis": "原文「软件赛/电子赛、视觉艺术、专项赛、人工智能赛、数字科技创新赛各自入口」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网「我要报名」进入对应赛道报名页（软件赛/电子赛、视觉艺术、专项赛、人工智能赛、数字科技创新赛各自入口）"
  },
  {
   "id": "jsjds-computer-design",
@@ -1232,7 +1821,29 @@
    "excerpt": "2026年（第19届）中国大学生计算机设计大赛获奖公告",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网看「参赛要求」",
+    "basis": "原文「官网看『参赛要求』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "按学校通知组队",
+    "basis": "原文「按学校通知组队」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "校赛选拔后推荐省赛/国赛",
+    "basis": "原文「校赛选拔后推荐省赛/国赛」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网看「参赛要求」→ 按学校通知组队 → 校赛选拔后推荐省赛/国赛"
  },
  {
   "id": "nuedc-electronics",
@@ -1273,7 +1884,10 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [],
+  "howto_steps_status": "not_splittable",
+  "howto_basis": "原文 howto：通过学校统一报名（赛区赛），赛题与元器件清单在培训网发布"
  },
  {
   "id": "robomaster-2027",
@@ -1314,7 +1928,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网「报名中心」或「战队空间」",
+    "basis": "原文「官网『报名中心』或『战队空间』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册战队并报名",
+    "basis": "原文「注册战队报名」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "按赛季规则提交",
+    "basis": "原文「按赛季规则提交」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网「报名中心」或「战队空间」注册战队报名，按赛季规则提交"
  },
  {
   "id": "sun-ada-advertising",
@@ -1355,7 +1991,29 @@
    "excerpt": "全国大学生广告艺术大赛 … 参赛指南 … 参赛流程 … 全国作品提交",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网，按「参赛流程」走",
+    "basis": "原文「官网按『参赛流程』」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册并提交作品",
+    "basis": "原文「注册提交作品」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "提交后还要由学校/赛区推荐",
+    "basis": "原文「再由学校/赛区推荐」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网按「参赛流程」注册提交作品，再由学校/赛区推荐"
  },
  {
   "id": "fwwb-service-outsourcing",
@@ -1396,7 +2054,29 @@
    "excerpt": "大学生服务外包——创新创业大赛 … 没有团队账号，前往注册？ 大赛公告 2026-08-27 第十七届中国大学生服务外包创新创业大赛全国赛获奖团 …",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网报名系统",
+    "basis": "原文「官网报名系统」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册、组队、提交",
+    "basis": "原文「注册组队提交」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "按赛区/全国赛晋级",
+    "basis": "原文「按赛区/全国赛晋级」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网报名系统注册组队提交，按赛区/全国赛晋级"
  },
  {
   "id": "ospp-2026",
@@ -1437,7 +2117,35 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "OSPP 官网（注册入口）",
+    "basis": "原文「官网注册」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "先浏览社区项目",
+    "basis": "原文「浏览社区项目」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "提交项目申请",
+    "basis": "原文「提交项目申请」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "中选后才进入开发，最后做结项评审",
+    "basis": "原文「中选后开发 → 结项评审」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网注册 → 浏览社区项目 → 提交项目申请 → 中选后开发 → 结项评审"
  },
  {
   "id": "cnsoftbei-16",
@@ -1478,7 +2186,29 @@
    "excerpt": "征集第十六届“中国软件杯”大赛赛题原型 关于征集第十六届“中国软件杯”大学生软件设计大赛赛题原型的通知 2026-12-09",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "大赛官网",
+    "basis": "原文「官网注册报名」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "注册并报名",
+    "basis": "原文「注册报名」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "按赛题组队，通常 3—4 人加指导教师",
+    "basis": "原文「按赛题组队（通常 3—4 人+指导教师）」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网注册报名，按赛题组队（通常 3—4 人+指导教师）"
  },
  {
   "id": "tianchi-competition",
@@ -1519,7 +2249,35 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "天池（注册）",
+    "basis": "原文「天池注册」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "选择赛事",
+    "basis": "原文「选择赛事」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "报名组队",
+    "basis": "原文「报名组队」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "提交结果",
+    "basis": "原文「提交结果」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：天池注册 → 选择赛事 → 报名组队 → 提交结果"
  },
  {
   "id": "aistudio-competition",
@@ -1560,7 +2318,35 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "AI Studio",
+    "basis": "原文「AI Studio 注册」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "注册时需实名",
+    "basis": "原文「注册（需实名）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "进入「竞赛」",
+    "basis": "原文「进入『竞赛』」"
+   },
+   {
+    "step": 4,
+    "stage": "点什么",
+    "text": "报名组队",
+    "basis": "原文「报名组队」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：AI Studio 注册（需实名）→ 进入「竞赛」→ 报名组队"
  },
  {
   "id": "huawei-ict-2026",
@@ -1601,7 +2387,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "所在学校的华为 ICT 学院，或大赛官网",
+    "basis": "原文「通过所在学校的华为 ICT 学院或大赛官网报名」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "报名",
+    "basis": "原文「报名」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "需学校为 ICT 学院",
+    "basis": "原文「需学校为 ICT 学院」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：通过所在学校的华为 ICT 学院或大赛官网报名（需学校为 ICT 学院）"
  },
  {
   "id": "socchina-embedded-2026",
@@ -1642,7 +2450,35 @@
    "excerpt": "全国大学生嵌入式芯片与系统设计竞赛 应用赛道 （2月-8月） 芯片设计赛道 （6月-12月） FPGA创新设计赛道 （6月-12月）",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网 socchina.net",
+    "basis": "原文「官网 socchina.net」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "1—3 人/队，≤2 名指导教师",
+    "basis": "原文「1—3 人/队，≤2 名指导教师」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "注册报名",
+    "basis": "原文「注册报名」"
+   },
+   {
+    "step": 4,
+    "stage": "注意什么",
+    "text": "按赛区参赛",
+    "basis": "原文「按赛区参赛」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网 socchina.net 注册报名（1—3 人/队，≤2 名指导教师），按赛区参赛"
  },
  {
   "id": "umic-12",
@@ -1682,7 +2518,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网 umic.moocollege.com",
+    "basis": "原文「官网 umic.moocollege.com」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "报名并提交材料",
+    "basis": "原文「报名并提交材料」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "经赛区推荐",
+    "basis": "原文「经赛区推荐」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网 umic.moocollege.com 报名并提交材料，经赛区推荐"
  },
  {
   "id": "xibu-west-plan",
@@ -1857,7 +2715,29 @@
   },
   "shelf_state": "过期（保留 API，默认隐藏）",
   "shelf": "过期",
-  "shelf_why": "deadline 2026-09-04 已过期"
+  "shelf_why": "deadline 2026-09-04 已过期",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "随校队参加",
+    "basis": "原文「学生随校队参加」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "材料由学校通过中国大学生在线「社会实践专题页面」的省级教育部门入口报送",
+    "basis": "原文「学校通过中国大学生在线『社会实践专题页面』的省级教育部门入口报送材料」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "报送走学校侧：学校通过省级教育部门入口报送材料",
+    "basis": "原文「省级教育部门入口报送材料」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：学生随校队参加；学校通过中国大学生在线「社会实践专题页面」的省级教育部门入口报送材料"
  },
  {
   "id": "red-dream-journey",
@@ -1899,7 +2779,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "全国大学生创业服务网",
+    "basis": "原文「在全国大学生创业服务网创建项目」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "先创建项目，再报名参加活动",
+    "basis": "原文「创建项目后报名参加活动」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "站内常见问题页有说明",
+    "basis": "原文「站内常见问题页有说明」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：在全国大学生创业服务网创建项目后报名参加活动（站内常见问题页有说明）"
  },
  {
   "id": "art-festival-8",
@@ -1984,7 +2886,29 @@
    "excerpt": "（一）活动时间 2026年5月至12月。（二）活动平台 教育部全国青少年普法网（下称青少年普法网，qspfw.moe.gov.cn）。",
    "fetch_method": "webfetch",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "通过学校组织参加",
+    "basis": "原文「通过学校组织参加」"
+   },
+   {
+    "step": 2,
+    "stage": "去哪",
+    "text": "教育部全国青少年普法网 qspfw.moe.gov.cn",
+    "basis": "原文「在教育部全国青少年普法网（qspfw.moe.gov.cn）」"
+   },
+   {
+    "step": 3,
+    "stage": "点什么",
+    "text": "在普法网参与学习与赛项",
+    "basis": "原文「参与学习与赛项」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：通过学校组织参加，在教育部全国青少年普法网（qspfw.moe.gov.cn）参与学习与赛项"
  },
  {
   "id": "self-improvement-star-2026",
@@ -2028,7 +2952,29 @@
   },
   "shelf_state": "过期（保留 API，默认隐藏）",
   "shelf": "过期",
-  "shelf_why": "deadline 2026-12-15 已过期"
+  "shelf_why": "deadline 2026-12-15 已过期",
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "学校团委推荐申报",
+    "basis": "原文「通过学校团委推荐申报」"
+   },
+   {
+    "step": 2,
+    "stage": "注意什么",
+    "text": "每校名额有限",
+    "basis": "原文「每校名额有限」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "省级团委汇总后报全国",
+    "basis": "原文「省级团委汇总后报全国」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：通过学校团委推荐申报（每校名额有限），省级团委汇总后报全国"
  },
  {
   "id": "integrity-education-11",
@@ -2202,7 +3148,29 @@
    "excerpt": "",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网「申请加入 HSD 或成为校园大使」按钮",
+    "basis": "原文「官网『申请加入 HSD 或成为校园大使』按钮」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "点按钮提交",
+    "basis": "原文「提交」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "也可邮件 HSD@huawei.com",
+    "basis": "原文「也可邮件 HSD@huawei.com」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网「申请加入 HSD 或成为校园大使」按钮提交；也可邮件 HSD@huawei.com"
  },
  {
   "id": "hcsd-huaweicloud",
@@ -2244,7 +3212,29 @@
    "excerpt": "Huawei Cloud Student Developers（华为云学生开发者计划，简称HCSD），是由校园大使为代表的校园开发者组织 … 申请校园大使",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "官网申请",
+    "basis": "原文「官网申请」"
+   },
+   {
+    "step": 2,
+    "stage": "准备什么",
+    "text": "在校成立 HCSD 社团，或挂靠计算机协会/技术社团",
+    "basis": "原文「需在校成立 HCSD 社团或挂靠计算机协会/技术社团」"
+   },
+   {
+    "step": 3,
+    "stage": "准备什么",
+    "text": "邀请 1 名在职教师任指导老师",
+    "basis": "原文「并邀请 1 名在职教师任指导老师」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：官网申请；需在校成立 HCSD 社团或挂靠计算机协会/技术社团，并邀请 1 名在职教师任指导老师"
  },
  {
   "id": "xiaomi-mifans-club",
@@ -2374,6 +3364,28 @@
    "excerpt": "教育部中国大学生在线 … 热门活动 第九届全国大学生网络文化节和全国高校网络教育优秀作品推选展示活动通知 全国校园网络文明月官网",
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
-  }
+  },
+  "howto_steps": [
+   {
+    "step": 1,
+    "stage": "去哪",
+    "text": "dxs.moe.gov.cn「热门活动」列表",
+    "basis": "原文「打开 dxs.moe.gov.cn『热门活动』列表」"
+   },
+   {
+    "step": 2,
+    "stage": "点什么",
+    "text": "按活动通知里的报送方式参加",
+    "basis": "原文「按活动通知里的报送方式参加」"
+   },
+   {
+    "step": 3,
+    "stage": "注意什么",
+    "text": "多数需经学校组织",
+    "basis": "原文「多数需经学校组织」"
+   }
+  ],
+  "howto_steps_status": "rewritten",
+  "howto_basis": "原文 howto：打开 dxs.moe.gov.cn「热门活动」列表，按活动通知里的报送方式参加（多数需经学校组织）"
  }
 ]

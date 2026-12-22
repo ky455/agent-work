@@ -1,9 +1,10 @@
 {
- "generated_at": "2026-12-22T12:14:40.330Z",
+ "generated_at": "2026-12-22T12:54:18.105Z",
  "dir": "/workspace/agent-work-y8vwslz4/data",
  "dir2": "/home/trae/campus-radar/expansion2",
- "pool_size": 78,
- "new_accepted": 75,
+ "dir3": "/home/trae/campus-radar/expansion3",
+ "pool_size": 104,
+ "new_accepted": 101,
  "new_rejected": 0,
  "duplicates_merged": [
   {
@@ -25,6 +26,40 @@
    "reason": "跨批同一权益（显式别名），合并字段与证据"
   }
  ],
+ "replacements": [
+  {
+   "old_id": "railway-student-ticket",
+   "new_id": "thin3-rail-student-verify",
+   "old_file": "curated-42.json",
+   "why": "原条来源只有 12306 首页、无原文摘录（空壳），改用 12306 购票须知规程原文"
+  }
+ ],
+ "howto": {
+  "reviewed": 116,
+  "rewritten": 114,
+  "not_splittable": 2,
+  "steps_total": 433,
+  "applied": 116,
+  "distribution": {},
+  "by_step_count": {
+   "3": 43,
+   "4": 51,
+   "5": 20
+  },
+  "missing": [],
+  "by_cat": {
+   "学生福利": 64,
+   "新人福利": 4,
+   "AI额度": 10,
+   "比赛": 25,
+   "校园活动": 13
+  },
+  "delivery_distribution": {
+   "3": 43,
+   "4": 51,
+   "5": 20
+  }
+ },
  "by_batch": {
   "items.json": {
    "pool": 31,
@@ -43,6 +78,12 @@
    "accepted": 25,
    "rejected": 0,
    "dup": 2
+  },
+  "thin3.json": {
+   "pool": 26,
+   "accepted": 26,
+   "rejected": 0,
+   "dup": 0
   }
  },
  "rejected": []

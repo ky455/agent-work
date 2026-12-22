@@ -363,6 +363,17 @@ h1 {
 .what-v { margin: 0; color: #16233b; font-size: 13px; line-height: 1.62; }
 .what-row:first-child .what-v { font-weight: 700; color: #172554; }
 
+/* 分步教程：去哪 / 准备什么 / 点什么 / 注意什么，序号 + 环节 + 正文 + 原文依据 */
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 6px; align-items: baseline; font-size: 12.5px; line-height: 1.55; color: #16233b; counter-increment: step; }
+.steps li::before { content: counter(step); grid-row: 1; color: #1d4ed8; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.step-body { grid-row: 1; grid-column: 2; min-width: 0; }
+.step-stage { color: #1d4ed8; font-weight: 700; margin-right: 5px; }
+.step-stage::after { content: '：'; }
+.step-text { color: #16233b; }
+.step-basis { display: inline-block; margin-left: 5px; padding: 0 4px; border-radius: 4px; background: #eef2ff; color: #4f5f8a; font-size: 10.5px; cursor: help; }
+.step-none { margin-left: 4px; color: #8a6d3b; font-size: 11.5px; }
+
 .card-deadline { display: flex; align-items: center; gap: 7px; color: #55637a; font-size: 12.5px; }
 .card-deadline > svg { flex: 0 0 auto; width: 13px; height: 13px; color: #94a3b8; }
 .deadline-date { font-variant-numeric: tabular-nums; }
@@ -630,7 +641,7 @@ body.drawer-open { overflow: hidden; }
 
 /* ---------------- 验收 2：375px 横向溢出清零（P1-a） ---------------- */
 
-.card, .card-title, .what-v, .conds-block, .hub-note, .entry-note, .risk-row, .elig-note, .blockers, .edu-price {
+.card, .card-title, .what-v, .steps, .step-text, .conds-block, .hub-note, .entry-note, .risk-row, .elig-note, .blockers, .edu-price {
   min-width: 0;
   overflow-wrap: anywhere;
   word-break: break-word;

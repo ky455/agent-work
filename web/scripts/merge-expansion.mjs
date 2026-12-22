@@ -37,6 +37,9 @@ const REPORT = reportArg >= 0 ? args[reportArg + 1] : '';
 const dir2Arg = args.indexOf('--dir2');
 // 第二批（全场景扩源）：目录下每个 *.json 都当作条目数组读取
 const DIR2 = dir2Arg >= 0 ? args[dir2Arg + 1] : '/home/trae/campus-radar/expansion2';
+const dir3Arg = args.indexOf('--dir3');
+// 第三批（薄弱场景补条 + 分步教程）：thin.json 走新增池，howto-steps.json 只做字段补丁
+const DIR3 = dir3Arg >= 0 ? args[dir3Arg + 1] : '/home/trae/campus-radar/expansion3';
 const CHECK_ONLY = args.includes('--check');
 
 const CATS = ['比赛', '学生福利', 'AI额度', '校园活动', '新人福利'];
@@ -113,6 +116,14 @@ const LOCAL_OVERRIDES = {
   'huawei-edu-cert-exchange': { cat: '新人福利' },
 };
 
+/** 替换：新条目取代旧的空壳条目（旧条保留在数据里可审计，但标下架、不计入总数） */
+const REPLACEMENTS = {
+  'thin3-rail-student-verify': 'railway-student-ticket',
+};
+const REPLACE_WHY = {
+  'railway-student-ticket': '原条来源只有 12306 首页、无原文摘录（空壳），改用 12306 购票须知规程原文',
+};
+
 /** 同一权益但换了 id：并入已有条目（不新增条数） */
 const ENTRY_OVERRIDES = {
   'gh-campus-experts': 'apply',
@@ -122,6 +133,13 @@ const ENTRY_OVERRIDES = {
   'zyz-beijing': 'apply',
   '5idream-daomeng': 'apply',
   chinavolunteer: 'hub',
+  // 第 3 批：领取通道原文自证「线下/自动」，页面本身没有可点的报名入口 → 标 notice（入口待补），不冒充「去领取」
+  'thin3-hunan-campus-canteen': 'notice',
+  'thin3-jxust-canteen': 'notice',
+  'thin3-normal-student-waiver': 'notice',
+  'thin3-teacher-medical-check': 'notice',
+  'thin3-critical-illness-insurance': 'notice',
+  'thin3-internship-liability': 'notice',
 };
 
 const VERIFY_STATUS = {
@@ -228,21 +246,25 @@ function adaptNew(it) {
     };
   }
   // 外部附加字段：原样留存，不参与渲染
-  for (const k of ['you_pay', 'claim_steps', 'docs_needed', 'claim_channel', 'cond_why', 'alt_urls', 'verify_level']) {
+  for (const k of ['you_pay', 'claim_steps', 'docs_needed', 'claim_channel', 'cond_why', 'alt_urls', 'verify_level', 'scene']) {
     if (it[k] !== undefined) out[k] = it[k];
   }
-  // 丢弃：外部预生成 tags（统一由 server.js 重算）
+  // 丢弃：外部预生成 tags / tags8 / tag_unknown / card6（标签由 server.js 重算；card6 是按卡片六段的展示文案，服务端自有 gain/usage/howto 字段，不重复存）
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
 }
 
 function main() {
   const itemsFile = path.join(DIR, 'items.json');
   const fixesFile = path.join(DIR, 'evidence-fixes.json');
+  const thinFile = path.join(DIR3, 'thin.json');
+  const howtoFile = path.join(DIR3, 'howto-steps.json');
   const hasItems = fs.existsSync(itemsFile);
   const hasFixes = fs.existsSync(fixesFile);
-  console.log(`[merge] 扩源目录：${DIR}`);
-  if (!hasItems && !hasFixes) {
-    console.log('[merge] 目录里没有 items.json / evidence-fixes.json —— 本次不合并，退出码 0。');
+  const hasThin = fs.existsSync(thinFile);
+  const hasHowto = fs.existsSync(howtoFile);
+  console.log(`[merge] 扩源目录：${DIR}${hasThin || hasHowto ? ` / ${DIR3}` : ''}`);
+  if (!hasItems && !hasFixes && !hasThin && !hasHowto) {
+    console.log('[merge] 三个目录里都没有 items.json / evidence-fixes.json / thin.json / howto-steps.json —— 本次不合并，退出码 0。');
     return;
   }
 
@@ -332,10 +354,10 @@ function main() {
   }
 
   /* ---------------- 2. items.json patches：字段修订（url 优先于 evidence 的 claim_url） ---------------- */
-  if (hasItems) {
-    const payload = readJson(itemsFile);
+  if (hasItems || hasThin) {
+    const payload = hasItems ? readJson(itemsFile) : { new_items: [], patches: [] };
     const patches = payload.patches || [];
-    console.log(`[merge] items.json：new_items ${(payload.new_items || []).length} 条 / patches ${patches.length} 条`);
+    if (hasItems) console.log(`[merge] items.json：new_items ${(payload.new_items || []).length} 条 / patches ${patches.length} 条`);
     const touched = new Set();
     for (const p of patches) {
       const rec = byId.get(p.id);
@@ -388,6 +410,14 @@ function main() {
         }
       }
     }
+    if (hasThin) {
+      try {
+        pushSource('thin3.json', arrOf(readJson(thinFile)));
+      } catch (err) {
+        report.rejected.push({ id: 'thin.json', reason: `JSON 解析失败：${err.message}` });
+      }
+    }
+    report.replacements = [];
     report.pool_size = pool.length;
     report.pool_sources = [...new Set(pool.map((x) => x.label))];
     report.by_batch = {};
@@ -426,6 +456,19 @@ function main() {
         report.new_rejected += 1;
         report.rejected.push({ id: it.id, source: label, reason: `entry_type 非法：${it.entry_type}` });
         continue;
+      }
+
+      // 替换：新条目证据更完整时取代旧的空壳条（旧条标下架，保留在数据里可审计）
+      const retireId = REPLACEMENTS[it.id];
+      if (retireId && byId.has(retireId)) {
+        const oldRec = byId.get(retireId);
+        absorb(it, oldRec.it);
+        report.replacements.push({
+          old_id: retireId,
+          new_id: it.id,
+          old_file: oldRec.file,
+          why: REPLACE_WHY[retireId] || '新条目证据更完整',
+        });
       }
 
       // 跨批同一权益（命名差异大，靠别名表兜住）
@@ -491,6 +534,30 @@ function main() {
       acceptedItems.push(adapted);
     }
 
+    // 替换落盘：旧条标「下架」并写明被谁替换（不删数据，可审计；server 加载期排除，不计入总数）
+    for (const r of report.replacements) {
+      const oldRec = byId.get(r.old_id);
+      if (!oldRec) continue;
+      oldRec.it.shelf = '下架';
+      oldRec.it.shelf_why = `被 ${r.new_id} 替换：${r.why}`;
+      if (oldRec.file === 'curated-expansion.json') {
+        // 这个文件本次会整文件重写，旧条要显式带着下架标记写回去
+        acceptedItems.push(oldRec.it);
+        continue;
+      }
+      const full = path.join(dir, oldRec.file);
+      const json = readJson(full);
+      const arr = Array.isArray(json) ? json : json.items;
+      for (const it of arr) {
+        if (it.id === r.old_id) {
+          it.shelf = '下架';
+          it.shelf_why = oldRec.it.shelf_why;
+        }
+      }
+      if (!CHECK_ONLY) writeData(dir, oldRec.file, json);
+    }
+    if (report.replacements.length) console.log(`[merge] 替换 ${report.replacements.length} 条（旧条标下架）`);
+
     const accepted = acceptedItems;
     report.new_accepted = accepted.length;
     if (!CHECK_ONLY) {
@@ -502,8 +569,68 @@ function main() {
     report.adaptations.push('new_items：related_ids 丢弃（交付里的交叉引用不是合并事实，合并只由 hub 同 host 规则产生）；use_case→usage、how_to_claim→howto、verify_level→status、evidence.fetch_method/checked_at→evidence.fetch_method/verified_at、丢弃外部预生成 tags（由 server 重算）、subcat 采信（限 15 值域）、校园活动按入口性质补 entry_type');
   }
 
+  /* ---------------- 4. howto-steps：分步教程落库（按原文拆分，不新增条数） ---------------- */
+  const howtoSummary = { reviewed: 0, rewritten: 0, not_splittable: 0, steps_total: 0, applied: 0, distribution: {}, by_step_count: {}, missing: [] };
+  if (hasHowto) {
+    const pack = readJson(howtoFile);
+    const list = arrOf(pack);
+    const stepsById = new Map();
+    for (const s of list) {
+      if (!s || !s.id) continue;
+      const steps = Array.isArray(s.howto_steps) ? s.howto_steps : [];
+      const status = /已改写/.test(s.status || '') ? 'rewritten' : 'not_splittable';
+      stepsById.set(s.id, { steps, status, basis: s.basis || '' });
+      if (status === 'rewritten') howtoSummary.rewritten += 1;
+      else howtoSummary.not_splittable += 1;
+    }
+    howtoSummary.reviewed = list.length;
+    if (pack.counts && pack.counts.by_cat) howtoSummary.by_cat = pack.counts.by_cat;
+
+    const files2 = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'card-details.json');
+    const hit = new Set();
+    for (const f of files2) {
+      const full = path.join(dir, f);
+      let json;
+      try {
+        json = readJson(full);
+      } catch (err) {
+        console.log(`[merge] howto：跳过无法解析的 ${f}（${err.message}）`);
+        continue;
+      }
+      const arr = Array.isArray(json) ? json : json.items;
+      let dirty = false;
+      for (const it of arr) {
+        if (!it || !it.id) continue;
+        const s = stepsById.get(it.id);
+        if (!s) continue;
+        it.howto_steps = s.steps;
+        it.howto_steps_status = s.status;
+        it.howto_basis = s.basis;
+        hit.add(it.id);
+        dirty = true;
+      }
+      if (dirty && !CHECK_ONLY) writeData(dir, f, json);
+    }
+    for (const [id, s] of stepsById) {
+      if (!hit.has(id)) {
+        howtoSummary.missing.push(id);
+        continue;
+      }
+      howtoSummary.applied += 1;
+      if (s.steps.length) {
+        howtoSummary.steps_total += s.steps.length;
+        howtoSummary.by_step_count[s.steps.length] = (howtoSummary.by_step_count[s.steps.length] || 0) + 1;
+      }
+    }
+    if (pack.counts && pack.counts.step_count_distribution) howtoSummary.delivery_distribution = pack.counts.step_count_distribution;
+    report.howto = howtoSummary;
+    report.adaptations.push('howto-steps：只给已有条目补 howto_steps/howto_steps_status/howto_basis（不新增条数）；status「已改写」→rewritten（3—5 步，含去哪/准备什么/点什么/注意什么 + basis 原文依据），「原文未给步骤」→not_splittable（保持原 howto，不编造步骤）');
+    console.log(`[merge] 分步教程：${howtoSummary.applied}/${howtoSummary.reviewed} 条落库，共 ${howtoSummary.steps_total} 步（未拆 ${howtoSummary.not_splittable} 条）`);
+    if (howtoSummary.missing.length) console.log(`[merge] 分步教程未命中：${howtoSummary.missing.join(', ')}`);
+  }
+
   console.log('\n===== 合并结果 =====');
-  console.log(`新增接收 ${report.new_accepted} 条，拒收 ${report.new_rejected} 条，同权益并入 ${report.duplicates_merged.length} 条`);
+  console.log(`新增接收 ${report.new_accepted} 条，拒收 ${report.new_rejected} 条，同权益并入 ${report.duplicates_merged.length} 条，替换 ${(report.replacements || []).length} 条`);
   console.log(`修订应用 ${report.patches_applied} 条，证据写入 ${report.evidence_applied} 条`);
   if (report.rejected.length) {
     console.log('拒收明细：');
@@ -520,7 +647,7 @@ function main() {
     fs.mkdirSync(snapDir, { recursive: true });
     fs.writeFileSync(
       path.join(snapDir, 'input-merge.json'),
-      `${JSON.stringify({ generated_at: report.generated_at, dir: report.dir, dir2: DIR2, pool_size: report.pool_size, new_accepted: report.new_accepted, new_rejected: report.new_rejected, duplicates_merged: report.duplicates_merged, by_batch: report.by_batch, rejected: report.rejected }, null, 1)}\n`
+      `${JSON.stringify({ generated_at: report.generated_at, dir: report.dir, dir2: DIR2, dir3: DIR3, pool_size: report.pool_size, new_accepted: report.new_accepted, new_rejected: report.new_rejected, duplicates_merged: report.duplicates_merged, replacements: report.replacements || [], howto: report.howto || null, by_batch: report.by_batch, rejected: report.rejected }, null, 1)}\n`
     );
     console.log('[merge] 输入合并摘要：snapshot/input-merge.json');
   }
