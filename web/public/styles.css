@@ -625,3 +625,28 @@ body.drawer-open { overflow: hidden; }
   .tag-list { position: relative; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 82%, rgba(0, 0, 0, .15) 100%); mask-image: linear-gradient(90deg, #000 0, #000 82%, rgba(0, 0, 0, .15) 100%); }
   .tag-list::before { content: "→ 横向滑动"; position: sticky; right: 0; align-self: center; flex: 0 0 auto; margin-left: auto; font-size: 10px; color: #93a0b5; background: #fff; padding-left: 6px; }
 }
+
+/* ---------------- 验收 2：375px 横向溢出清零（P1-a） ---------------- */
+
+.card, .card-title, .what-v, .conds-block, .hub-note, .entry-note, .risk-row, .elig-note, .blockers, .edu-price {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.card-title a { display: inline-block; max-width: 100%; }
+#cardGrid { overflow-x: clip; max-width: 100%; }
+.card, .card-deep { max-width: 100%; }
+.filters { width: 100vw; max-width: 100vw; box-sizing: border-box; }
+.tag-list { min-width: 0; }
+.chip { max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 新类目：新人福利 */
+.tag--newbie { background: #eef7f2; color: #1d6b4d; }
+
+/* Apple 教育价比价 */
+.edu-price { margin: 0; padding: 10px 12px; border: 1px solid #e6ecf7; border-radius: 12px; background: #fbfcff; }
+.edu-price-head { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #33415c; }
+.edu-price ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+.edu-price li { font-size: 12.5px; color: #2c3a52; }
+.edu-price-ex { display: block; color: #6a7690; font-size: 11.5px; }
+.edu-price-foot { margin: 6px 0 0; font-size: 11.5px; color: #6a7690; }

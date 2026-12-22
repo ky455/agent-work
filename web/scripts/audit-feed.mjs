@@ -132,6 +132,26 @@ function main() {
       `${lc2.coverage_pct}% = ${lc2.checked}/${lc2.unique_urls}（未判定 ${lc2.undetermined}）`
     );
 
+    // 19. 二级分类必须覆盖「学生福利」全部条目（第 2 轮验收 P2-2）
+    const wElf = items.filter((i) => i.cat === '学生福利');
+    const noSub = wElf.filter((i) => !i.subcat);
+    check('学生福利全部有二级分类', noSub.length === 0, noSub.map((i) => i.id).join(',') || 'ok');
+    check(
+      'Σby_subcat = 学生福利条数',
+      Object.values(payload.stats.by_subcat).reduce((a, b) => a + b, 0) === wElf.length,
+      `Σ ${Object.values(payload.stats.by_subcat).reduce((a, b) => a + b, 0)} vs ${wElf.length}`
+    );
+
+    // 20. 页头「人工已核实 + 未取到原文 + 接口/页面解析」必须等于总数（第 2 轮验收 P2-3）
+    const manualOk = items.filter((i) => i.origin === 'manual' && !/待核实/.test(i.status || '')).length;
+    const manualPending = items.filter((i) => i.origin === 'manual' && /待核实/.test(i.status || '')).length;
+    const machine = items.filter((i) => i.origin !== 'manual').length;
+    check('页头三项相加 = 总数', manualOk + manualPending + machine === items.length, `${manualOk}+${manualPending}+${machine} vs ${items.length}`);
+
+    // 21. 参赛主卡证据必须有非空可核查摘录（第 2 轮验收 P1-b）
+    const trae = items.find((i) => i.id === 'trae-contest');
+    check('参赛主卡有原文摘录', !!(trae && trae.evidence && (trae.evidence.excerpt || '').length > 60), trae ? `excerpt ${(trae.evidence.excerpt || '').length} 字 / ${trae.status}` : 'missing');
+
     const failed = checks.filter((c) => !c.ok);
     console.log('\n===== 对账自查 =====');
     for (const c of checks) console.log(`${c.ok ? 'PASS' : 'FAIL'}  ${c.name}  —— ${c.detail}`);

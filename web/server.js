@@ -63,7 +63,7 @@ const SUBCATS = ['运营商', '银行', '云与算力', '教育价', '会员影�
 
 /* 入口类型：只有 claim/apply 能直接当报名/领取入口 */
 const ENTRY_TYPES = ['claim', 'apply', 'notice', 'hub', 'faq', 'news'];
-const DEFAULT_ENTRY_BY_CAT = { 比赛: 'apply', 学生福利: 'claim', AI额度: 'claim', 校园活动: 'notice' };
+const DEFAULT_ENTRY_BY_CAT = { 比赛: 'apply', 学生福利: 'claim', AI额度: 'claim', 新人福利: 'claim', 校园活动: 'notice' };
 const PLACEHOLDER_RE = /需人工确认|机器未解析|资格未解析|未解析|待人工|占位|机器未能/;
 
 /* ---------------------------------------------------------------- 工具 */
@@ -317,7 +317,8 @@ function auditItems(items) {
       issues.push({ id: it.id, kind: '免邮箱 vs 原文需学校邮箱' });
     if (/大赛|竞赛|挑战赛|杯$/.test(it.name) && it.cat !== '比赛')
       issues.push({ id: it.id, kind: '名称像比赛但不在「比赛」类，建议复核', level: 'warn' });
-    if (it.cat === '比赛' && !/评审|奖项|奖金|评奖|作品|提交|赛道/.test(cond))
+    // 「赛道」不能当比赛证据：红旅这类活动也写「参加赛道」，会被误判成比赛（第 2 轮验收 P1-c）
+    if (it.cat === '比赛' && !/评审|奖项|奖金|评奖|作品|提交|答辩|决赛/.test(cond))
       issues.push({ id: it.id, kind: '标为比赛但原文无评审/奖项/作品关键词，建议复核', level: 'warn' });
     if (it.listed && it.evidence_strength === 'C') issues.push({ id: it.id, kind: 'C 级证据仍在架' });
     if (String(it.eligibility_note || '').trim() && it.eligibility_state !== 'unparsed')
@@ -502,7 +503,7 @@ const SUBCAT_RULES = [
   { name: '会员影音', re: /会员|影音|视频|音乐|Spotify|Netflix|Apple Music|哔哩哔哩|B站|网易云|QQ音乐|爱奇艺|腾讯视频|优酷|iCloud|网盘|AI Pro|AI Plus|Gemini|ChatGPT|Claude|Copilot|订阅/ },
   { name: '出行票务', re: /铁路|12306|航空|机票|火车|高铁|地铁|公交|打车|滴滴|酒店|民宿|旅行|学生票/ },
   // 学习资源兼作「软件/开发/创作工具类学生权益」的兜底桶（值域固定 7 个，不再新增）
-  { name: '学习资源', re: /课程|学习|题库|论文|文献|知网|Coursera|edX|MOOC|图书馆|JetBrains|Figma|Notion|WPS|Office|Adobe|GitHub|设计工具|编程|电子书|软件|工具|开发|设计|创作|数据库|密码管理|云盘|IDE|编辑器|Canva|Autodesk|Unity|Zed|Cursor|1Password|MongoDB|Heroku|Gemini/ },
+  { name: '学习资源', re: /课程|学习|题库|论文|文献|知网|Coursera|edX|MOOC|图书馆|JetBrains|Figma|Notion|WPS|Office|Adobe|GitHub|设计工具|编程|电子书|软件|工具|开发|设计|创作|数据库|密码管理|云盘|IDE|编辑器|Canva|Autodesk|Unity|Zed|Cursor|1Password|MongoDB|Heroku|Gemini|Sketch|Framer|Overleaf|LaTeX|Miro|Postman|白板|协作|原型/ },
 ];
 
 /** 二级分类：只给「学生福利」派生，命中不了返回 null（不硬塞） */
@@ -1143,6 +1144,8 @@ function finalize(base) {
     merged_duplicates: base.merged_duplicates || null,
     auto_check: base.auto_check || null,
     apple_prices: base.apple_prices || null,
+    edu_price_note: base.edu_price_note || '',
+    edu_auth: base.edu_auth || '',
     evidence: base.evidence || null,
     entry_type: base.entry_type,
     hub_url: base.hub_url === true,

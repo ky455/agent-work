@@ -129,7 +129,7 @@
   "id": "vercel-hobby-free",
   "name": "Vercel Hobby 免费计划（$0/月，个人项目）",
   "vendor": "Vercel",
-  "cat": "学生福利",
+  "cat": "新人福利",
   "value": "Hobby 计划 $0/月：导入仓库后秒级部署、自动 CI/CD、Serverless 函数与预览环境",
   "gain": "Hobby 计划 $0/月：导入仓库后秒级部署、自动 CI/CD、Serverless 函数与预览环境",
   "usage": "把课程作业、作品集、比赛 Demo 一键部署成可访问链接，省掉买服务器和配 Nginx",
@@ -181,13 +181,14 @@
    "student": "官方页未设学生限制，条款按个人项目定义"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "_cat_why": "原文自证「不限学生/非学生专属」，不是学生专属权益，单独归到新人福利"
  },
  {
   "id": "supabase-free",
   "name": "Supabase Free 计划（$0/月，2 个活跃项目）",
   "vendor": "Supabase",
-  "cat": "学生福利",
+  "cat": "新人福利",
   "value": "Free 计划 $0/月：Postgres 数据库、Auth、存储等；最多 2 个活跃项目，项目闲置 1 周会暂停",
   "gain": "Free 计划 $0/月：Postgres 数据库、Auth、存储等；最多 2 个活跃项目，项目闲置 1 周会暂停",
   "usage": "给课程项目/比赛 Demo 配一个真实数据库和登录，不用自己买云数据库",
@@ -239,7 +240,8 @@
    "bank_card": "免费计划注册不需要绑卡"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "_cat_why": "原文自证「不限学生/非学生专属」，不是学生专属权益，单独归到新人福利"
  },
  {
   "id": "aliyun-free-trial",
@@ -361,7 +363,7 @@
   "id": "aws-educate-free",
   "name": "AWS Educate（完全免费的自学云课程 + 实验）",
   "vendor": "AWS",
-  "cat": "学生福利",
+  "cat": "新人福利",
   "value": "AWS Educate「完全免费」，按自己的进度学云技能，含课程与动手实验；面向任何处于教育/技术经历/职业阶段的人",
   "gain": "AWS Educate「完全免费」，按自己的进度学云技能，含课程与动手实验；面向任何处于教育/技术经历/职业阶段的人",
   "usage": "零基础补云基础：跟着官方课程做实验，为投实习/比赛打底，不花钱",
@@ -396,10 +398,11 @@
   "evidence": {
    "page_url": "https://aws.amazon.com/education/awseducate/",
    "http_status": 200,
-   "bytes": 0,
-   "excerpt": "AWS Educate 按自己的进度和时间安排培养云技能，完全免费 立即注册 … AWS Educate 面向任何个人，无论其处于教育、技术经历或职业生涯中的哪个阶段。",
-   "fetch_method": "curl",
-   "checked_at": "2026-12-22"
+   "bytes": 388370,
+   "excerpt": "Build your cloud skills at your own pace, on your own time, and completely for free",
+   "fetch_method": "GET",
+   "checked_at": "2026-12-22",
+   "excerpt_lang": "en"
   },
   "you_pay": "免绑卡",
   "claim_steps": [
@@ -414,7 +417,8 @@
    "student": "官方写明面向任何个人，不限在校生"
   },
   "alt_urls": [],
-  "verify_level": "A"
+  "verify_level": "A",
+  "_cat_why": "原文「面向任何个人，无论…」，不是学生专属"
  },
  {
   "id": "sketch-education",

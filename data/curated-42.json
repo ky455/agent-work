@@ -10,7 +10,7 @@
   "conditions": "全国全日制在校生含专科，毕业时间不早于2027-01-16，个人参赛",
   "applicability": "专科可参加",
   "url": "https://forum.trae.cn/t/topic/613312",
-  "status": "待核实（来源页可达，原文未取到）",
+  "status": "已核实",
   "source": "https://forum.trae.cn/t/topic/613312",
   "verified_at": "2026-12-22",
   "risk": "无",
@@ -22,12 +22,12 @@
   "evidence": {
    "page_url": "https://forum.trae.cn/t/topic/613312",
    "http_status": 200,
-   "bytes": 0,
-   "excerpt": "",
-   "fetch_method": "curl",
+   "bytes": 343728,
+   "excerpt": "活动四：大学生看过来｜TRAE AI 全国大学生创造力大赛 报名及作品提交时间：11 月 18 日—12 月 25 日。谁能参加：全国全日制高校在校生，含专科、本科、硕士及博士研究生，毕业时间不早于 2027 年 1 月 16 日。不限专业与 AI 基础，仅限个人参赛，不组队；作品须在赛事期间从 0 到 1 完全由 TRAE 创作。活动奖励：近 20 万元奖池，个人最高 3 万元奖金，TOP 20 直通 TRAE 第一轮面试。",
+   "fetch_method": "GET",
    "checked_at": "2026-12-22"
   },
-  "verify_level": "B"
+  "verify_level": "A"
  },
  {
   "id": "google-ai-student",
@@ -698,7 +698,9 @@
    "fetch_method": "curl",
    "checked_at": "2026-12-22"
   },
-  "verify_level": "A"
+  "verify_level": "A",
+  "edu_price_note": "教育价按官网同款普通价对比：Mac 省 400–1600 元、iPad 省 200–900 元、Apple Watch 省 200–700 元；iPhone 无教育差价",
+  "edu_auth": "需认证：UNiDAYS（教育邮箱 / 学生证 / 录取通知书）或 Apple Store 直营店现场验证；Mac 与 iPad 每年各限购 1 台"
  },
  {
   "id": "canva-education",

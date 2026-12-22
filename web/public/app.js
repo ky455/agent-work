@@ -7,6 +7,7 @@ const CAT_CLASS = {
   学生福利: 'tag--welfare',
   AI额度: 'tag--ai',
   校园活动: 'tag--event',
+  新人福利: 'tag--newbie',
 };
 
 const COND_GROUPS = ['身份', '学历', '邮箱', '绑卡', '地区', '参与方式'];
@@ -276,8 +277,10 @@ function renderStatus() {
     ? `${lc.undetermined} 个链接探测时网络失败/超时（TLS、反爬），不算已检测也不算失效：${lc.error_urls ? lc.error_urls.join(' ') : ''}`
     : 'GET 复核后仍 404/410 才算失效';
   const pendingVerify = items.filter((i) => i.origin === 'manual' && /待核实/.test(i.status || '')).length;
+  // 三项必须加总等于总数：人工已核实 + 待核实 + 接口/解析（origin=api/parsed 都算「机器可复核」）
+  const machineVerified = items.filter((i) => i.origin !== 'manual').length;
   document.querySelector('[data-stat="verifiedNote"]').textContent =
-    `人工已核实 ${manualVerified} · 待核实 ${pendingVerify} · 官方接口 ${apiVerified}`;
+    `人工已核实 ${manualVerified} + 待核实 ${pendingVerify} + 接口/页面解析 ${machineVerified} = ${items.length} 条`;
 
   el.footStats.textContent =
     `当前 ${items.length} 条 · 独立权益 ${recon.independent_benefits} 项（同组折叠 ${recon.collapsed} 条）· ` +
@@ -539,6 +542,32 @@ function cardHtml(item, verdict) {
         ? `<p class="entry-note entry-note--weak"><b>入口说明</b>${esc(item.entry_note)}</p>`
         : '';
 
+  const priceRows =
+    item.apple_prices && item.apple_prices.length
+      ? `<div class="edu-price">
+          <p class="edu-price-head">教育价对比（抓自 Apple 中国教育商店）</p>
+          <ul>${item.apple_prices
+            .map((g) => {
+              const ex = (g.examples || [])
+                .slice(0, 2)
+                .map((e) => `${esc(e.name)} ¥${Number(e.edu).toLocaleString()}（原价 ¥${Number(e.norm).toLocaleString()}，省 ${Number(e.save).toLocaleString()}）`)
+                .join('；');
+              return `<li><b>${esc(g.label)}</b> 省 ${Number(g.min_save).toLocaleString()}–${Number(g.max_save).toLocaleString()} 元 · 共 ${g.matched} 款${
+                ex ? `<span class="edu-price-ex">例：${ex}</span>` : ''
+              }</li>`;
+            })
+            .join('')}</ul>
+          ${item.edu_price_note ? `<p class="edu-price-foot">${esc(item.edu_price_note)}</p>` : ''}
+          ${item.edu_auth ? `<p class="edu-price-foot">${esc(item.edu_auth)}</p>` : ''}
+        </div>`
+      : item.edu_price_note
+        ? `<div class="edu-price">
+            <p class="edu-price-head">教育价怎么算</p>
+            <p class="edu-price-foot">${esc(item.edu_price_note)}</p>
+            ${item.edu_auth ? `<p class="edu-price-foot">${esc(item.edu_auth)}</p>` : ''}
+          </div>`
+        : '';
+
   const eligibilityNote =
     item.eligibility_state === 'unparsed' && item.eligibility_note
       ? `<p class="elig-note"><b>资格未解析</b>${esc(item.eligibility_note)}</p>`
@@ -567,6 +596,7 @@ function cardHtml(item, verdict) {
     ${gradeRow}
     ${hubNote}
     ${entryNote}
+    ${priceRows}
     ${item.conditions ? `<p class="conds-block"><b>条件原文</b><br />${esc(item.conditions)}</p>` : ''}
     ${eligibilityNote}
     ${riskRow}
