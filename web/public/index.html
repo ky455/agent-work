@@ -45,6 +45,7 @@
     <div class="statusbar-meta">
       <span id="dataStamp">正在抓取…</span>
       <button class="linkbtn" id="reloadBtn" type="button">重新抓取</button>
+      <button class="linkbtn" id="statusbarToggle" type="button" aria-expanded="false" aria-controls="statusbar">来源明细</button>
     </div>
   </section>
 
@@ -138,6 +139,7 @@
       <div class="chips" id="subcatChips"></div>
     </div>
     <div class="tag-filters" id="tagFilters" aria-label="按条件标签筛选"></div>
+    <button class="more-tags" id="moreTags" type="button" aria-expanded="false" aria-controls="tagFilters">更多条件<b id="moreTagsCount"></b></button>
     <div class="filters-foot">
       <div class="search" role="search">
         <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">

@@ -30,6 +30,10 @@ const state = {
 };
 
 const el = {
+  statusbar: document.getElementById('statusbar'),
+  statusbarToggle: document.getElementById('statusbarToggle'),
+  moreTags: document.getElementById('moreTags'),
+  moreTagsCount: document.getElementById('moreTagsCount'),
   sourceChips: document.getElementById('sourceChips'),
   dataStamp: document.getElementById('dataStamp'),
   staleBanner: document.getElementById('staleBanner'),
@@ -367,6 +371,7 @@ function renderTagFilters() {
       );
     })
     .join('');
+  updateMoreTags();
 }
 
 function updateFilterBadge() {
@@ -1023,6 +1028,30 @@ el.drawerMask.addEventListener('click', () => setDrawer(false));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && state.drawerOpen) setDrawer(false);
 });
+
+// 首屏压缩：来源明细（来源 chip + 数据/对账说明）默认收成一行，点「来源明细」展开全文；信息不删
+el.statusbarToggle.addEventListener('click', () => {
+  const open = !el.statusbar.classList.contains('is-open');
+  el.statusbar.classList.toggle('is-open', open);
+  el.statusbarToggle.setAttribute('aria-expanded', String(open));
+  el.statusbarToggle.textContent = open ? '收起明细' : '来源明细';
+});
+
+// 首屏压缩：条件标签默认只露「身份 / 学历」两组，其余 4 组折进「更多条件」
+el.moreTags.addEventListener('click', () => {
+  const open = !el.filtersPanel.classList.contains('is-open-tags');
+  el.filtersPanel.classList.toggle('is-open-tags', open);
+  el.moreTags.setAttribute('aria-expanded', String(open));
+  el.moreTags.firstChild.textContent = open ? '收起条件' : '更多条件';
+  el.moreTagsCount.textContent = open ? '' : `（${el.tagFilters.querySelectorAll('.tag-group').length - 1} 组）`;
+});
+
+function updateMoreTags() {
+  const groups = [...el.tagFilters.querySelectorAll('.tag-group')];
+  const hidden = groups.slice(1).length;
+  el.moreTags.hidden = hidden === 0;
+  el.moreTagsCount.textContent = hidden ? `（${hidden} 组）` : '';
+}
 
 el.reloadBtn.addEventListener('click', async () => {
   el.reloadBtn.disabled = true;
